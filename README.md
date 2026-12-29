@@ -16,6 +16,8 @@ The original model and all inference assets are included in the Git checkout; no
 
 See model source and attribution notes in `models/` and aggregate V5 benchmark in `docs/v5-api-metrics.json`. Run `python -m pytest -q` and `node tests/test_frontend_upload.cjs` before release.
 
+**Multi-crop provisional plans:** Each supported crop with a raw prediction score strictly above 15% gets its own possible disease, symptom comparison, care-if-confirmed notes and untreated weather projection where disease parameters exist. Unknown conditions and non-plant images are never assigned a fabricated disease plan. Existing confirmed-treatment safeguards remain unchanged.
+
 ## Start here: the order to do things in
 
 1. **Run the app locally** (section 1, 5 minutes). It works immediately in demo mode.

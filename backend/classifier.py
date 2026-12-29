@@ -191,6 +191,39 @@ class Classifier:
     def crops(self) -> list[str]:
         return sorted({c.split("_")[0] for c in self.classes})
 
+    def _crop_plan_conditions(self, candidates, probs, gate=None):
+        """One conditional diagnosis per real, supported crop score over 15%.
+
+        The original model score remains unconditional; do not renormalize a
+        tiny disease score into a convincing prediction. The adapted wheat
+        head can explicitly withhold its condition instead of guessing.
+        """
+        if not self.loaded or (gate is not None and gate["obvious_nonplant"]):
+            return []
+        disease_crops = np.array([c.split("_")[0] for c in self.classes])
+        out = []
+        for item in sorted(candidates, key=lambda c: c["score"], reverse=True):
+            name, score = item["crop"], float(item["score"])
+            if score <= config.CROP_PLAN_THRESHOLD or name not in self.crops:
+                continue
+            indices = np.flatnonzero(disease_crops == name)
+            if not len(indices):
+                continue
+            i = int(indices[np.argmax(probs[indices])])
+            condition = {"disease_id": self.classes[i], "disease_score": float(probs[i]),
+                         "disease_method": "original_model", "condition_unknown": False}
+            if gate is not None and self.disease_gate is not None:
+                updated = self.disease_gate.evaluate(name, gate["features"], gate["disease_logits"])
+                if updated is not None:
+                    condition["disease_method"] = "field_v4"
+                    if updated["unsupported"] or not updated["known"]:
+                        condition.update(disease_id=None, disease_score=None, condition_unknown=True)
+                    else:
+                        condition.update(disease_id=updated["known"][0]["disease_id"],
+                                         disease_score=updated["known"][0]["confidence"])
+            out.append({"crop": name, "crop_score": score, **condition})
+        return out
+
     def predict(self, data: bytes, filename: str = "", crop: str | None = None) -> dict:
         img = load_image(data)
         legacy = crop == "__legacy__"
@@ -209,8 +242,12 @@ class Classifier:
             x = preprocess(img, self.size, self.mean, self.std)
             gate = self.crop_gate.evaluate(img, x)
             if gate["obvious_nonplant"] or (not crop and not gate["accepted"]):
+                provisional = self._crop_plan_conditions(
+                    gate.get("plan_candidates", gate["candidates"]),
+                    _softmax(np.asarray(gate["disease_logits"], dtype=np.float64)), gate)
                 return {"rejected": True, "crop_review": not gate["obvious_nonplant"],
                         "crop_candidates": gate["candidates"] if not gate["obvious_nonplant"] else [],
+                        "crop_plan_candidates": provisional,
                         "reason": ("No supported crop leaf was detected. Upload a clear crop plant or leaf photo."
                                    if gate["obvious_nonplant"] else "The crop identification is uncertain. Confirm one of the possible crops or upload a clearer photo."),
                         "mode": "model", "crop_method": "field_v3", "guidance_blocked": True,
@@ -247,6 +284,9 @@ class Classifier:
         if crop:
             chosen = crop; method = "user_selected"
         crop_order = np.argsort(crop_scores)[::-1]
+        plan_scores = (gate.get("plan_candidates", gate["candidates"]) if gate is not None else
+                       [{"crop": str(crop_names[i]), "score": float(crop_scores[i])} for i in crop_order])
+        provisional = self._crop_plan_conditions(plan_scores, probs, gate)
         candidates = [{"crop": str(crop_names[i]), "score": round(float(crop_scores[i]), 4)} for i in crop_order[:3]]
         idx = int(np.where(crop_names == chosen)[0][0]); crop_score = float(crop_scores[idx])
         if chosen not in {x["crop"] for x in candidates}:
@@ -269,7 +309,7 @@ class Classifier:
                 if updated["unsupported"]:
                     return {"rejected": True, "condition_review": True, "crop_review": False,
                             "crop": chosen, "crop_score": round(crop_score, 4), "crop_method": method,
-                            "crop_candidates": candidates, "disease_method": disease_method,
+                            "crop_candidates": candidates, "crop_plan_candidates": provisional, "disease_method": disease_method,
                             "reason": "The crop is identified, but the leaf condition is outside the supported disease set or cannot be distinguished reliably. Use a clearer leaf photograph or ask an agricultural specialist.",
                             "mode": "model", "guidance_blocked": True, "crop_needs_confirmation": False,
                             "quality_warnings": warnings}
@@ -283,5 +323,5 @@ class Classifier:
                 "low_confidence": bool(low), "top": top, "quality_warnings": warnings,
                 "mode": "model" if self.loaded else "demo", "crop": chosen,
                 "crop_score": round(crop_score, 4), "crop_method": method, "disease_method": disease_method,
-                "crop_candidates": candidates, "crop_needs_confirmation": bool(crop_uncertain),
+                "crop_candidates": candidates, "crop_plan_candidates": provisional, "crop_needs_confirmation": bool(crop_uncertain),
                 "guidance_blocked": blocked, "single_condition_crop": len(selected_indices) == 1}

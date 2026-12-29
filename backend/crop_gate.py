@@ -4,6 +4,7 @@ import json,hashlib
 import numpy as np
 from PIL import Image
 from .model_assets import resolve_bioclip
+from .config import CROP_PLAN_THRESHOLD
 def _softmax(z):
  a=np.exp(z-z.max());return a/a.sum()
 def _norm(a):return a/max(float(np.linalg.norm(a)),1e-8)
@@ -104,8 +105,10 @@ class CropGate:
     suggestion={'crop':qc,'score':round(qs,4)}
   order=np.argsort(p)[::-1];top=str(self.names[order[0]]);conf=float(p[order[0]]);margin=conf-float(p[order[1]])
   candidates=[{'crop':str(self.names[i]),'score':round(float(p[i]),4)} for i in order if self.names[i]!='unsupported_plant'][:3]
+  # Keep the actual scores, not the review-only suggestion or a top-three truncation.
+  plan_candidates=[{'crop':str(self.names[i]),'score':float(p[i])} for i in order if self.names[i]!='unsupported_plant' and float(p[i])>CROP_PLAN_THRESHOLD]
   if suggestion is not None:candidates=[suggestion]+[c for c in candidates if c['crop']!=suggestion['crop']][:2]
   obvious_nonplant=plant<self.meta['plant_gap']
   supported=top!='unsupported_plant'
   accepted=not obvious_nonplant and supported and conf>=gate_meta['crop_min'] and margin>=gate_meta['margin']
-  return dict(top=top,score=conf,margin=margin,accepted=accepted,obvious_nonplant=obvious_nonplant,candidates=candidates,plant_gap=plant,disease_logits=disease,features=(f,e,be),gate_method=method)
+  return dict(top=top,score=conf,margin=margin,accepted=accepted,obvious_nonplant=obvious_nonplant,candidates=candidates,plant_gap=plant,disease_logits=disease,features=(f,e,be),gate_method=method,plan_candidates=plan_candidates)

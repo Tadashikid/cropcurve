@@ -73,6 +73,28 @@ def build_forecast(disease_id: str, extent: str, weather: dict) -> dict:
     }
 
 
+def build_candidate_plans(candidates: list[dict], extent: str, weather: dict | None) -> list[dict]:
+    """Hypothetical crop-by-crop plans; never turn uncertainty into spray advice."""
+    plans = []
+    for candidate in candidates:
+        if candidate["crop_score"] <= config.CROP_PLAN_THRESHOLD:
+            continue
+        plan = {**candidate, "provisional": True, "disease": None, "simulation": None,
+                "care_if_confirmed": None, "recommendation": None}
+        did = candidate.get("disease_id")
+        disease = data_store.diseases().get(did) if did else None
+        if disease is not None and did.split("_")[0] == candidate["crop"]:
+            plan["disease"] = {**data_store.summary(disease), "pathogen": disease["pathogen"],
+                               "symptoms": disease["symptoms"], "favoured_by": disease["favoured_by"]}
+            plan["care_if_confirmed"] = disease["cultural_practices"]
+            if weather and disease["has_forecast"]:
+                plan["simulation"] = run_scenarios(
+                    DiseaseParams.from_row(disease), weather["days"],
+                    config.EXTENT_SEVERITY[extent], None, max_delay=0)
+        plans.append(plan)
+    return plans
+
+
 async def resolve_weather(mode, lat, lon, city, temp, humidity, rain_mm) -> dict:
     horizon = config.FORECAST_DAYS
     warning = None
@@ -99,6 +121,7 @@ def health():
         "crop_model_loaded": classifier.crop_head is not None,
         "crop_v3_loaded": classifier.crop_gate is not None,
         "crop_v3_error": classifier.crop_gate_error,
+        "crop_plan_threshold": config.CROP_PLAN_THRESHOLD,
         "crop_v5_loaded": bool(classifier.crop_gate and getattr(classifier.crop_gate, "v5", None)),
         "crop_v5_targets": classifier.crop_gate.v5[1]["targets"] if classifier.crop_gate and getattr(classifier.crop_gate, "v5", None) else [],
         "disease_v4_loaded": classifier.disease_gate is not None,
@@ -162,7 +185,16 @@ async def analyze(
             suggestion = await vision_fallback.suggest(data, classifier.crops)
             if suggestion:
                 diagnosis["suggested_crop"] = suggestion
-        return {"diagnosis": diagnosis, "weather": None, "disease": None, "extent": extent, "recommendation": None, "simulation": None}
+        candidates = diagnosis.get("crop_plan_candidates", [])
+        # A rejected non-plant or unknown condition never gets a treatment plan.
+        # An ambiguous but plausible crop can show a conditional scenario.
+        weather = None
+        if any(c.get("disease_id") in data_store.diseases() and
+               c["crop_score"] > config.CROP_PLAN_THRESHOLD for c in candidates):
+            weather = await resolve_weather(weather_mode, lat, lon, (city or "").strip() or None, temp, humidity, rain_mm)
+        return {"diagnosis": diagnosis, "weather": weather, "disease": None, "extent": extent,
+                "recommendation": None, "simulation": None,
+                "candidate_plans": build_candidate_plans(candidates, extent, weather)}
 
     weather = await resolve_weather(weather_mode, lat, lon, (city or "").strip() or None, temp, humidity, rain_mm)
     try:
@@ -175,7 +207,8 @@ async def analyze(
             forecast = build_forecast(diagnosis["disease_id"], extent, weather)
     except KeyError as e:
         raise HTTPException(500, f"Diagnosis returned a disease with no parameter data: {e}")
-    return {"diagnosis": diagnosis, "weather": weather, **forecast}
+    return {"diagnosis": diagnosis, "weather": weather, **forecast,
+            "candidate_plans": build_candidate_plans(diagnosis.get("crop_plan_candidates", []), extent, weather)}
 
 
 class WeatherDay(BaseModel):

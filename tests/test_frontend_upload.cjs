@@ -6,7 +6,7 @@ function elem(id){
  addEventListener(n,f){this.events[n]=f;},removeAttribute(n){delete this[n];},setAttribute(n,v){this[n]=v;},querySelectorAll(){return [];},appendChild(x){this.children.push(x);},focus(){},scrollIntoView(){}};
  elements.set(id,obj);return obj;
 }
-const document={getElementById:elem,querySelectorAll:()=>[],querySelector:s=>s==='.nav-toggle'?null:elem(s),createElement:n=>n==='canvas'?{width:0,height:0,getContext:()=>({fillRect(){},drawImage(){}}),toBlob:cb=>cb({size:850000,type:"image/jpeg"})}:elem('created-'+n),addEventListener(){}};
+let sequence=0;const document={getElementById:elem,querySelectorAll:()=>[],querySelector:s=>s==='.nav-toggle'?null:elem(s),createElement:n=>n==='canvas'?{width:0,height:0,getContext:()=>({fillRect(){},drawImage(){}}),toBlob:cb=>cb({size:850000,type:"image/jpeg"})}:elem('created-'+n+'-'+(++sequence)),addEventListener(){}};
 const pending=[],uploads=[],response=data=>({ok:true,json:async()=>data});
 const context={document,window:{scrollTo(){}},navigator:{},console,URL:{createObjectURL:f=>'blob:'+f.name,revokeObjectURL(){}},Image:class{set src(v){this.naturalWidth=3500;this.naturalHeight=2500;queueMicrotask(()=>this.onload());}},File:class{constructor(parts,name,options){this.size=parts[0].size;this.name=name;this.type=options.type;}},FormData:class{constructor(){this.entries={};}append(k,v){this.entries[k]=v;}},fetch:async (url,opts)=>{
  if(url==='/api/analyze'){uploads.push(opts.body.entries.image);return new Promise(resolve=>pending.push(resolve));}
@@ -25,5 +25,12 @@ const positive=crop=>({diagnosis:{rejected:false,guidance_blocked:true,disease_i
  assert.equal(elem('diagnosis-details').hidden,true);assert.equal(elem('treat-block').hidden,true);assert.equal(elem('dx-crop').textContent,'');assert.equal(elem('verdict-title').textContent,'No supported crop detected');assert.equal(uploads[0].size,100000);
  choose('huge.png',7000000);const large=submit();await new Promise(r=>setImmediate(r));assert.equal(uploads.at(-1).size,850000);assert.equal(uploads.at(-1).name,'huge.jpg');pending.shift()(response(positive('tomato')));await large;
  choose('stale-large.png',7000000);const stale=submit();choose('replacement.jpg');await stale;assert.equal(pending.length,0);
- console.log('PASS stale upload and rejection race, consent, prior crop reset, and oversized upload compression');
+ choose('ambiguous.jpg');const ambiguous=submit();
+ const candidate=(crop,score)=>({crop,crop_score:score,disease_score:.2,provisional:true,disease:{crop,name:'spot disease',is_healthy:false,symptoms:'spots'},care_if_confirmed:'Monitor leaves; confirm first.',simulation:null});
+ pending.shift()(response({diagnosis:{rejected:true,crop_review:true,reason:'Uncertain'},candidate_plans:[candidate('tomato',.4),candidate('potato',.25),candidate('corn',.16),candidate('rice',.15)]}));
+ await ambiguous;assert.equal(elem('candidate-plans-block').hidden,false);assert.equal(elem('candidate-plans').children.length,3);assert.equal(elem('treat-block').hidden,true);
+ const card=elem('candidate-plans').children[0];assert.ok(card.innerHTML.includes('40.00%'));assert.ok(card.innerHTML.includes('Care only if confirmed'));
+ card.children[0].events.click();assert.equal(elem('crop-select').value,'tomato');assert.equal(elem('check').hidden,false);
+ choose('replacement2.jpg');assert.equal(elem('candidate-plans-block').hidden,true);
+ console.log('PASS stale upload, rejection race, consent, prior crop reset, oversized upload compression, provisional crop cards and threshold');
 })().catch(e=>{console.error(e);process.exitCode=1});

@@ -462,3 +462,11 @@ img { max-width: 100%; display: block; }
 #crop-select {width:100%;padding:.65rem .8rem;border:1px solid #a8b5a4;border-radius:.45rem;background:#fff;color:inherit;font:inherit}
 #crop-select:focus {outline:2px solid #3c6b4a;outline-offset:2px}
 #correct-crop {margin:.25rem 0 .7rem}
+
+/* Provisional multi-crop plans, using the existing field-guide design. */
+.candidate-plan { border: 1px solid var(--rule); padding: 1rem; margin: .8rem 0; background: var(--paper-hi); border-radius: .35rem; }
+.candidate-plan h4 { margin: 0; font-family: var(--serif); font-weight: 500; font-size: 1.3rem; color: var(--moss); }
+.candidate-plan p { margin: .4rem 0; }
+.candidate-plan .candidate-score { font-size: .85rem; color: var(--ink-soft); }
+.candidate-plan .candidate-curve { display: block; width: 100%; height: auto; max-width: 32rem; margin: .5rem 0; }
+.candidate-plan .link { margin-top: .5rem; }

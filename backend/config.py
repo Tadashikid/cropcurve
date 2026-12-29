@@ -38,3 +38,6 @@ EXTENT_SEVERITY = {
 MANUAL_DEFAULTS = {"temp": 26.0, "humidity": 75.0, "rain_mm": 0.0}
 
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
+
+# Present a provisional disease scenario for every crop above this score.
+CROP_PLAN_THRESHOLD = 0.15

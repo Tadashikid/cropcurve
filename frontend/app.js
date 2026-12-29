@@ -246,9 +246,10 @@
     state.result = null;
     $("results").hidden = true;
     $("check").hidden = false;
-    for (const id of ["curve-block", "treat-block", "care-block", "diagnosis-details", "weather-block", "review-crop", "use-suggestion"]) $(id).hidden = true;
+    for (const id of ["curve-block", "treat-block", "care-block", "diagnosis-details", "weather-block", "review-crop", "use-suggestion", "candidate-plans-block"]) $(id).hidden = true;
     for (const id of ["dx-latin","dx-crop","dx-name","dx-pathogen","dx-conf","crop-result","verdict-title","verdict-sub"]) $(id).textContent = "";
     $("dx-alt").innerHTML = "";
+    $("candidate-plans").innerHTML = "";
     $("result-photo").removeAttribute("src");
     if (state.chart) { state.chart.destroy(); state.chart = null; }
   }
@@ -339,13 +340,68 @@
     const c=state.result?.diagnosis?.suggested_crop;
     if (c) { $("crop-select").value=c; $("results").hidden=true; $("check").hidden=false; $("crop-select").focus(); }
   });
+  // ---------- candidate plans (conditional, no pesticide advice) ----------
+  function candidateCurve(sim) {
+    const points = sim?.no_action;
+    if (!Array.isArray(points) || points.length < 2 || points.some(v => !Number.isFinite(v))) return "";
+    const clamp = v => Math.max(0, Math.min(1, v));
+    const coords = points.map((v, i) => `${12 + 296*i/(points.length-1)},${10 + 64*clamp(v)}`).join(" ");
+    const marker = 10 + 64*clamp(sim.threshold);
+    return `<svg class="candidate-curve" viewBox="0 0 320 96" role="img" aria-label="Hypothetical healthy leaf area without treatment">
+      <path d="M12 10 V74 H308" fill="none" stroke="var(--rule-strong)"/>
+      <line x1="12" y1="${marker}" x2="308" y2="${marker}" stroke="var(--sage)" stroke-dasharray="4 4"/>
+      <polyline points="${coords}" fill="none" stroke="var(--soil)" stroke-width="2.5"/>
+      <text x="12" y="90" font-size="10" fill="var(--ink-soft)">Today</text>
+      <text x="308" y="90" text-anchor="end" font-size="10" fill="var(--ink-soft)">Day ${points.length - 1}</text>
+    </svg>`;
+  }
+
+  function renderCandidatePlans(data) {
+    const plans = (data.candidate_plans || []).filter(p => p.crop_score > 0.15);
+    const root = $("candidate-plans");
+    root.innerHTML = "";
+    $("candidate-plans-block").hidden = !plans.length;
+    for (const plan of plans) {
+      const disease = plan.disease;
+      const cropLabel = disease?.crop || state.diseases.find(d => d.id.split("_")[0] === plan.crop)?.crop || plan.crop;
+      const card = document.createElement("article");
+      card.className = "candidate-plan";
+      const cropScore = (100*plan.crop_score).toFixed(2);
+      const conditionText = !disease ? "Condition not reliably identified" : disease.is_healthy ? "Possible healthy leaf" : "Possible " + disease.name;
+      const scoreText = plan.disease_score == null ? "" : ` · ${plan.disease_method === "field_v4" ? "Field disease score" : "Disease model score"}: ${(100*plan.disease_score).toFixed(2)}%`;
+      const sim = plan.simulation;
+      const projection = sim ? `<p><strong>Hypothetical untreated forecast:</strong> ${pct(sim.action.final_severity_no_action)}% affected by day ${sim.horizon_days} (model estimate, not a field measurement).</p>${candidateCurve(sim)}` :
+        !disease ? "" : disease.is_healthy ? "<p>If the leaf is confirmed healthy, no disease treatment is indicated.</p>" : "<p>No weather-based spread model is available for this condition.</p>";
+      card.innerHTML = `<h4>${esc(cropLabel)} · ${esc(cropScore)}%</h4>
+        <p><strong>${esc(conditionText)}</strong></p>
+        <p class="candidate-score">Crop model score: ${esc(cropScore)}%${esc(scoreText)}</p>
+        ${disease ? `<p><strong>Compare symptoms:</strong> ${esc(disease.symptoms)}</p>${projection}
+          <p><strong>Care only if confirmed:</strong> ${esc(plan.care_if_confirmed || "Ask a local agriculture officer.")}</p>` :
+          "<p>Upload a clearer leaf photo or consult an agricultural specialist before choosing any treatment.</p>"}`;
+      const confirm = document.createElement("button");
+      confirm.type = "button";
+      confirm.className = "link";
+      confirm.textContent = `Confirm ${cropLabel} and check again`;
+      confirm.addEventListener("click", () => {
+        $("crop-select").value = plan.crop;
+        $("results").hidden = true;
+        $("check").hidden = false;
+        $("crop-select").focus();
+        $("crop-select").scrollIntoView({behavior:"smooth", block:"center"});
+      });
+      card.appendChild(confirm);
+      root.appendChild(card);
+    }
+  }
+
   // ---------- results ----------
   function render(data, scroll) {
     $("check").hidden = true;
     $("results").hidden = false;
     $("result-photo").src = state.fileUrl;
     $("diagnosis-details").hidden = !!data.diagnosis.rejected;
-    $("weather-block").hidden = !!data.diagnosis.rejected;
+    $("weather-block").hidden = !data.weather;
+    renderCandidatePlans(data);
     $("review-crop").hidden = !data.diagnosis.crop_review;
     $("use-suggestion").hidden = !data.diagnosis.suggested_crop;
     if (data.diagnosis.rejected) {
@@ -354,6 +410,7 @@
       const labels=(data.diagnosis.crop_candidates || []).map(c => state.diseases.find(d => d.id.split("_")[0]===c.crop)?.crop || c.crop);
       $("verdict-sub").textContent = data.diagnosis.reason + (labels.length ? " Possible crops (unconfirmed): "+labels.join(", ")+".":"") + (data.diagnosis.suggested_crop ? " Optional vision suggestion (unconfirmed): "+data.diagnosis.suggested_crop+".":"");
       for (const id of ["curve-block","treat-block","care-block"]) $(id).hidden=true;
+      if (data.weather) renderWeather(data.weather);
       if (scroll) window.scrollTo({top:0,behavior:"smooth"});
       return;
     }
@@ -362,7 +419,7 @@
     if (data.diagnosis.guidance_blocked) {
       $("verdict").className = "verdict unknown";
       $("verdict-title").textContent = "Diagnosis needs confirmation";
-      $("verdict-sub").textContent = "Confirm the crop, retake a clear close-up, or ask an agricultural professional to verify the condition. No treatment plan has been generated.";
+      $("verdict-sub").textContent = "Confirm the crop, retake a clear close-up, or ask an agricultural professional to verify the condition. No confirmed treatment plan has been generated. See the provisional crop scenarios below when available.";
       $("curve-block").hidden = true; $("treat-block").hidden = true;
       if (state.chart) { state.chart.destroy(); state.chart = null; }
     } else {

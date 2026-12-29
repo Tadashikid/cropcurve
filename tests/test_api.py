@@ -169,3 +169,71 @@ def test_v4_disagreement_with_original_blocks_treatment(monkeypatch):
     assert r.status_code==200,r.text
     x=r.json();assert x["diagnosis"]["disease_id"]=="tomato_late_blight" and x["diagnosis"]["disease_method"]=="field_v4" and x["diagnosis"]["guidance_blocked"]
     assert x["simulation"] is None and x["recommendation"] is None
+
+
+
+def test_all_crop_candidates_above_15_percent_get_provisional_plans(monkeypatch):
+    from backend.main import classifier
+    from types import SimpleNamespace
+    logits = np.zeros(len(classifier.classes))
+    for did in ("tomato_late_blight", "potato_early_blight", "corn_maize_common_rust", "pepper_bell_bacterial_spot", "rice_brown_spot"):
+        logits[classifier.classes.index(did)] = 5
+    scores = [{"crop":"tomato","score":.31}, {"crop":"potato","score":.20},
+              {"crop":"corn","score":.18}, {"crop":"pepper","score":.16},
+              {"crop":"rice","score":.15}]
+    gate = {"obvious_nonplant":False, "accepted":False, "top":"tomato", "candidates":scores[:3],
+            "plan_candidates":scores, "disease_logits":logits, "features":(None,None,None)}
+    monkeypatch.setattr(classifier,"crop_gate",SimpleNamespace(evaluate=lambda *a,**k:gate))
+    monkeypatch.setattr(classifier,"disease_gate",None)
+    r=client.post("/api/analyze",files={"image":("leaf.jpg",_jpeg(),"image/jpeg")},data={"weather_mode":"manual","extent":"several"})
+    assert r.status_code==200,r.text
+    x=r.json()
+    assert x["diagnosis"]["rejected"] and x["recommendation"] is None and x["simulation"] is None
+    assert [p["crop"] for p in x["candidate_plans"]]==["tomato","potato","corn","pepper"]
+    assert all(p["crop_score"]>.15 and p["provisional"] and p["recommendation"] is None for p in x["candidate_plans"])
+    assert x["candidate_plans"][0]["disease"]["id"]=="tomato_late_blight"
+    assert x["candidate_plans"][0]["simulation"]["treated"]=={}
+    assert x["candidate_plans"][0]["care_if_confirmed"]
+    assert x["weather"]["source"]=="manual"
+
+
+def test_no_provisional_plans_for_obvious_nonplant(monkeypatch):
+    from backend.main import classifier
+    from types import SimpleNamespace
+    logits=np.zeros(len(classifier.classes))
+    gate={"obvious_nonplant":True,"accepted":False,"top":"tomato","candidates":[{"crop":"tomato","score":.99}],
+          "plan_candidates":[{"crop":"tomato","score":.99}],"disease_logits":logits,"features":(None,None,None)}
+    monkeypatch.setattr(classifier,"crop_gate",SimpleNamespace(evaluate=lambda *a,**k:gate))
+    r=client.post("/api/analyze",files={"image":("notplant.jpg",_jpeg(),"image/jpeg")},data={"weather_mode":"manual"})
+    assert r.status_code==200,r.text
+    x=r.json()
+    assert x["diagnosis"]["rejected"] and x["candidate_plans"]==[] and x["weather"] is None
+
+
+def test_unknown_wheat_condition_has_provisional_card_but_no_fake_disease(monkeypatch):
+    from backend.main import classifier
+    from types import SimpleNamespace
+    logits=np.zeros(len(classifier.classes)); logits[classifier.classes.index("wheat_yellow_rust")]=10
+    scores=[{"crop":"wheat","score":.98}]
+    gate={"obvious_nonplant":False,"accepted":True,"top":"wheat","candidates":scores,
+          "plan_candidates":scores,"disease_logits":logits,"features":(None,None,None)}
+    monkeypatch.setattr(classifier,"crop_gate",SimpleNamespace(evaluate=lambda *a,**k:gate))
+    monkeypatch.setattr(classifier,"disease_gate",SimpleNamespace(evaluate=lambda *a,**k:{
+        "unsupported":True,"top":"__unsupported_disease__","known":[],"accepted":False}))
+    r=client.post("/api/analyze",files={"image":("wheat.jpg",_jpeg(),"image/jpeg")},data={"weather_mode":"manual"})
+    assert r.status_code==200,r.text
+    x=r.json(); assert x["diagnosis"]["condition_review"]
+    plan=x["candidate_plans"][0]
+    assert plan["crop"]=="wheat" and plan["condition_unknown"] and plan["disease"] is None
+    assert plan["simulation"] is None and plan["recommendation"] is None
+
+
+def test_real_sample_has_candidate_plan():
+    from pathlib import Path
+    sample=Path("models/samples/tomato_late_blight__1.jpg")
+    r=client.post("/api/analyze",files={"image":(sample.name,sample.read_bytes(),"image/jpeg")},data={"weather_mode":"manual"})
+    assert r.status_code==200,r.text
+    x=r.json()
+    assert x["candidate_plans"] and x["candidate_plans"][0]["crop"]=="tomato"
+    assert x["candidate_plans"][0]["disease"]["id"]=="tomato_late_blight"
+    assert all(p["crop_score"]>.15 for p in x["candidate_plans"])
