@@ -95,6 +95,33 @@ def build_candidate_plans(candidates: list[dict], extent: str, weather: dict | N
     return plans
 
 
+def primary_preview_for(candidate: dict, diagnosis: dict, extent: str, weather: dict | None) -> dict | None:
+    """Full existing weather/treatment scenario, explicitly conditional on a plausible diagnosis."""
+    if not weather or diagnosis.get("mode") != "model":
+        return None
+    if diagnosis.get("crop_method") != "user_selected" and candidate.get("crop_score", 0) <= config.CROP_PLAN_THRESHOLD:
+        return None
+    did = candidate.get("disease_id")
+    if not did or did not in data_store.diseases():
+        return None
+    if did.split("_")[0] != candidate.get("crop"):
+        return None
+    preview = build_forecast(did, extent, weather)
+    # A crop-review rejection remains a rejection in the API. For the conditional
+    # main result only, reflect the strongest supported candidate without asserting certainty.
+    display = dict(diagnosis)
+    if diagnosis.get("rejected"):
+        score = candidate.get("disease_score") or 0
+        display.update(rejected=False, original_rejected=True, crop=candidate["crop"],
+                       crop_score=candidate["crop_score"], disease_id=did,
+                       disease_method=candidate.get("disease_method"), confidence=score,
+                       top=[{"disease_id": did, "confidence": score}], low_confidence=True,
+                       guidance_blocked=True, crop_needs_confirmation=True)
+    preview["diagnosis"] = display
+    preview["provisional"] = True
+    return preview
+
+
 async def resolve_weather(mode, lat, lon, city, temp, humidity, rain_mm) -> dict:
     horizon = config.FORECAST_DAYS
     warning = None
@@ -192,23 +219,38 @@ async def analyze(
         if any(c.get("disease_id") in data_store.diseases() and
                c["crop_score"] > config.CROP_PLAN_THRESHOLD for c in candidates):
             weather = await resolve_weather(weather_mode, lat, lon, (city or "").strip() or None, temp, humidity, rain_mm)
+        plans = build_candidate_plans(candidates, extent, weather)
+        preview = None
+        if diagnosis.get("crop_review") and plans:
+            # Use only the highest-scoring supported crop. Never silently skip
+            # an unknown condition to act on a less likely alternative.
+            preview = primary_preview_for(plans[0], diagnosis, extent, weather)
         return {"diagnosis": diagnosis, "weather": weather, "disease": None, "extent": extent,
                 "recommendation": None, "simulation": None,
-                "candidate_plans": build_candidate_plans(candidates, extent, weather)}
+                "candidate_plans": plans, "primary_preview": preview}
 
     weather = await resolve_weather(weather_mode, lat, lon, (city or "").strip() or None, temp, humidity, rain_mm)
+    preview = None
+    # A manually selected crop is not an automatic confidence estimate.
+    below_threshold = (diagnosis.get("crop_method") != "user_selected" and
+                       diagnosis.get("crop_score", 0) <= config.CROP_PLAN_THRESHOLD)
+    if below_threshold:
+        diagnosis["guidance_blocked"] = True
+        diagnosis["crop_needs_confirmation"] = True
     try:
         if diagnosis["guidance_blocked"]:
             disease = data_store.get_disease(diagnosis["disease_id"])
             forecast = {"disease": {**data_store.summary(disease), "pathogen": disease["pathogen"],
                         "symptoms": disease["symptoms"], "favoured_by": disease["favoured_by"]},
                         "extent": extent, "recommendation": None, "simulation": None}
+            preview = primary_preview_for(diagnosis, diagnosis, extent, weather)
         else:
             forecast = build_forecast(diagnosis["disease_id"], extent, weather)
     except KeyError as e:
         raise HTTPException(500, f"Diagnosis returned a disease with no parameter data: {e}")
     return {"diagnosis": diagnosis, "weather": weather, **forecast,
-            "candidate_plans": build_candidate_plans(diagnosis.get("crop_plan_candidates", []), extent, weather)}
+            "candidate_plans": build_candidate_plans(diagnosis.get("crop_plan_candidates", []), extent, weather),
+            "primary_preview": preview}
 
 
 class WeatherDay(BaseModel):

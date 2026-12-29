@@ -199,12 +199,12 @@
         </div>
 
         <section class="block" id="treat-block">
-          <h3>What to spray</h3>
+          <h3 id="treat-title">What to spray</h3>
           <div id="rec-body"></div>
         </section>
 
         <section class="block" id="care-block">
-          <h3>Also do this</h3>
+          <h3 id="care-title">Also do this</h3>
           <p id="care"></p>
         </section>
 
@@ -215,14 +215,6 @@
             <div class="table-scroll"><table class="days" id="days"></table></div>
           </div>
            <p class="hint">Weather data © <a href="https://openweathermap.org/" rel="noopener">OpenWeather</a></p>
-        </section>
-
-        <section id="candidate-plans-block" hidden aria-labelledby="candidate-plans-title">
-          <details id="candidate-plans-details">
-            <summary id="candidate-plans-title">Explore possible crop disease plans (&gt;15%)</summary>
-            <p class="hint">These are separate what-if scenarios, not confirmed diagnoses. Confirm the crop and condition before spraying, removing plants, or changing treatment.</p>
-            <div id="candidate-plans"></div>
-          </details>
         </section>
 
         <div class="again">
@@ -237,7 +229,7 @@
       <ol class="steps">
         <li>
           <h3>It names the problem</h3>
-          <p>The model suggests a crop and condition from your photograph. You can also select the crop yourself. Uncertain results need verification before treatment advice is shown.</p>
+          <p>The model suggests a crop and condition from your photograph. You can also select the crop yourself. An uncertain result shows a conditional plan only when a plausible crop and disease are identified. Confirm both before treating.</p>
         </li>
         <li>
           <h3>It reads your weather</h3>

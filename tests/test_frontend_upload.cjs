@@ -26,11 +26,17 @@ const positive=crop=>({diagnosis:{rejected:false,guidance_blocked:true,disease_i
  choose('huge.png',7000000);const large=submit();await new Promise(r=>setImmediate(r));assert.equal(uploads.at(-1).size,850000);assert.equal(uploads.at(-1).name,'huge.jpg');pending.shift()(response(positive('tomato')));await large;
  choose('stale-large.png',7000000);const stale=submit();choose('replacement.jpg');await stale;assert.equal(pending.length,0);
  choose('ambiguous.jpg');const ambiguous=submit();
- const candidate=(crop,score)=>({crop,crop_score:score,disease_score:.2,provisional:true,disease:{crop,name:'spot disease',is_healthy:false,symptoms:'spots'},care_if_confirmed:'Monitor leaves; confirm first.',simulation:null});
- pending.shift()(response({diagnosis:{rejected:true,crop_review:true,reason:'Uncertain'},candidate_plans:[candidate('tomato',.4),candidate('potato',.25),candidate('corn',.16),candidate('rice',.15)]}));
- await ambiguous;assert.equal(elem('candidate-plans-block').hidden,false);assert.equal(elem('candidate-plans-details').open,false);assert.equal(elem('candidate-plans-title').textContent,'Explore possible crop plans (3 above 15%)');assert.equal(elem('candidate-plans').children.length,3);assert.equal(elem('treat-block').hidden,true);
- const card=elem('candidate-plans').children[0];assert.ok(card.innerHTML.includes('40.00%'));assert.ok(card.innerHTML.includes('Care only if confirmed'));
- card.children[0].events.click();assert.equal(elem('crop-select').value,'tomato');assert.equal(elem('check').hidden,false);
- choose('replacement2.jpg');assert.equal(elem('candidate-plans-block').hidden,true);
- console.log('PASS stale upload, rejection race, consent, prior crop reset, oversized upload compression, provisional crop cards and threshold');
+ const original=positive('tomato'); original.diagnosis.crop_score=.27; original.diagnosis.low_confidence=true;
+ const dx={...original.diagnosis,disease_id:'tomato_late_blight',top:[{disease_id:'tomato_late_blight',confidence:.21}]};
+ const disease={...original.disease,id:'tomato_late_blight',name:'Late blight',is_healthy:false};
+ const weather={source:'manual',days:[{date:'2026-12-29',temp:20,humidity:90,rain_mm:1},{date:'2026-12-30',temp:20,humidity:90,rain_mm:1}]};
+ const sim={horizon_days:2,threshold:.1,no_action:[.02,.03,.05],treated:{},action:{status:'low_risk'}};
+ pending.shift()(response({diagnosis:dx,disease,weather,recommendation:null,simulation:null,
+   primary_preview:{diagnosis:dx,disease,provisional:true,simulation:sim,recommendation:{primary:null,notes:['Confirm first'],cultural_practices:'Monitor leaves'}}}));
+ await ambiguous;assert.equal(elem('verdict-title').textContent,'If confirmed: No spray needed yet.');assert.equal(elem('curve-block').hidden,false);
+ assert.equal(elem('treat-title').textContent,'Treatment options if confirmed');assert.equal(elem('treat-block').hidden,false);assert.ok(elem('readout').innerHTML.includes('If the crop and disease are confirmed'));
+ choose('too-low.jpg');const below=submit();pending.shift()(response({...original,diagnosis:{...original.diagnosis,crop_score:.1},primary_preview:null}));await below;
+ assert.equal(elem('verdict-title').textContent,'Diagnosis needs confirmation');assert.equal(elem('curve-block').hidden,true);
+ assert.ok(!fs.readFileSync(path.join(__dirname,'../frontend/index.html'),'utf8').includes('candidate-plans-details'));
+ console.log('PASS stale upload, rejection race, consent, prior crop reset, oversized upload compression, conditional primary chart and threshold; no dropdown');
 })().catch(e=>{console.error(e);process.exitCode=1});

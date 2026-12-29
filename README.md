@@ -16,7 +16,7 @@ The original model and all inference assets are included in the Git checkout; no
 
 See model source and attribution notes in `models/` and aggregate V5 benchmark in `docs/v5-api-metrics.json`. Run `python -m pytest -q` and `node tests/test_frontend_upload.cjs` before release.
 
-**Multi-crop provisional plans:** Each supported crop with a raw prediction score strictly above 15% gets its own possible disease, symptom comparison, care-if-confirmed notes and untreated weather projection where disease parameters exist. Unknown conditions and non-plant images are never assigned a fabricated disease plan. Existing confirmed-treatment safeguards remain unchanged.
+**Main result threshold:** The original main forecast and treatment layout is shown for the strongest supported crop above 15% confidence (or a crop explicitly selected by the user) when a likely disease is identifiable. Uncertain disease plans are clearly labeled conditional, and the top-level automatic recommendation remains withheld. Photos below the threshold, obvious non-plants, and unsupported conditions are not assigned a fabricated plan. No alternate-plan dropdown is displayed.
 
 ## Start here: the order to do things in
 

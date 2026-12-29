@@ -237,3 +237,42 @@ def test_real_sample_has_candidate_plan():
     assert x["candidate_plans"] and x["candidate_plans"][0]["crop"]=="tomato"
     assert x["candidate_plans"][0]["disease"]["id"]=="tomato_late_blight"
     assert all(p["crop_score"]>.15 for p in x["candidate_plans"])
+
+
+
+@pytest.mark.parametrize("score,expected", [(0.149,False),(0.151,True),(0.97,True)])
+def test_15_percent_primary_treatment_scenario(monkeypatch,score,expected):
+    from backend.main import classifier
+    diagnosis={"disease_id":"tomato_late_blight","confidence":.21,"low_confidence":True,
+               "top":[{"disease_id":"tomato_late_blight","confidence":.21}],"quality_warnings":[],
+               "mode":"model","crop":"tomato","crop_score":score,"crop_method":"field_v3",
+               "crop_candidates":[],"crop_needs_confirmation":False,"guidance_blocked":True}
+    monkeypatch.setattr(classifier,"predict",lambda *a,**k:diagnosis)
+    r=client.post("/api/analyze",files={"image":("leaf.jpg",_jpeg(),"image/jpeg")},data={"weather_mode":"manual","temp":"20","humidity":"92"})
+    assert r.status_code==200,r.text
+    x=r.json()
+    assert x["diagnosis"]["guidance_blocked"]
+    assert x["recommendation"] is None and x["simulation"] is None
+    assert bool(x["primary_preview"])==expected
+    if expected:
+        assert x["primary_preview"]["provisional"]
+        assert x["primary_preview"]["simulation"]["no_action"]
+        assert x["primary_preview"]["simulation"]["treated"]["0"]
+        assert x["primary_preview"]["recommendation"]["primary"] is not None
+
+
+def test_ambiguous_crop_over_threshold_gets_one_primary_preview(monkeypatch):
+    from backend.main import classifier
+    candidate={"crop":"tomato","crop_score":.31,"disease_id":"tomato_late_blight","disease_score":.21,
+               "disease_method":"original_model","condition_unknown":False}
+    monkeypatch.setattr(classifier,"predict",lambda *a,**k:{
+        "rejected":True,"crop_review":True,"mode":"model","crop_method":"field_v3",
+        "guidance_blocked":True,"quality_warnings":[],"crop_plan_candidates":[candidate]})
+    r=client.post("/api/analyze",files={"image":("leaf.jpg",_jpeg(),"image/jpeg")},data={"weather_mode":"manual"})
+    assert r.status_code==200,r.text
+    x=r.json()
+    assert x["diagnosis"]["rejected"] and x["recommendation"] is None
+    assert x["primary_preview"]["provisional"] and x["primary_preview"]["diagnosis"]["original_rejected"]
+    assert x["primary_preview"]["disease"]["id"]=="tomato_late_blight"
+    assert x["primary_preview"]["simulation"]["treated"]
+    assert "candidate-plans-details" not in client.get("/").text
