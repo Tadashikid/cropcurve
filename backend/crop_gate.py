@@ -3,6 +3,7 @@ from pathlib import Path
 import json,hashlib
 import numpy as np
 from PIL import Image
+from .model_assets import resolve_bioclip
 def _softmax(z):
  a=np.exp(z-z.max());return a/a.sum()
 def _norm(a):return a/max(float(np.linalg.norm(a)),1e-8)
@@ -19,7 +20,7 @@ class CropGate:
   o=ort.SessionOptions();o.intra_op_num_threads=4;o.inter_op_num_threads=1
   self.mobile=ort.InferenceSession(str(d/'crop_v3_mobile.onnx'),sess_options=o,providers=['CPUExecutionProvider'])
   self.clip=ort.InferenceSession(str(d/'crop_clip_vision.onnx'),sess_options=o,providers=['CPUExecutionProvider'])
-  self.bio=ort.InferenceSession(str(d/'crop_bioclip_vision.onnx'),sess_options=o,providers=['CPUExecutionProvider']) if self.meta.get("bio_weight",0)>0 else None
+  self.bio=ort.InferenceSession(str(resolve_bioclip(d)),sess_options=o,providers=['CPUExecutionProvider']) if self.meta.get("bio_weight",0)>0 else None
   self.orange=None
   if (d/'crop_v4_orange_head.npz').exists() and (d/'crop_v4_orange_meta.json').exists():
    self.orange_meta=json.loads((d/'crop_v4_orange_meta.json').read_text())

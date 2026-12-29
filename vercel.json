@@ -1,0 +1,8 @@
+{
+  "functions": {
+    "backend/main.py": {
+      "excludeFiles": "{models/crop_bioclip_vision.onnx,ml/**,tests/**,docs/**}",
+      "maxDuration": 60
+    }
+  }
+}
