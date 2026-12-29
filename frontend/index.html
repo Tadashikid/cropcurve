@@ -72,6 +72,13 @@
 
           <div class="details">
             <div class="row">
+              <label class="row-label" for="crop-select">Which crop is this?</label>
+              <div class="row-body">
+                <select id="crop-select" aria-describedby="crop-hint"><option value="">Detect automatically (16 crops, V5)</option><option value="__v2__">Previous field model (13 crops)</option><option value="__legacy__">Original model (all 16 crops)</option></select>
+                <div id="vision-consent-box" hidden><label><input id="vision-consent" type="checkbox"> Optional Groq vision check if uncertain (sends this photo to Groq)</label><p class="hint">Use only with a free-plan key you configure. No paid fallback.</p></div><p class="hint" id="crop-hint">The local crop-first model suggests a species. Select the actual crop to confirm an uncertain or incorrect suggestion.</p>
+              </div>
+            </div>
+            <div class="row">
               <p class="row-label" id="extent-label">How much of the crop is affected?</p>
               <div class="row-body">
                 <div class="segmented" role="radiogroup" aria-labelledby="extent-label">
@@ -151,12 +158,14 @@
           <figcaption>Your photo</figcaption>
         </figure>
 
-        <div class="diagnosis">
+        <div class="diagnosis" id="diagnosis-details">
           <p class="dx-crop"><em id="dx-latin"></em><span id="dx-crop"></span></p>
           <h2 class="dx-name" id="dx-name"></h2>
           <p class="dx-pathogen" id="dx-pathogen"></p>
           <div class="meter" aria-hidden="true"><span id="dx-bar"></span></div>
           <p class="meter-text" id="dx-conf"></p>
+          <p class="hint" id="crop-result"></p>
+          <button type="button" class="link" id="correct-crop">Change or confirm crop</button>
           <div id="dx-alt"></div>
           <ul class="warnings" id="dx-warnings"></ul>
           <dl class="facts">
@@ -169,7 +178,7 @@
       <div class="outlook">
         <div class="verdict" id="verdict">
           <h2 id="verdict-title"></h2>
-          <p id="verdict-sub"></p>
+          <p id="verdict-sub"></p><button type="button" class="link" id="review-crop" hidden>Confirm crop manually</button><button type="button" class="link" id="use-suggestion" hidden>Use suggested crop</button>
         </div>
 
         <div class="curve" id="curve-block">
@@ -194,12 +203,12 @@
           <div id="rec-body"></div>
         </section>
 
-        <section class="block">
+        <section class="block" id="care-block">
           <h3>Also do this</h3>
           <p id="care"></p>
         </section>
 
-        <section class="block">
+        <section class="block" id="weather-block">
           <h3>Weather we used</h3>
           <div>
             <p class="hint" id="weather-meta"></p>
@@ -220,7 +229,7 @@
       <ol class="steps">
         <li>
           <h3>It names the problem</h3>
-          <p>A neural network trained on about 70,000 leaf photos identifies the crop and the condition, and tells you how sure it is. When it isn’t sure, it shows its second guess.</p>
+          <p>The model suggests a crop and condition from your photograph. You can also select the crop yourself. Uncertain results need verification before treatment advice is shown.</p>
         </li>
         <li>
           <h3>It reads your weather</h3>

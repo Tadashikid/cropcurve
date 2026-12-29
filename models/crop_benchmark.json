@@ -1,0 +1,338 @@
+{
+  "dataset": "PlantDoc official test split, cleaned; full original CropCurve training images unavailable to check cross-dataset overlap",
+  "raw_count": {
+    "train": 2342,
+    "test": 236
+  },
+  "unreadable": [],
+  "unmapped": [],
+  "cleaning": {
+    "train_duplicates_removed": 52,
+    "test_duplicates_removed": 0,
+    "conflicting_label_images": 28
+  },
+  "train_count": 2264,
+  "test_count": 234,
+  "validation_count": 453,
+  "field_crops": [
+    "apple",
+    "blueberry",
+    "cherry",
+    "corn",
+    "grape",
+    "peach",
+    "pepper",
+    "potato",
+    "raspberry",
+    "soybean",
+    "squash",
+    "strawberry",
+    "tomato"
+  ],
+  "selected": {
+    "C": 0.01,
+    "alpha": 1.0,
+    "validation_balanced_accuracy": 0.7603741340113521,
+    "validation_accuracy": 0.7880794701986755
+  },
+  "baseline_top_disease": {
+    "n": 234,
+    "accuracy": 0.23504273504273504,
+    "balanced_accuracy": 0.2579568292166744,
+    "macro_f1": 0.2295055848475785,
+    "per_crop": {
+      "apple": {
+        "n": 29,
+        "recall": 0.10344827586206896
+      },
+      "blueberry": {
+        "n": 11,
+        "recall": 0.36363636363636365
+      },
+      "cherry": {
+        "n": 10,
+        "recall": 0.0
+      },
+      "corn": {
+        "n": 26,
+        "recall": 0.2692307692307692
+      },
+      "grape": {
+        "n": 20,
+        "recall": 0.7
+      },
+      "peach": {
+        "n": 9,
+        "recall": 0.0
+      },
+      "pepper": {
+        "n": 17,
+        "recall": 0.35294117647058826
+      },
+      "potato": {
+        "n": 14,
+        "recall": 0.07142857142857142
+      },
+      "raspberry": {
+        "n": 7,
+        "recall": 1.0
+      },
+      "soybean": {
+        "n": 8,
+        "recall": 0.0
+      },
+      "squash": {
+        "n": 6,
+        "recall": 0.3333333333333333
+      },
+      "strawberry": {
+        "n": 8,
+        "recall": 0.0
+      },
+      "tomato": {
+        "n": 69,
+        "recall": 0.15942028985507245
+      }
+    }
+  },
+  "baseline_crop_probability_sum": {
+    "n": 234,
+    "accuracy": 0.20085470085470086,
+    "balanced_accuracy": 0.22683840171578204,
+    "macro_f1": 0.21861419850725727,
+    "per_crop": {
+      "apple": {
+        "n": 29,
+        "recall": 0.13793103448275862
+      },
+      "blueberry": {
+        "n": 11,
+        "recall": 0.2727272727272727
+      },
+      "cherry": {
+        "n": 10,
+        "recall": 0.0
+      },
+      "corn": {
+        "n": 26,
+        "recall": 0.23076923076923078
+      },
+      "grape": {
+        "n": 20,
+        "recall": 0.65
+      },
+      "peach": {
+        "n": 9,
+        "recall": 0.0
+      },
+      "pepper": {
+        "n": 17,
+        "recall": 0.29411764705882354
+      },
+      "potato": {
+        "n": 14,
+        "recall": 0.07142857142857142
+      },
+      "raspberry": {
+        "n": 7,
+        "recall": 0.8571428571428571
+      },
+      "soybean": {
+        "n": 8,
+        "recall": 0.0
+      },
+      "squash": {
+        "n": 6,
+        "recall": 0.3333333333333333
+      },
+      "strawberry": {
+        "n": 8,
+        "recall": 0.0
+      },
+      "tomato": {
+        "n": 69,
+        "recall": 0.10144927536231885
+      }
+    }
+  },
+  "field_head": {
+    "n": 234,
+    "accuracy": 0.7948717948717948,
+    "balanced_accuracy": 0.7763308344554486,
+    "macro_f1": 0.7563290261526961,
+    "per_crop": {
+      "apple": {
+        "n": 29,
+        "recall": 0.7931034482758621
+      },
+      "blueberry": {
+        "n": 11,
+        "recall": 0.36363636363636365
+      },
+      "cherry": {
+        "n": 10,
+        "recall": 0.2
+      },
+      "corn": {
+        "n": 26,
+        "recall": 1.0
+      },
+      "grape": {
+        "n": 20,
+        "recall": 0.9
+      },
+      "peach": {
+        "n": 9,
+        "recall": 0.8888888888888888
+      },
+      "pepper": {
+        "n": 17,
+        "recall": 0.5882352941176471
+      },
+      "potato": {
+        "n": 14,
+        "recall": 0.6428571428571429
+      },
+      "raspberry": {
+        "n": 7,
+        "recall": 1.0
+      },
+      "soybean": {
+        "n": 8,
+        "recall": 0.875
+      },
+      "squash": {
+        "n": 6,
+        "recall": 1.0
+      },
+      "strawberry": {
+        "n": 8,
+        "recall": 1.0
+      },
+      "tomato": {
+        "n": 69,
+        "recall": 0.8405797101449275
+      }
+    }
+  },
+  "proposed_blend": {
+    "n": 234,
+    "accuracy": 0.7948717948717948,
+    "balanced_accuracy": 0.7763308344554486,
+    "macro_f1": 0.7563290261526961,
+    "per_crop": {
+      "apple": {
+        "n": 29,
+        "recall": 0.7931034482758621
+      },
+      "blueberry": {
+        "n": 11,
+        "recall": 0.36363636363636365
+      },
+      "cherry": {
+        "n": 10,
+        "recall": 0.2
+      },
+      "corn": {
+        "n": 26,
+        "recall": 1.0
+      },
+      "grape": {
+        "n": 20,
+        "recall": 0.9
+      },
+      "peach": {
+        "n": 9,
+        "recall": 0.8888888888888888
+      },
+      "pepper": {
+        "n": 17,
+        "recall": 0.5882352941176471
+      },
+      "potato": {
+        "n": 14,
+        "recall": 0.6428571428571429
+      },
+      "raspberry": {
+        "n": 7,
+        "recall": 1.0
+      },
+      "soybean": {
+        "n": 8,
+        "recall": 0.875
+      },
+      "squash": {
+        "n": 6,
+        "recall": 1.0
+      },
+      "strawberry": {
+        "n": 8,
+        "recall": 1.0
+      },
+      "tomato": {
+        "n": 69,
+        "recall": 0.8405797101449275
+      }
+    }
+  },
+  "guarded_blend": {
+    "n": 234,
+    "accuracy": 0.3247863247863248,
+    "balanced_accuracy": 0.4112608881429222,
+    "macro_f1": 0.4087688129715466,
+    "per_crop": {
+      "apple": {
+        "n": 29,
+        "recall": 0.3103448275862069
+      },
+      "blueberry": {
+        "n": 11,
+        "recall": 0.18181818181818182
+      },
+      "cherry": {
+        "n": 10,
+        "recall": 0.1
+      },
+      "corn": {
+        "n": 26,
+        "recall": 0.2692307692307692
+      },
+      "grape": {
+        "n": 20,
+        "recall": 0.65
+      },
+      "peach": {
+        "n": 9,
+        "recall": 0.2222222222222222
+      },
+      "pepper": {
+        "n": 17,
+        "recall": 0.35294117647058826
+      },
+      "potato": {
+        "n": 14,
+        "recall": 0.07142857142857142
+      },
+      "raspberry": {
+        "n": 7,
+        "recall": 1.0
+      },
+      "soybean": {
+        "n": 8,
+        "recall": 0.5
+      },
+      "squash": {
+        "n": 6,
+        "recall": 0.5
+      },
+      "strawberry": {
+        "n": 8,
+        "recall": 1.0
+      },
+      "tomato": {
+        "n": 69,
+        "recall": 0.18840579710144928
+      }
+    }
+  }
+}

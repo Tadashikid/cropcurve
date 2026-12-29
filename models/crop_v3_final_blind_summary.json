@@ -1,0 +1,65 @@
+{
+  "n": 215,
+  "known_n": 215,
+  "known_correct": 204,
+  "known_wrong": 11,
+  "known_abstained": 0,
+  "original_correct": 45,
+  "v2_correct": 70,
+  "nonwheat_n": 185,
+  "original_false_wheat": 166,
+  "new_false_wheat": 9,
+  "median_api_seconds": 0.30007743900000605,
+  "historical_nonplant_n": 10,
+  "historical_nonplant_rejected": 10,
+  "per_crop": {
+    "corn": {
+      "n": 59,
+      "correct": 57,
+      "original_correct": 13,
+      "rejected": 0,
+      "wrong": 2
+    },
+    "rice": {
+      "n": 96,
+      "correct": 87,
+      "original_correct": 2,
+      "rejected": 0,
+      "wrong": 9
+    },
+    "tomato": {
+      "n": 30,
+      "correct": 30,
+      "original_correct": 0,
+      "rejected": 0,
+      "wrong": 0
+    },
+    "wheat": {
+      "n": 30,
+      "correct": 30,
+      "original_correct": 30,
+      "rejected": 0,
+      "wrong": 0
+    }
+  },
+  "per_source": {
+    "Project-AgML/corn_leaf_disease_classification": {
+      "n": 59,
+      "correct": 57,
+      "original_correct": 13,
+      "rejected": 0
+    },
+    "Project-AgML/rice_panicle_detection": {
+      "n": 96,
+      "correct": 87,
+      "original_correct": 2,
+      "rejected": 0
+    },
+    "iNaturalist final new authors (2025\u20132026)": {
+      "n": 60,
+      "correct": 60,
+      "original_correct": 30,
+      "rejected": 0
+    }
+  }
+}

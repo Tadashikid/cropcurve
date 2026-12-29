@@ -14,7 +14,7 @@ from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from . import config, data_store
+from . import config, data_store, vision_fallback
 from .classifier import Classifier, ImageError
 from .recommend import recommend
 from .simulation import DiseaseParams, Treatment, growth_rate, risk_level, run_scenarios
@@ -95,6 +95,18 @@ def health():
         "model_loaded": classifier.loaded,
         "model_error": classifier.load_error,
         "n_classes": len(classifier.classes),
+        "crops": classifier.crops,
+        "crop_model_loaded": classifier.crop_head is not None,
+        "crop_v3_loaded": classifier.crop_gate is not None,
+        "crop_v3_error": classifier.crop_gate_error,
+        "crop_v5_loaded": bool(classifier.crop_gate and getattr(classifier.crop_gate, "v5", None)),
+        "crop_v5_targets": classifier.crop_gate.v5[1]["targets"] if classifier.crop_gate and getattr(classifier.crop_gate, "v5", None) else [],
+        "disease_v4_loaded": classifier.disease_gate is not None,
+        "disease_v4_crops": classifier.disease_gate.enabled if classifier.disease_gate is not None else [],
+        "disease_v4_error": classifier.disease_gate_error,
+        "vision_fallback_available": vision_fallback.available(),
+        "field_crops": classifier.crop_head["field_crops"] if classifier.crop_head else [],
+        "crop_model_error": classifier.crop_model_error,
         "weather_key_configured": bool(config.OPENWEATHER_API_KEY),
         "forecast_days": config.FORECAST_DAYS,
         "max_spray_delay": config.MAX_SPRAY_DELAY,
@@ -124,6 +136,8 @@ def list_samples():
 @app.post("/api/analyze")
 async def analyze(
     image: UploadFile = File(...),
+    crop: str = Form(""),
+    vision_consent: bool = Form(False),
     extent: Extent = Form("few"),
     weather_mode: Literal["auto", "manual"] = Form("auto"),
     lat: float | None = Form(None),
@@ -139,13 +153,26 @@ async def analyze(
     if len(data) > config.MAX_UPLOAD_BYTES:
         raise HTTPException(413, "The photo is larger than 10 MB. Use a smaller photo.")
     try:
-        diagnosis = classifier.predict(data, image.filename or "")
+        diagnosis = classifier.predict(data, image.filename or "", crop.strip().lower() or None)
     except ImageError as e:
         raise HTTPException(400, str(e))
 
+    if diagnosis.get("rejected"):
+        if vision_consent and diagnosis.get("crop_review") and vision_fallback.available():
+            suggestion = await vision_fallback.suggest(data, classifier.crops)
+            if suggestion:
+                diagnosis["suggested_crop"] = suggestion
+        return {"diagnosis": diagnosis, "weather": None, "disease": None, "extent": extent, "recommendation": None, "simulation": None}
+
     weather = await resolve_weather(weather_mode, lat, lon, (city or "").strip() or None, temp, humidity, rain_mm)
     try:
-        forecast = build_forecast(diagnosis["disease_id"], extent, weather)
+        if diagnosis["guidance_blocked"]:
+            disease = data_store.get_disease(diagnosis["disease_id"])
+            forecast = {"disease": {**data_store.summary(disease), "pathogen": disease["pathogen"],
+                        "symptoms": disease["symptoms"], "favoured_by": disease["favoured_by"]},
+                        "extent": extent, "recommendation": None, "simulation": None}
+        else:
+            forecast = build_forecast(diagnosis["disease_id"], extent, weather)
     except KeyError as e:
         raise HTTPException(500, f"Diagnosis returned a disease with no parameter data: {e}")
     return {"diagnosis": diagnosis, "weather": weather, **forecast}

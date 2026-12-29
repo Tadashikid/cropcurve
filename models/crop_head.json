@@ -1,0 +1,21 @@
+{
+  "base_sha256": "6b23d0f7938573b30f23130ee897e01fcc5047eef3fc8e26323c525022c3cdfb",
+  "field_crops": [
+    "apple",
+    "blueberry",
+    "cherry",
+    "corn",
+    "grape",
+    "peach",
+    "pepper",
+    "potato",
+    "raspberry",
+    "soybean",
+    "squash",
+    "strawberry",
+    "tomato"
+  ],
+  "blend_alpha": 1.0,
+  "enabled": true,
+  "note": "Crop head is not disease validation; rice/wheat/orange not covered by PlantDoc."
+}

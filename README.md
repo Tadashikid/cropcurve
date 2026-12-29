@@ -2,11 +2,19 @@
 
 *See the disease before it sees your harvest.* Team **SpotItFirst**.
 
-Photograph a leaf. CropCurve identifies the crop and the condition (38 classes across 14 crops),
+Photograph a leaf. CropCurve identifies the crop and the condition (57 classes across 16 crops),
 reads the local weather forecast, simulates how fast the disease will spread, and shows **the last
 good day to treat it**, with a matched spray recommendation.
 
 ---
+
+## V5 model release
+
+The automatic crop-first ensemble combines MobileNet, CLIP and BioCLIP with the V4 wheat disease head and V5 crop verifier. On 193 newly evaluated supported crop photos, the V4-to-V5 API crop identity result improved from 165/193 (85.5%) to 179/193 (92.7%); tomato improved from 41/60 to 55/60. These are dataset-specific crop recognition results, not field disease accuracy. The previous wheat disease head and original 57-class disease model are retained. Experimental disease heads that failed independent evaluation were not enabled. Unsupported plant rejection remains limited; uncertain results should be reviewed.
+
+The original model and all inference assets are included; no external vision service is required. The optional third-party crop suggestion is disabled by default; it only sends a resized photo when configured and explicitly selected by the visitor. Do not enable it without reviewing provider terms and updating the privacy notice.
+
+See model source and attribution notes in `models/` and aggregate V5 benchmark in `docs/v5-api-metrics.json`. Run `python -m pytest -q` and `node tests/test_frontend_upload.cjs` before release.
 
 ## Start here: the order to do things in
 
@@ -73,11 +81,11 @@ You're using the Kaggle dataset **New Plant Diseases Dataset (Augmented)** (`vip
 
 ## 3. Pesticides and weather: how to switch a disease "on"
 
-Each of the 38 classes works at one of three levels, controlled purely by the CSV files:
+Each of the 57 classes works at one of three levels, controlled purely by the CSV files:
 
 | Level | What the farmer sees | What you need |
 |---|---|---|
-| Diagnosis only | Name, cause, symptoms, care steps | A row in `data/diseases.csv` (all 38 have one) |
+| Diagnosis only | Name, cause, symptoms, care steps | A row in `data/diseases.csv` (all 57 have one) |
 | + spread forecast | The curve and "act before [date]" | The 7 weather columns filled in for that row |
 | + spray advice | The "spray by [date]" verdict, a curve per spray day, the product and dose | Rows in `data/pesticides.csv` for that disease id |
 
@@ -122,7 +130,7 @@ still behave sensibly.
   1. Tomato late blight with "Cool and rainy" gives "Spray by [date]". Drag the "What if I wait" slider.
   2. The same leaf with "Hot and dry" gives "No spray needed yet". Same disease, different weather, different decision. This is your differentiator.
   3. A healthy leaf: no spray, which saves money.
-  4. A leaf from another crop, to show breadth (38 conditions).
+  4. A leaf from another crop, to show breadth (57 conditions).
 - [ ] The "Try a sample" leaves are real dataset photos, which makes for a reliable live demo
 - [ ] For an offline venue, download `chart.umd.min.js` (Chart.js 4.4.1) into `frontend/vendor/`
 - [ ] For a public link from your laptop: `ngrok http 8000`
@@ -141,7 +149,7 @@ frontend/          index.html, styles.css, app.js (plain JS + Chart.js)
 ml/
   train.py                       training + ONNX export + sample photos
   CropCurve_Train_Kaggle.ipynb   the same script, ready to run on Kaggle
-data/              diseases.csv (38 classes), pesticides.csv
+data/              diseases.csv (57 classes), pesticides.csv
 models/            put the trained model here
 tests/
 ```

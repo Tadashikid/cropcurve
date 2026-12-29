@@ -1,0 +1,234 @@
+{
+  "total": {
+    "n": 211,
+    "supported": 193,
+    "unsupported": 18,
+    "gain": 14,
+    "loss": 0,
+    "v4": {
+      "crop_correct": 165,
+      "supported_rejected": 1,
+      "unsupported_rejected": 2,
+      "error_count": 0
+    },
+    "v5": {
+      "crop_correct": 179,
+      "supported_rejected": 1,
+      "unsupported_rejected": 2,
+      "error_count": 0
+    }
+  },
+  "per_crop": {
+    "apple": {
+      "n": 16,
+      "supported": 16,
+      "unsupported": 0,
+      "gain": 0,
+      "loss": 0,
+      "v4": {
+        "crop_correct": 15,
+        "supported_rejected": 0,
+        "unsupported_rejected": 0,
+        "error_count": 0
+      },
+      "v5": {
+        "crop_correct": 15,
+        "supported_rejected": 0,
+        "unsupported_rejected": 0,
+        "error_count": 0
+      }
+    },
+    "corn": {
+      "n": 25,
+      "supported": 25,
+      "unsupported": 0,
+      "gain": 0,
+      "loss": 0,
+      "v4": {
+        "crop_correct": 21,
+        "supported_rejected": 1,
+        "unsupported_rejected": 0,
+        "error_count": 0
+      },
+      "v5": {
+        "crop_correct": 21,
+        "supported_rejected": 1,
+        "unsupported_rejected": 0,
+        "error_count": 0
+      }
+    },
+    "grape": {
+      "n": 18,
+      "supported": 18,
+      "unsupported": 0,
+      "gain": 0,
+      "loss": 0,
+      "v4": {
+        "crop_correct": 17,
+        "supported_rejected": 0,
+        "unsupported_rejected": 0,
+        "error_count": 0
+      },
+      "v5": {
+        "crop_correct": 17,
+        "supported_rejected": 0,
+        "unsupported_rejected": 0,
+        "error_count": 0
+      }
+    },
+    "pepper": {
+      "n": 24,
+      "supported": 24,
+      "unsupported": 0,
+      "gain": 0,
+      "loss": 0,
+      "v4": {
+        "crop_correct": 23,
+        "supported_rejected": 0,
+        "unsupported_rejected": 0,
+        "error_count": 0
+      },
+      "v5": {
+        "crop_correct": 23,
+        "supported_rejected": 0,
+        "unsupported_rejected": 0,
+        "error_count": 0
+      }
+    },
+    "potato": {
+      "n": 31,
+      "supported": 31,
+      "unsupported": 0,
+      "gain": 0,
+      "loss": 0,
+      "v4": {
+        "crop_correct": 29,
+        "supported_rejected": 0,
+        "unsupported_rejected": 0,
+        "error_count": 0
+      },
+      "v5": {
+        "crop_correct": 29,
+        "supported_rejected": 0,
+        "unsupported_rejected": 0,
+        "error_count": 0
+      }
+    },
+    "soybean": {
+      "n": 3,
+      "supported": 3,
+      "unsupported": 0,
+      "gain": 0,
+      "loss": 0,
+      "v4": {
+        "crop_correct": 3,
+        "supported_rejected": 0,
+        "unsupported_rejected": 0,
+        "error_count": 0
+      },
+      "v5": {
+        "crop_correct": 3,
+        "supported_rejected": 0,
+        "unsupported_rejected": 0,
+        "error_count": 0
+      }
+    },
+    "tomato": {
+      "n": 60,
+      "supported": 60,
+      "unsupported": 0,
+      "gain": 14,
+      "loss": 0,
+      "v4": {
+        "crop_correct": 41,
+        "supported_rejected": 0,
+        "unsupported_rejected": 0,
+        "error_count": 0
+      },
+      "v5": {
+        "crop_correct": 55,
+        "supported_rejected": 0,
+        "unsupported_rejected": 0,
+        "error_count": 0
+      }
+    },
+    "unsupported_plant": {
+      "n": 18,
+      "supported": 0,
+      "unsupported": 18,
+      "gain": 0,
+      "loss": 0,
+      "v4": {
+        "crop_correct": 0,
+        "supported_rejected": 0,
+        "unsupported_rejected": 2,
+        "error_count": 0
+      },
+      "v5": {
+        "crop_correct": 0,
+        "supported_rejected": 0,
+        "unsupported_rejected": 2,
+        "error_count": 0
+      }
+    },
+    "wheat": {
+      "n": 16,
+      "supported": 16,
+      "unsupported": 0,
+      "gain": 0,
+      "loss": 0,
+      "v4": {
+        "crop_correct": 16,
+        "supported_rejected": 0,
+        "unsupported_rejected": 0,
+        "error_count": 0
+      },
+      "v5": {
+        "crop_correct": 16,
+        "supported_rejected": 0,
+        "unsupported_rejected": 0,
+        "error_count": 0
+      }
+    }
+  },
+  "per_source": {
+    "iNaturalist 2022\u20132024 fresh author sample": {
+      "n": 182,
+      "supported": 164,
+      "unsupported": 18,
+      "gain": 0,
+      "loss": 0,
+      "v4": {
+        "crop_correct": 154,
+        "supported_rejected": 1,
+        "unsupported_rejected": 2,
+        "error_count": 0
+      },
+      "v5": {
+        "crop_correct": 154,
+        "supported_rejected": 1,
+        "unsupported_rejected": 2,
+        "error_count": 0
+      }
+    },
+    "tomatica/tomato-leaf-disease untouched Sanghiang field photos": {
+      "n": 29,
+      "supported": 29,
+      "unsupported": 0,
+      "gain": 14,
+      "loss": 0,
+      "v4": {
+        "crop_correct": 11,
+        "supported_rejected": 0,
+        "unsupported_rejected": 0,
+        "error_count": 0
+      },
+      "v5": {
+        "crop_correct": 25,
+        "supported_rejected": 0,
+        "unsupported_rejected": 0,
+        "error_count": 0
+      }
+    }
+  }
+}

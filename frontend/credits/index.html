@@ -22,7 +22,7 @@
     <div class="legal-head">
       <h1>Credits & licences</h1>
       <p class="legal-date">Last updated 12 October 2026</p>
-      <p class="legal-lede">CropCurve is built on open data, open-source software and public agricultural research. Thank you to everyone who made them available. Everything not listed here (our design, logo, text, code and trained model) is the CropCurve team's own work.</p>
+      <p class="legal-lede">CropCurve is built on open data, open-source software and public agricultural research. Thank you to everyone who made them available. Our design, logo, text, code and trained crop-specific heads build on the resources credited here.</p>
     </div>
     <nav class="legal-toc" aria-label="On this page">
       <p>On this page</p>
@@ -48,6 +48,11 @@
           </tbody>
         </table>
         <p>The sample leaf photos on our home page come from these datasets. We resized and re-saved them. PlantVillage samples are shared under <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener">CC BY-SA 3.0</a>, and rice samples under the <a href="https://www.apache.org/licenses/LICENSE-2.0" rel="noopener">Apache License 2.0</a>.</p>
+      </section>
+      <section id="vision-models" aria-labelledby="vision-models-h">
+        <h2 id="vision-models-h">Additional crop recognition models</h2>
+        <p>CropCurve V5 uses <a href="https://github.com/openai/CLIP" rel="noopener">OpenAI CLIP</a> (MIT) and <a href="https://github.com/Imageomics/bioclip" rel="noopener">BioCLIP</a> (MIT; Stevens et al., CVPR 2024) with ONNX encoders from <a href="https://huggingface.co/Xenova/clip-vit-base-patch32" rel="noopener">Xenova</a> and <a href="https://huggingface.co/Virien/naturdex-bioclip-onnx" rel="noopener">NaturDex</a>. Upstream copyright and licence notices are included in the repository's models directory.</p>
+        <p>Crop recognition was evaluated using field data including PlantDoc, iNaturalist observations and the <a href="https://huggingface.co/datasets/tomatica/tomato-leaf-disease" rel="noopener">Tomatica tomato leaf disease dataset</a>. Crop identity and disease diagnosis are evaluated separately.</p>
       </section>
       <section id="weather-data" aria-labelledby="weather-data-h">
         <h2 id="weather-data-h">Weather data</h2>

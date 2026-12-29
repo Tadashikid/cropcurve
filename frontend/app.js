@@ -8,6 +8,7 @@
     health: null, diseases: [], byId: {}, samples: [],
     file: null, fileUrl: null, coords: null, wmode: "auto",
     result: null, chart: null, specimen: null,
+    fileVersion: 0, requestVersion: 0, selectionVersion: 0,
   };
 
   // ---------- helpers ----------
@@ -41,6 +42,8 @@
         api("/api/health"), api("/api/diseases"), api("/api/samples").catch(() => []),
       ]);
       state.health = health;
+      $("vision-consent-box").hidden = !health.vision_fallback_available;
+      if (health.crop_v3_error) showFormError("The local crop model could not load. Please retry later or select a previous model explicitly.");
       state.diseases = diseases;
       state.byId = Object.fromEntries(diseases.map((d) => [d.id, d]));
       state.samples = samples;
@@ -49,6 +52,12 @@
       if (!health.weather_key_configured) {
         setWeatherMode("manual");
         $("locate-status").textContent = "Live forecast isn’t set up on this server yet, so set the weather yourself.";
+      }
+      if (!health.crop_v5_loaded) $("crop-select").options[0].textContent = health.crop_v3_loaded ? "Detect automatically (field model)" : health.crop_model_loaded ? "Detect automatically (previous field model)" : "Detect automatically (original model)";
+      const cropLabels = new Map(diseases.map(d => [d.id.split("_")[0], d.crop]));
+      for (const crop of health.crops || [...cropLabels.keys()].sort()) {
+        const opt = document.createElement("option"); opt.value = crop;
+        opt.textContent = cropLabels.get(crop) || crop; $("crop-select").appendChild(opt);
       }
       renderCatalogue();
       renderSamples();
@@ -108,12 +117,14 @@
   $("specimen-use").addEventListener("click", () => state.specimen && useSample(state.specimen));
 
   async function useSample(s) {
+    const selection = ++state.selectionVersion;
     try {
       const blob = await (await fetch(s.url)).blob();
+      if (selection !== state.selectionVersion) return;
       setFile(new File([blob], s.file, { type: blob.type || "image/jpeg" }));
       $("upload").scrollIntoView({ behavior: "smooth", block: "center" });
     } catch {
-      showFormError("Couldn’t load that sample photo.");
+      if (selection === state.selectionVersion) showFormError("Couldn’t load that sample photo.");
     }
   }
 
@@ -130,7 +141,14 @@
   });
 
   function setFile(file) {
+    ++state.selectionVersion;
     if (!file.type.startsWith("image/")) { showFormError("That file isn’t a photo. Choose a JPG or PNG."); return; }
+    ++state.fileVersion; ++state.requestVersion;
+    resetResult();
+    $("crop-select").value = "";
+    if ($("vision-consent")) $("vision-consent").checked = false;
+    $("submit").disabled = false;
+    $("submit").textContent = "Check this leaf";
     state.file = file;
     if (state.fileUrl) URL.revokeObjectURL(state.fileUrl);
     state.fileUrl = URL.createObjectURL(file);
@@ -187,13 +205,29 @@
   function showFormError(msg) { const el = $("form-error"); el.textContent = msg; el.hidden = false; }
   function hideFormError() { $("form-error").hidden = true; }
 
+  function resetResult() {
+    state.result = null;
+    $("results").hidden = true;
+    $("check").hidden = false;
+    for (const id of ["curve-block", "treat-block", "care-block", "diagnosis-details", "weather-block", "review-crop", "use-suggestion"]) $(id).hidden = true;
+    for (const id of ["dx-latin","dx-crop","dx-name","dx-pathogen","dx-conf","crop-result","verdict-title","verdict-sub"]) $(id).textContent = "";
+    $("dx-alt").innerHTML = "";
+    $("result-photo").removeAttribute("src");
+    if (state.chart) { state.chart.destroy(); state.chart = null; }
+  }
+
   $("check-form").addEventListener("submit", async (e) => {
     e.preventDefault();
     hideFormError();
     if (!state.file) { showFormError("Add a photo of the leaf first."); return; }
 
+    const request = ++state.requestVersion;
+    const fileVersion = state.fileVersion;
+    resetResult();
     const fd = new FormData();
     fd.append("image", state.file, state.file.name);
+    if ($("crop-select").value) fd.append("crop", $("crop-select").value);
+    if ($("vision-consent").checked && state.health?.vision_fallback_available) fd.append("vision_consent", "true");
     fd.append("extent", document.querySelector('input[name="extent"]:checked').value);
     fd.append("weather_mode", state.wmode);
     if (state.wmode === "auto") {
@@ -208,15 +242,19 @@
     btn.disabled = true;
     btn.textContent = "Checking the leaf…";
     try {
-      state.result = await api("/api/analyze", { method: "POST", body: fd });
-      render(state.result, true);
+      const result = await api("/api/analyze", { method: "POST", body: fd });
+      if (request !== state.requestVersion || fileVersion !== state.fileVersion) return;
+      state.result = result;
+      render(result, true);
     } catch (err) {
-      $("results").hidden = true;   // never leave a half-rendered result on screen
-      $("check").hidden = false;
+      if (request !== state.requestVersion || fileVersion !== state.fileVersion) return;
+      resetResult();
       showFormError(err.message || "Something went wrong showing the result.");
     } finally {
-      btn.disabled = false;
-      btn.textContent = "Check this leaf";
+      if (request === state.requestVersion && fileVersion === state.fileVersion) {
+        btn.disabled = false;
+        btn.textContent = "Check this leaf";
+      }
     }
   });
 
@@ -228,27 +266,63 @@
 
   async function switchDisease(id) {
     const r = state.result;
+    if (!r || r.diagnosis.rejected) return;
+    const request = ++state.requestVersion;
+    const fileVersion = state.fileVersion;
     try {
       const data = await api("/api/simulate", {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ disease_id: id, extent: r.extent, weather_days: r.weather.days }),
       });
+      if (request !== state.requestVersion || fileVersion !== state.fileVersion) return;
       state.result = { ...r, ...data, diagnosis: { ...r.diagnosis, chosen: id } };
       render(state.result, false);
     } catch (err) {
-      alert(err.message);
+      if (request === state.requestVersion && fileVersion === state.fileVersion) alert(err.message);
     }
   }
 
+  $("correct-crop").addEventListener("click", () => {
+    $("results").hidden = true; $("check").hidden = false;
+    $("crop-select").focus(); $("crop-select").scrollIntoView({behavior:"smooth", block:"center"});
+  });
+  $("review-crop").addEventListener("click", () => {
+    $("results").hidden = true; $("check").hidden = false;
+    $("crop-select").focus(); $("crop-select").scrollIntoView({behavior:"smooth", block:"center"});
+  });
+  $("use-suggestion").addEventListener("click", () => {
+    const c=state.result?.diagnosis?.suggested_crop;
+    if (c) { $("crop-select").value=c; $("results").hidden=true; $("check").hidden=false; $("crop-select").focus(); }
+  });
   // ---------- results ----------
   function render(data, scroll) {
     $("check").hidden = true;
     $("results").hidden = false;
     $("result-photo").src = state.fileUrl;
+    $("diagnosis-details").hidden = !!data.diagnosis.rejected;
+    $("weather-block").hidden = !!data.diagnosis.rejected;
+    $("review-crop").hidden = !data.diagnosis.crop_review;
+    $("use-suggestion").hidden = !data.diagnosis.suggested_crop;
+    if (data.diagnosis.rejected) {
+      $("verdict").className = "verdict unknown";
+      $("verdict-title").textContent = data.diagnosis.condition_review ? "Crop: " + data.diagnosis.crop + ". Condition uncertain" : data.diagnosis.crop_review ? "Confirm the crop" : "No supported crop detected";
+      const labels=(data.diagnosis.crop_candidates || []).map(c => state.diseases.find(d => d.id.split("_")[0]===c.crop)?.crop || c.crop);
+      $("verdict-sub").textContent = data.diagnosis.reason + (labels.length ? " Possible crops (unconfirmed): "+labels.join(", ")+".":"") + (data.diagnosis.suggested_crop ? " Optional vision suggestion (unconfirmed): "+data.diagnosis.suggested_crop+".":"");
+      for (const id of ["curve-block","treat-block","care-block"]) $(id).hidden=true;
+      if (scroll) window.scrollTo({top:0,behavior:"smooth"});
+      return;
+    }
     renderDiagnosis(data);
-    renderVerdict(data);
-    renderCurve(data);
-    renderRecommendation(data);
+    $("care-block").hidden = !!data.diagnosis.guidance_blocked;
+    if (data.diagnosis.guidance_blocked) {
+      $("verdict").className = "verdict unknown";
+      $("verdict-title").textContent = "Diagnosis needs confirmation";
+      $("verdict-sub").textContent = "Confirm the crop, retake a clear close-up, or ask an agricultural professional to verify the condition. No treatment plan has been generated.";
+      $("curve-block").hidden = true; $("treat-block").hidden = true;
+      if (state.chart) { state.chart.destroy(); state.chart = null; }
+    } else {
+      renderVerdict(data); renderCurve(data); renderRecommendation(data);
+    }
     renderWeather(data.weather);
     if (scroll) window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -262,7 +336,14 @@
     $("dx-name").textContent = d.is_healthy ? "Healthy leaf" : d.name;
     $("dx-pathogen").textContent = d.is_healthy ? "No signs of disease." : `Caused by ${d.pathogen}`;
     $("dx-bar").style.width = `${pct(conf)}%`;
-    $("dx-conf").textContent = `${pct(conf)}% match with ${d.is_healthy ? "healthy leaves" : "this condition"} in our reference set`;
+    $("dx-conf").textContent = `Disease model score: ${pct(conf)}% (not a guaranteed diagnosis)`;
+    if (dx.disease_method === "field_v4") $("dx-conf").textContent = "Field-adapted disease score: " + pct(conf) + "% (not a guaranteed diagnosis)";
+    const candidates = (dx.crop_candidates || []).map(c => {
+      const match = state.diseases.find(row => row.id.split("_")[0] === c.crop);
+      return `${match?.crop || c.crop} (${pct(c.score)}%)`;
+    });
+    $("crop-result").textContent = dx.crop_method === "user_selected" ? "Crop selected by you" : `${dx.crop_method === "legacy_model" ? "Original model" : dx.crop_method === "field_v5_crop" ? "V5 crop verifier" : "Automatic crop model"} candidates: ${candidates.join(", ")}`;
+    if (dx.guidance_blocked) $("dx-name").textContent = `Possible: ${$("dx-name").textContent}`;
     $("dx-symptoms").textContent = d.symptoms;
     $("dx-favoured").textContent = d.favoured_by;
     $("dx-favoured").previousElementSibling.hidden = $("dx-favoured").hidden = d.is_healthy;
@@ -270,12 +351,12 @@
 
     const alt = $("dx-alt");
     alt.innerHTML = "";
-    if (dx.low_confidence) {
+    if (dx.low_confidence || dx.guidance_blocked) {
       const others = dx.top.filter((t) => t.disease_id !== chosen && t.confidence >= 0.1).slice(0, 1);
       const box = document.createElement("div");
       box.className = "alt";
       box.innerHTML = "<p>We’re not certain about this one. Compare the photo with the description below, or retake it closer and in daylight.</p>";
-      others.forEach((o) => {
+      if (!dx.guidance_blocked) others.forEach((o) => {
         const info = state.byId[o.disease_id];
         const b = document.createElement("button");
         b.type = "button"; b.className = "link";

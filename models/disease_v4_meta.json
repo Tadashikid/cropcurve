@@ -1,0 +1,1155 @@
+{
+  "base_sha256": "6b23d0f7938573b30f23130ee897e01fcc5047eef3fc8e26323c525022c3cdfb",
+  "crops": {
+    "apple": {
+      "enabled": false,
+      "validation_candidate": true,
+      "independent_test_pass": false,
+      "train_n": 88,
+      "val_n": 20,
+      "joint_weight": 1,
+      "prior_weight": 0.35,
+      "min_score": 0.45,
+      "min_margin": 0.125,
+      "classes": [
+        "apple_apple_scab",
+        "apple_black_rot",
+        "apple_cedar_apple_rust",
+        "apple_healthy"
+      ],
+      "checks": {
+        "val": {
+          "n": 20,
+          "known": 20,
+          "unsupported": 0,
+          "original_known_accuracy": 0.35,
+          "raw_known_accuracy": 0.85,
+          "accepted_known_precision": 0.8888888888888888,
+          "known_coverage": 0.9,
+          "correct_auto_known": 0.8,
+          "unsupported_rejection": null,
+          "per_disease": {
+            "apple_apple_scab": {
+              "n": 8,
+              "original_correct": 5,
+              "raw_correct": 6,
+              "correct_accepted": 6,
+              "accepted": 7
+            },
+            "apple_cedar_apple_rust": {
+              "n": 4,
+              "original_correct": 1,
+              "raw_correct": 4,
+              "correct_accepted": 3,
+              "accepted": 3
+            },
+            "apple_healthy": {
+              "n": 8,
+              "original_correct": 1,
+              "raw_correct": 7,
+              "correct_accepted": 7,
+              "accepted": 8
+            }
+          }
+        },
+        "historical": {
+          "n": 29,
+          "known": 29,
+          "unsupported": 0,
+          "original_known_accuracy": 0.5862068965517241,
+          "raw_known_accuracy": 0.8275862068965517,
+          "accepted_known_precision": 0.8888888888888888,
+          "known_coverage": 0.9310344827586207,
+          "correct_auto_known": 0.8275862068965517,
+          "unsupported_rejection": null,
+          "per_disease": {
+            "apple_apple_scab": {
+              "n": 10,
+              "original_correct": 5,
+              "raw_correct": 7,
+              "correct_accepted": 7,
+              "accepted": 8
+            },
+            "apple_cedar_apple_rust": {
+              "n": 10,
+              "original_correct": 4,
+              "raw_correct": 10,
+              "correct_accepted": 10,
+              "accepted": 10
+            },
+            "apple_healthy": {
+              "n": 9,
+              "original_correct": 8,
+              "raw_correct": 7,
+              "correct_accepted": 7,
+              "accepted": 9
+            }
+          }
+        }
+      },
+      "reason": "experimental head not released for this crop"
+    },
+    "blueberry": {
+      "enabled": false,
+      "reason": "insufficient labelled training/validation or single condition",
+      "train_n": 81,
+      "val_n": 20
+    },
+    "cherry": {
+      "enabled": false,
+      "validation_candidate": true,
+      "independent_test_pass": false,
+      "train_n": 41,
+      "val_n": 10,
+      "joint_weight": 1,
+      "prior_weight": 0.6,
+      "min_score": 0.75,
+      "min_margin": 0.2,
+      "classes": [
+        "cherry_including_sour_powdery_mildew",
+        "cherry_including_sour_healthy"
+      ],
+      "checks": {
+        "val": {
+          "n": 10,
+          "known": 10,
+          "unsupported": 0,
+          "original_known_accuracy": 0.3,
+          "raw_known_accuracy": 1.0,
+          "accepted_known_precision": 1.0,
+          "known_coverage": 1.0,
+          "correct_auto_known": 1.0,
+          "unsupported_rejection": null,
+          "per_disease": {
+            "cherry_including_sour_healthy": {
+              "n": 10,
+              "original_correct": 3,
+              "raw_correct": 10,
+              "correct_accepted": 10,
+              "accepted": 10
+            }
+          }
+        },
+        "historical": {
+          "n": 10,
+          "known": 10,
+          "unsupported": 0,
+          "original_known_accuracy": 1.0,
+          "raw_known_accuracy": 1.0,
+          "accepted_known_precision": 1.0,
+          "known_coverage": 1.0,
+          "correct_auto_known": 1.0,
+          "unsupported_rejection": null,
+          "per_disease": {
+            "cherry_including_sour_healthy": {
+              "n": 10,
+              "original_correct": 10,
+              "raw_correct": 10,
+              "correct_accepted": 10,
+              "accepted": 10
+            }
+          }
+        }
+      },
+      "reason": "experimental head not released for this crop"
+    },
+    "corn": {
+      "enabled": false,
+      "validation_candidate": true,
+      "independent_test_pass": false,
+      "train_n": 536,
+      "val_n": 20,
+      "joint_weight": 1,
+      "prior_weight": 0.6,
+      "min_score": 0.75,
+      "min_margin": 0.2,
+      "classes": [
+        "corn_maize_cercospora_leaf_spot_gray_leaf_spot",
+        "corn_maize_common_rust",
+        "corn_maize_northern_leaf_blight",
+        "corn_maize_healthy",
+        "__unsupported_disease__"
+      ],
+      "checks": {
+        "val": {
+          "n": 20,
+          "known": 20,
+          "unsupported": 0,
+          "original_known_accuracy": 0.5,
+          "raw_known_accuracy": 0.6,
+          "accepted_known_precision": 0.75,
+          "known_coverage": 0.6,
+          "correct_auto_known": 0.45,
+          "unsupported_rejection": null,
+          "per_disease": {
+            "corn_maize_cercospora_leaf_spot_gray_leaf_spot": {
+              "n": 2,
+              "original_correct": 2,
+              "raw_correct": 2,
+              "correct_accepted": 2,
+              "accepted": 2
+            },
+            "corn_maize_common_rust": {
+              "n": 3,
+              "original_correct": 1,
+              "raw_correct": 2,
+              "correct_accepted": 1,
+              "accepted": 1
+            },
+            "corn_maize_northern_leaf_blight": {
+              "n": 15,
+              "original_correct": 7,
+              "raw_correct": 8,
+              "correct_accepted": 6,
+              "accepted": 9
+            }
+          }
+        },
+        "test": {
+          "n": 179,
+          "known": 116,
+          "unsupported": 63,
+          "original_known_accuracy": 0.31896551724137934,
+          "raw_known_accuracy": 0.5603448275862069,
+          "accepted_known_precision": 0.5555555555555556,
+          "known_coverage": 0.3103448275862069,
+          "correct_auto_known": 0.1724137931034483,
+          "unsupported_rejection": 0.8412698412698413,
+          "per_disease": {
+            "__unsupported_disease__": {
+              "n": 63,
+              "original_correct": 0,
+              "raw_correct": 0,
+              "correct_accepted": 0,
+              "accepted": 10
+            },
+            "corn_maize_common_rust": {
+              "n": 49,
+              "original_correct": 3,
+              "raw_correct": 8,
+              "correct_accepted": 1,
+              "accepted": 17
+            },
+            "corn_maize_northern_leaf_blight": {
+              "n": 67,
+              "original_correct": 34,
+              "raw_correct": 57,
+              "correct_accepted": 19,
+              "accepted": 19
+            }
+          }
+        },
+        "historical": {
+          "n": 26,
+          "known": 26,
+          "unsupported": 0,
+          "original_known_accuracy": 0.46153846153846156,
+          "raw_known_accuracy": 0.6538461538461539,
+          "accepted_known_precision": 0.631578947368421,
+          "known_coverage": 0.7307692307692307,
+          "correct_auto_known": 0.46153846153846156,
+          "unsupported_rejection": null,
+          "per_disease": {
+            "corn_maize_cercospora_leaf_spot_gray_leaf_spot": {
+              "n": 4,
+              "original_correct": 2,
+              "raw_correct": 2,
+              "correct_accepted": 2,
+              "accepted": 4
+            },
+            "corn_maize_common_rust": {
+              "n": 10,
+              "original_correct": 4,
+              "raw_correct": 9,
+              "correct_accepted": 6,
+              "accepted": 6
+            },
+            "corn_maize_northern_leaf_blight": {
+              "n": 12,
+              "original_correct": 6,
+              "raw_correct": 6,
+              "correct_accepted": 4,
+              "accepted": 9
+            }
+          }
+        }
+      },
+      "reason": "experimental head not released for this crop"
+    },
+    "grape": {
+      "enabled": false,
+      "validation_candidate": true,
+      "independent_test_pass": false,
+      "train_n": 88,
+      "val_n": 20,
+      "joint_weight": 1,
+      "prior_weight": 0.6,
+      "min_score": 0.45,
+      "min_margin": 0.125,
+      "classes": [
+        "grape_black_rot",
+        "grape_esca_black_measles",
+        "grape_leaf_blight_isariopsis_leaf_spot",
+        "grape_healthy"
+      ],
+      "checks": {
+        "val": {
+          "n": 20,
+          "known": 20,
+          "unsupported": 0,
+          "original_known_accuracy": 0.65,
+          "raw_known_accuracy": 1.0,
+          "accepted_known_precision": 1.0,
+          "known_coverage": 1.0,
+          "correct_auto_known": 1.0,
+          "unsupported_rejection": null,
+          "per_disease": {
+            "grape_black_rot": {
+              "n": 10,
+              "original_correct": 7,
+              "raw_correct": 10,
+              "correct_accepted": 10,
+              "accepted": 10
+            },
+            "grape_healthy": {
+              "n": 10,
+              "original_correct": 6,
+              "raw_correct": 10,
+              "correct_accepted": 10,
+              "accepted": 10
+            }
+          }
+        },
+        "historical": {
+          "n": 20,
+          "known": 20,
+          "unsupported": 0,
+          "original_known_accuracy": 0.75,
+          "raw_known_accuracy": 0.9,
+          "accepted_known_precision": 0.9444444444444444,
+          "known_coverage": 0.9,
+          "correct_auto_known": 0.85,
+          "unsupported_rejection": null,
+          "per_disease": {
+            "grape_black_rot": {
+              "n": 8,
+              "original_correct": 4,
+              "raw_correct": 7,
+              "correct_accepted": 6,
+              "accepted": 6
+            },
+            "grape_healthy": {
+              "n": 12,
+              "original_correct": 11,
+              "raw_correct": 11,
+              "correct_accepted": 11,
+              "accepted": 12
+            }
+          }
+        }
+      },
+      "reason": "experimental head not released for this crop"
+    },
+    "orange": {
+      "enabled": false,
+      "validation_candidate": false,
+      "independent_test_pass": false,
+      "train_n": 73,
+      "val_n": 46,
+      "joint_weight": 1,
+      "prior_weight": 0.15,
+      "min_score": 0.85,
+      "min_margin": 0.2,
+      "classes": [
+        "orange_haunglongbing_citrus_greening",
+        "__unsupported_disease__"
+      ],
+      "checks": {
+        "val": {
+          "n": 46,
+          "known": 8,
+          "unsupported": 38,
+          "original_known_accuracy": 1.0,
+          "raw_known_accuracy": 1.0,
+          "accepted_known_precision": 1.0,
+          "known_coverage": 1.0,
+          "correct_auto_known": 1.0,
+          "unsupported_rejection": 1.0,
+          "per_disease": {
+            "__unsupported_disease__": {
+              "n": 38,
+              "original_correct": 0,
+              "raw_correct": 38,
+              "correct_accepted": 0,
+              "accepted": 0
+            },
+            "orange_haunglongbing_citrus_greening": {
+              "n": 8,
+              "original_correct": 8,
+              "raw_correct": 8,
+              "correct_accepted": 8,
+              "accepted": 8
+            }
+          }
+        },
+        "test": {
+          "n": 45,
+          "known": 5,
+          "unsupported": 40,
+          "original_known_accuracy": 1.0,
+          "raw_known_accuracy": 1.0,
+          "accepted_known_precision": 1.0,
+          "known_coverage": 1.0,
+          "correct_auto_known": 1.0,
+          "unsupported_rejection": 1.0,
+          "per_disease": {
+            "__unsupported_disease__": {
+              "n": 40,
+              "original_correct": 0,
+              "raw_correct": 40,
+              "correct_accepted": 0,
+              "accepted": 0
+            },
+            "orange_haunglongbing_citrus_greening": {
+              "n": 5,
+              "original_correct": 5,
+              "raw_correct": 5,
+              "correct_accepted": 5,
+              "accepted": 5
+            }
+          }
+        }
+      },
+      "reason": "experimental head not released for this crop"
+    },
+    "peach": {
+      "enabled": false,
+      "validation_candidate": true,
+      "independent_test_pass": false,
+      "train_n": 83,
+      "val_n": 20,
+      "joint_weight": 1,
+      "prior_weight": 0.6,
+      "min_score": 0.65,
+      "min_margin": 0.2,
+      "classes": [
+        "peach_bacterial_spot",
+        "peach_healthy"
+      ],
+      "checks": {
+        "val": {
+          "n": 20,
+          "known": 20,
+          "unsupported": 0,
+          "original_known_accuracy": 0.55,
+          "raw_known_accuracy": 1.0,
+          "accepted_known_precision": 1.0,
+          "known_coverage": 1.0,
+          "correct_auto_known": 1.0,
+          "unsupported_rejection": null,
+          "per_disease": {
+            "peach_healthy": {
+              "n": 20,
+              "original_correct": 11,
+              "raw_correct": 20,
+              "correct_accepted": 20,
+              "accepted": 20
+            }
+          }
+        },
+        "historical": {
+          "n": 9,
+          "known": 9,
+          "unsupported": 0,
+          "original_known_accuracy": 0.6666666666666666,
+          "raw_known_accuracy": 1.0,
+          "accepted_known_precision": 1.0,
+          "known_coverage": 1.0,
+          "correct_auto_known": 1.0,
+          "unsupported_rejection": null,
+          "per_disease": {
+            "peach_healthy": {
+              "n": 9,
+              "original_correct": 6,
+              "raw_correct": 9,
+              "correct_accepted": 9,
+              "accepted": 9
+            }
+          }
+        }
+      },
+      "reason": "experimental head not released for this crop"
+    },
+    "pepper": {
+      "enabled": false,
+      "validation_candidate": true,
+      "independent_test_pass": false,
+      "train_n": 82,
+      "val_n": 20,
+      "joint_weight": 1,
+      "prior_weight": 1,
+      "min_score": 0.55,
+      "min_margin": 0.125,
+      "classes": [
+        "pepper_bell_bacterial_spot",
+        "pepper_bell_healthy"
+      ],
+      "checks": {
+        "val": {
+          "n": 20,
+          "known": 20,
+          "unsupported": 0,
+          "original_known_accuracy": 0.9,
+          "raw_known_accuracy": 0.9,
+          "accepted_known_precision": 0.8947368421052632,
+          "known_coverage": 0.95,
+          "correct_auto_known": 0.85,
+          "unsupported_rejection": null,
+          "per_disease": {
+            "pepper_bell_bacterial_spot": {
+              "n": 10,
+              "original_correct": 9,
+              "raw_correct": 9,
+              "correct_accepted": 8,
+              "accepted": 9
+            },
+            "pepper_bell_healthy": {
+              "n": 10,
+              "original_correct": 9,
+              "raw_correct": 9,
+              "correct_accepted": 9,
+              "accepted": 10
+            }
+          }
+        },
+        "historical": {
+          "n": 17,
+          "known": 17,
+          "unsupported": 0,
+          "original_known_accuracy": 0.7647058823529411,
+          "raw_known_accuracy": 0.7647058823529411,
+          "accepted_known_precision": 0.8125,
+          "known_coverage": 0.9411764705882353,
+          "correct_auto_known": 0.7647058823529411,
+          "unsupported_rejection": null,
+          "per_disease": {
+            "pepper_bell_bacterial_spot": {
+              "n": 9,
+              "original_correct": 7,
+              "raw_correct": 7,
+              "correct_accepted": 7,
+              "accepted": 8
+            },
+            "pepper_bell_healthy": {
+              "n": 8,
+              "original_correct": 6,
+              "raw_correct": 6,
+              "correct_accepted": 6,
+              "accepted": 8
+            }
+          }
+        }
+      },
+      "reason": "experimental head not released for this crop"
+    },
+    "potato": {
+      "enabled": false,
+      "validation_candidate": true,
+      "independent_test_pass": false,
+      "train_n": 83,
+      "val_n": 18,
+      "joint_weight": 1,
+      "prior_weight": 0.15,
+      "min_score": 0.65,
+      "min_margin": 0.2,
+      "classes": [
+        "potato_early_blight",
+        "potato_late_blight",
+        "potato_healthy"
+      ],
+      "checks": {
+        "val": {
+          "n": 18,
+          "known": 18,
+          "unsupported": 0,
+          "original_known_accuracy": 0.6111111111111112,
+          "raw_known_accuracy": 0.7222222222222222,
+          "accepted_known_precision": 0.75,
+          "known_coverage": 0.8888888888888888,
+          "correct_auto_known": 0.6666666666666666,
+          "unsupported_rejection": null,
+          "per_disease": {
+            "potato_early_blight": {
+              "n": 12,
+              "original_correct": 9,
+              "raw_correct": 8,
+              "correct_accepted": 8,
+              "accepted": 12
+            },
+            "potato_late_blight": {
+              "n": 6,
+              "original_correct": 2,
+              "raw_correct": 5,
+              "correct_accepted": 4,
+              "accepted": 4
+            }
+          }
+        },
+        "historical": {
+          "n": 16,
+          "known": 16,
+          "unsupported": 0,
+          "original_known_accuracy": 0.6875,
+          "raw_known_accuracy": 0.625,
+          "accepted_known_precision": 0.7,
+          "known_coverage": 0.625,
+          "correct_auto_known": 0.4375,
+          "unsupported_rejection": null,
+          "per_disease": {
+            "potato_early_blight": {
+              "n": 8,
+              "original_correct": 5,
+              "raw_correct": 5,
+              "correct_accepted": 4,
+              "accepted": 6
+            },
+            "potato_late_blight": {
+              "n": 8,
+              "original_correct": 6,
+              "raw_correct": 5,
+              "correct_accepted": 3,
+              "accepted": 4
+            }
+          }
+        }
+      },
+      "reason": "experimental head not released for this crop"
+    },
+    "raspberry": {
+      "enabled": false,
+      "reason": "insufficient labelled training/validation or single condition",
+      "train_n": 81,
+      "val_n": 20
+    },
+    "rice": {
+      "enabled": false,
+      "validation_candidate": true,
+      "independent_test_pass": false,
+      "train_n": 783,
+      "val_n": 119,
+      "joint_weight": 1,
+      "prior_weight": 0.6,
+      "min_score": 0.25,
+      "min_margin": 0.075,
+      "classes": [
+        "rice_bacterial_leaf_blight",
+        "rice_brown_spot",
+        "rice_healthy",
+        "rice_hispa",
+        "rice_leaf_blast",
+        "rice_leaf_scald",
+        "rice_narrow_brown_spot",
+        "rice_neck_blast",
+        "rice_sheath_blight",
+        "rice_tungro",
+        "__unsupported_disease__"
+      ],
+      "checks": {
+        "val": {
+          "n": 119,
+          "known": 119,
+          "unsupported": 0,
+          "original_known_accuracy": 0.5462184873949579,
+          "raw_known_accuracy": 0.7478991596638656,
+          "accepted_known_precision": 0.7777777777777778,
+          "known_coverage": 0.907563025210084,
+          "correct_auto_known": 0.7058823529411765,
+          "unsupported_rejection": null,
+          "per_disease": {
+            "rice_bacterial_leaf_blight": {
+              "n": 40,
+              "original_correct": 21,
+              "raw_correct": 27,
+              "correct_accepted": 27,
+              "accepted": 37
+            },
+            "rice_brown_spot": {
+              "n": 36,
+              "original_correct": 19,
+              "raw_correct": 28,
+              "correct_accepted": 26,
+              "accepted": 33
+            },
+            "rice_leaf_blast": {
+              "n": 23,
+              "original_correct": 5,
+              "raw_correct": 14,
+              "correct_accepted": 11,
+              "accepted": 18
+            },
+            "rice_tungro": {
+              "n": 20,
+              "original_correct": 20,
+              "raw_correct": 20,
+              "correct_accepted": 20,
+              "accepted": 20
+            }
+          }
+        },
+        "test": {
+          "n": 360,
+          "known": 342,
+          "unsupported": 18,
+          "original_known_accuracy": 0.49122807017543857,
+          "raw_known_accuracy": 0.6461988304093568,
+          "accepted_known_precision": 0.6788079470198676,
+          "known_coverage": 0.8830409356725146,
+          "correct_auto_known": 0.5994152046783626,
+          "unsupported_rejection": 0.0,
+          "per_disease": {
+            "__unsupported_disease__": {
+              "n": 18,
+              "original_correct": 0,
+              "raw_correct": 0,
+              "correct_accepted": 0,
+              "accepted": 18
+            },
+            "rice_bacterial_leaf_blight": {
+              "n": 116,
+              "original_correct": 63,
+              "raw_correct": 66,
+              "correct_accepted": 65,
+              "accepted": 109
+            },
+            "rice_brown_spot": {
+              "n": 122,
+              "original_correct": 81,
+              "raw_correct": 103,
+              "correct_accepted": 99,
+              "accepted": 112
+            },
+            "rice_leaf_blast": {
+              "n": 104,
+              "original_correct": 24,
+              "raw_correct": 52,
+              "correct_accepted": 41,
+              "accepted": 81
+            }
+          }
+        },
+        "historical": {
+          "n": 156,
+          "known": 134,
+          "unsupported": 22,
+          "original_known_accuracy": 0.4701492537313433,
+          "raw_known_accuracy": 0.6044776119402985,
+          "accepted_known_precision": 0.6697247706422018,
+          "known_coverage": 0.8134328358208955,
+          "correct_auto_known": 0.5447761194029851,
+          "unsupported_rejection": 0.045454545454545456,
+          "per_disease": {
+            "__unsupported_disease__": {
+              "n": 22,
+              "original_correct": 0,
+              "raw_correct": 0,
+              "correct_accepted": 0,
+              "accepted": 21
+            },
+            "rice_bacterial_leaf_blight": {
+              "n": 46,
+              "original_correct": 20,
+              "raw_correct": 22,
+              "correct_accepted": 19,
+              "accepted": 36
+            },
+            "rice_brown_spot": {
+              "n": 52,
+              "original_correct": 34,
+              "raw_correct": 45,
+              "correct_accepted": 43,
+              "accepted": 48
+            },
+            "rice_leaf_blast": {
+              "n": 36,
+              "original_correct": 9,
+              "raw_correct": 14,
+              "correct_accepted": 11,
+              "accepted": 25
+            }
+          }
+        }
+      },
+      "reason": "experimental head not released for this crop"
+    },
+    "soybean": {
+      "enabled": false,
+      "reason": "insufficient labelled training/validation or single condition",
+      "train_n": 47,
+      "val_n": 12
+    },
+    "squash": {
+      "enabled": false,
+      "reason": "insufficient labelled training/validation or single condition",
+      "train_n": 81,
+      "val_n": 20
+    },
+    "strawberry": {
+      "enabled": false,
+      "validation_candidate": true,
+      "independent_test_pass": false,
+      "train_n": 74,
+      "val_n": 18,
+      "joint_weight": 1,
+      "prior_weight": 0.6,
+      "min_score": 0.45,
+      "min_margin": 0.075,
+      "classes": [
+        "strawberry_leaf_scorch",
+        "strawberry_healthy"
+      ],
+      "checks": {
+        "val": {
+          "n": 18,
+          "known": 18,
+          "unsupported": 0,
+          "original_known_accuracy": 0.3888888888888889,
+          "raw_known_accuracy": 1.0,
+          "accepted_known_precision": 1.0,
+          "known_coverage": 1.0,
+          "correct_auto_known": 1.0,
+          "unsupported_rejection": null,
+          "per_disease": {
+            "strawberry_healthy": {
+              "n": 18,
+              "original_correct": 7,
+              "raw_correct": 18,
+              "correct_accepted": 18,
+              "accepted": 18
+            }
+          }
+        },
+        "historical": {
+          "n": 8,
+          "known": 8,
+          "unsupported": 0,
+          "original_known_accuracy": 0.375,
+          "raw_known_accuracy": 1.0,
+          "accepted_known_precision": 1.0,
+          "known_coverage": 1.0,
+          "correct_auto_known": 1.0,
+          "unsupported_rejection": null,
+          "per_disease": {
+            "strawberry_healthy": {
+              "n": 8,
+              "original_correct": 3,
+              "raw_correct": 8,
+              "correct_accepted": 8,
+              "accepted": 8
+            }
+          }
+        }
+      },
+      "reason": "experimental head not released for this crop"
+    },
+    "tomato": {
+      "enabled": false,
+      "validation_candidate": false,
+      "independent_test_pass": false,
+      "train_n": 314,
+      "val_n": 38,
+      "joint_weight": 0.5,
+      "prior_weight": 0,
+      "min_score": 0.25,
+      "min_margin": 0.025,
+      "classes": [
+        "tomato_bacterial_spot",
+        "tomato_early_blight",
+        "tomato_late_blight",
+        "tomato_leaf_mold",
+        "tomato_septoria_leaf_spot",
+        "tomato_spider_mites_two_spotted_spider_mite",
+        "tomato_target_spot",
+        "tomato_tomato_yellow_leaf_curl_virus",
+        "tomato_tomato_mosaic_virus",
+        "tomato_healthy",
+        "__unsupported_disease__"
+      ],
+      "checks": {
+        "val": {
+          "n": 38,
+          "known": 38,
+          "unsupported": 0,
+          "original_known_accuracy": 0.21052631578947367,
+          "raw_known_accuracy": 0.3157894736842105,
+          "accepted_known_precision": 0.3157894736842105,
+          "known_coverage": 1.0,
+          "correct_auto_known": 0.3157894736842105,
+          "unsupported_rejection": null,
+          "per_disease": {
+            "tomato_bacterial_spot": {
+              "n": 5,
+              "original_correct": 0,
+              "raw_correct": 2,
+              "correct_accepted": 2,
+              "accepted": 5
+            },
+            "tomato_early_blight": {
+              "n": 3,
+              "original_correct": 1,
+              "raw_correct": 2,
+              "correct_accepted": 2,
+              "accepted": 3
+            },
+            "tomato_healthy": {
+              "n": 21,
+              "original_correct": 2,
+              "raw_correct": 3,
+              "correct_accepted": 3,
+              "accepted": 21
+            },
+            "tomato_late_blight": {
+              "n": 4,
+              "original_correct": 3,
+              "raw_correct": 2,
+              "correct_accepted": 2,
+              "accepted": 4
+            },
+            "tomato_leaf_mold": {
+              "n": 1,
+              "original_correct": 0,
+              "raw_correct": 0,
+              "correct_accepted": 0,
+              "accepted": 1
+            },
+            "tomato_septoria_leaf_spot": {
+              "n": 4,
+              "original_correct": 2,
+              "raw_correct": 3,
+              "correct_accepted": 3,
+              "accepted": 4
+            }
+          }
+        },
+        "test": {
+          "n": 240,
+          "known": 240,
+          "unsupported": 0,
+          "original_known_accuracy": 0.14166666666666666,
+          "raw_known_accuracy": 0.20833333333333334,
+          "accepted_known_precision": 0.20408163265306123,
+          "known_coverage": 0.8166666666666667,
+          "correct_auto_known": 0.16666666666666666,
+          "unsupported_rejection": null,
+          "per_disease": {
+            "tomato_bacterial_spot": {
+              "n": 71,
+              "original_correct": 12,
+              "raw_correct": 16,
+              "correct_accepted": 14,
+              "accepted": 60
+            },
+            "tomato_early_blight": {
+              "n": 11,
+              "original_correct": 0,
+              "raw_correct": 0,
+              "correct_accepted": 0,
+              "accepted": 11
+            },
+            "tomato_healthy": {
+              "n": 70,
+              "original_correct": 18,
+              "raw_correct": 19,
+              "correct_accepted": 15,
+              "accepted": 59
+            },
+            "tomato_tomato_mosaic_virus": {
+              "n": 88,
+              "original_correct": 4,
+              "raw_correct": 15,
+              "correct_accepted": 11,
+              "accepted": 66
+            }
+          }
+        },
+        "historical": {
+          "n": 69,
+          "known": 69,
+          "unsupported": 0,
+          "original_known_accuracy": 0.4492753623188406,
+          "raw_known_accuracy": 0.4927536231884058,
+          "accepted_known_precision": 0.5409836065573771,
+          "known_coverage": 0.8840579710144928,
+          "correct_auto_known": 0.4782608695652174,
+          "unsupported_rejection": null,
+          "per_disease": {
+            "tomato_bacterial_spot": {
+              "n": 9,
+              "original_correct": 1,
+              "raw_correct": 3,
+              "correct_accepted": 3,
+              "accepted": 9
+            },
+            "tomato_early_blight": {
+              "n": 9,
+              "original_correct": 6,
+              "raw_correct": 3,
+              "correct_accepted": 3,
+              "accepted": 8
+            },
+            "tomato_healthy": {
+              "n": 8,
+              "original_correct": 2,
+              "raw_correct": 3,
+              "correct_accepted": 2,
+              "accepted": 4
+            },
+            "tomato_late_blight": {
+              "n": 10,
+              "original_correct": 7,
+              "raw_correct": 8,
+              "correct_accepted": 8,
+              "accepted": 10
+            },
+            "tomato_leaf_mold": {
+              "n": 6,
+              "original_correct": 1,
+              "raw_correct": 3,
+              "correct_accepted": 3,
+              "accepted": 5
+            },
+            "tomato_septoria_leaf_spot": {
+              "n": 11,
+              "original_correct": 8,
+              "raw_correct": 10,
+              "correct_accepted": 10,
+              "accepted": 11
+            },
+            "tomato_tomato_mosaic_virus": {
+              "n": 10,
+              "original_correct": 2,
+              "raw_correct": 1,
+              "correct_accepted": 1,
+              "accepted": 9
+            },
+            "tomato_tomato_yellow_leaf_curl_virus": {
+              "n": 6,
+              "original_correct": 4,
+              "raw_correct": 3,
+              "correct_accepted": 3,
+              "accepted": 5
+            }
+          }
+        }
+      },
+      "reason": "experimental head not released for this crop"
+    },
+    "wheat": {
+      "enabled": true,
+      "validation_candidate": true,
+      "independent_test_pass": true,
+      "train_n": 549,
+      "val_n": 210,
+      "joint_weight": 1,
+      "prior_weight": 0.35,
+      "min_score": 0.55,
+      "min_margin": 0.2,
+      "classes": [
+        "wheat_black_rust",
+        "wheat_blast",
+        "wheat_brown_rust",
+        "wheat_healthy",
+        "wheat_leaf_blight",
+        "wheat_powdery_mildew",
+        "wheat_septoria",
+        "wheat_tan_spot",
+        "wheat_yellow_rust",
+        "__unsupported_disease__"
+      ],
+      "checks": {
+        "val": {
+          "n": 210,
+          "known": 135,
+          "unsupported": 75,
+          "original_known_accuracy": 0.7481481481481481,
+          "raw_known_accuracy": 0.9703703703703703,
+          "accepted_known_precision": 0.9776119402985075,
+          "known_coverage": 0.9925925925925926,
+          "correct_auto_known": 0.9703703703703703,
+          "unsupported_rejection": 1.0,
+          "per_disease": {
+            "__unsupported_disease__": {
+              "n": 75,
+              "original_correct": 0,
+              "raw_correct": 75,
+              "correct_accepted": 0,
+              "accepted": 0
+            },
+            "wheat_brown_rust": {
+              "n": 62,
+              "original_correct": 51,
+              "raw_correct": 60,
+              "correct_accepted": 60,
+              "accepted": 61
+            },
+            "wheat_powdery_mildew": {
+              "n": 37,
+              "original_correct": 31,
+              "raw_correct": 36,
+              "correct_accepted": 36,
+              "accepted": 37
+            },
+            "wheat_yellow_rust": {
+              "n": 36,
+              "original_correct": 19,
+              "raw_correct": 35,
+              "correct_accepted": 35,
+              "accepted": 36
+            }
+          }
+        },
+        "test": {
+          "n": 233,
+          "known": 158,
+          "unsupported": 75,
+          "original_known_accuracy": 0.5886075949367089,
+          "raw_known_accuracy": 0.9873417721518988,
+          "accepted_known_precision": 1.0,
+          "known_coverage": 0.9683544303797469,
+          "correct_auto_known": 0.9683544303797469,
+          "unsupported_rejection": 1.0,
+          "per_disease": {
+            "__unsupported_disease__": {
+              "n": 75,
+              "original_correct": 0,
+              "raw_correct": 75,
+              "correct_accepted": 0,
+              "accepted": 0
+            },
+            "wheat_brown_rust": {
+              "n": 62,
+              "original_correct": 50,
+              "raw_correct": 62,
+              "correct_accepted": 62,
+              "accepted": 62
+            },
+            "wheat_powdery_mildew": {
+              "n": 39,
+              "original_correct": 27,
+              "raw_correct": 38,
+              "correct_accepted": 36,
+              "accepted": 36
+            },
+            "wheat_yellow_rust": {
+              "n": 57,
+              "original_correct": 16,
+              "raw_correct": 56,
+              "correct_accepted": 55,
+              "accepted": 55
+            }
+          }
+        }
+      },
+      "reason": "validation and independent test passed"
+    }
+  }
+}

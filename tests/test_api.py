@@ -27,7 +27,14 @@ def test_health():
     assert r.status_code == 200 and "model_loaded" in r.json()
 
 
-def test_analyze_manual_weather():
+def test_analyze_manual_weather(monkeypatch):
+    # Test forecast logic with a fixed diagnosis; random noise is not a leaf.
+    from backend.main import classifier
+    monkeypatch.setattr(classifier, "predict", lambda *args, **kwargs: {
+        "disease_id": "tomato_late_blight", "confidence": 0.99, "low_confidence": False,
+        "top": [{"disease_id": "tomato_late_blight", "confidence": 0.99}], "quality_warnings": [],
+        "mode": "model", "crop": "tomato", "crop_score": 0.99, "crop_method": "user_selected",
+        "crop_candidates": [], "crop_needs_confirmation": False, "guidance_blocked": False})
     r = client.post("/api/analyze",
                     files={"image": ("early_blight.jpg", _jpeg(), "image/jpeg")},
                     data={"extent": "several", "weather_mode": "manual", "temp": "25", "humidity": "90", "rain_mm": "2"})
@@ -63,3 +70,102 @@ def test_simulate_endpoint_and_bad_inputs():
     bad = client.post("/api/analyze", files={"image": ("x.jpg", b"not an image", "image/jpeg")},
                       data={"weather_mode": "manual"})
     assert bad.status_code == 400
+
+
+def test_crop_selection_and_ui():
+    from pathlib import Path
+    import json
+    r=client.get("/api/health"); h=r.json(); assert h["model_loaded"] and h["n_classes"]==57 and len(h["crops"])==16
+    assert h["crop_model_loaded"] == json.loads(Path("models/crop_head.json").read_text())["enabled"]
+    assert not h["crop_model_error"] and 'id="crop-select"' in client.get("/").text
+    sample=Path("models/samples/tomato_late_blight__1.jpg")
+    r=client.post("/api/analyze",files={"image":(sample.name,sample.read_bytes(),"image/jpeg")},data={"crop":"potato","weather_mode":"manual"})
+    assert r.status_code==200,r.text; x=r.json(); assert x["diagnosis"]["crop"]=="potato" and x["diagnosis"]["crop_method"]=="user_selected"
+    assert all(t["disease_id"].startswith("potato_") for t in x["diagnosis"]["top"])
+    assert x["disease"]["id"].startswith("potato_")
+    if x["diagnosis"]["guidance_blocked"]:assert x["recommendation"] is None and x["simulation"] is None
+
+
+def test_dark_image_withholds_treatment():
+    buf=io.BytesIO();Image.new("RGB",(256,256),(0,0,0)).save(buf,format="JPEG")
+    r=client.post("/api/analyze",files={"image":("black.jpg",buf.getvalue(),"image/jpeg")},data={"weather_mode":"manual"})
+    assert r.status_code==200,r.text; x=r.json();assert x["diagnosis"]["guidance_blocked"] and x["recommendation"] is None and x["simulation"] is None
+
+
+def test_unsupported_crop_rejected():
+    r=client.post("/api/analyze",files={"image":("test.jpg",_jpeg(),"image/jpeg")},data={"crop":"not-a-supported-crop","weather_mode":"manual"})
+    assert r.status_code==400
+
+
+def test_legacy_and_field_modes():
+    from pathlib import Path
+    p=Path("models/samples/tomato_late_blight__1.jpg"); image=p.read_bytes()
+    for choice,mode in (("__legacy__","legacy_model"),("__v2__","field_crop_head")):
+        r=client.post("/api/analyze",files={"image":(p.name,image,"image/jpeg")},data={"crop":choice,"weather_mode":"manual"})
+        assert r.status_code==200,r.text
+        assert r.json()["diagnosis"]["crop_method"]==mode
+        if not choice:
+            assert r.json()["diagnosis"]["crop"] in client.get("/api/health").json()["field_crops"]
+
+def test_v3_rejected_photo_never_runs_forecast(monkeypatch):
+    from backend.main import classifier
+    from backend import vision_fallback
+    monkeypatch.setattr(classifier,"predict",lambda *a,**k:{"rejected":True,"crop_review":False,"reason":"Not a plant","mode":"model","crop_method":"field_v3","guidance_blocked":True})
+    monkeypatch.setattr(vision_fallback,"available",lambda:True)
+    async def must_not_call(*a,**k):
+        raise AssertionError("must not send obvious nonplant to external API")
+    monkeypatch.setattr(vision_fallback,"suggest",must_not_call)
+    r=client.post("/api/analyze",files={"image":("x.jpg",_jpeg(),"image/jpeg")},data={"weather_mode":"manual","crop":"wheat","vision_consent":"true"})
+    assert r.status_code==200
+    x=r.json();assert x["diagnosis"]["rejected"] and x["disease"] is None and x["weather"] is None and x["recommendation"] is None and x["simulation"] is None
+
+def test_optional_vision_only_on_consent(monkeypatch):
+    from backend.main import classifier
+    from backend import vision_fallback
+    monkeypatch.setattr(classifier,"predict",lambda *a,**k:{"rejected":True,"crop_review":True,"reason":"Uncertain","mode":"model","crop_method":"field_v3","guidance_blocked":True})
+    monkeypatch.setattr(vision_fallback,"available",lambda:True)
+    calls=[]
+    async def suggest(*a,**k):
+        calls.append(1); return "tomato"
+    monkeypatch.setattr(vision_fallback,"suggest",suggest)
+    for consent in ("false","true"):
+        r=client.post("/api/analyze",files={"image":("x.jpg",_jpeg(),"image/jpeg")},data={"weather_mode":"manual","vision_consent":consent})
+        assert r.status_code==200
+        x=r.json(); assert x["diagnosis"]["rejected"] and x["disease"] is None and x["recommendation"] is None
+        assert ("suggested_crop" in x["diagnosis"])==(consent=="true")
+    assert len(calls)==1
+
+def test_v3_assets_load_and_are_default():
+    from pathlib import Path
+    if not Path("models/crop_v3_meta.json").exists(): pytest.skip("V3 candidate not integrated yet")
+    h=client.get("/api/health").json(); assert h["crop_v3_loaded"] and not h["crop_v3_error"]
+    p=Path("models/samples/tomato_late_blight__1.jpg")
+    r=client.post("/api/analyze",files={"image":(p.name,p.read_bytes(),"image/jpeg")},data={"weather_mode":"manual"})
+    assert r.status_code==200 and r.json()["diagnosis"]["crop_method"]=="field_v3"
+    if r.json()["diagnosis"].get("rejected"): assert r.json()["disease"] is None
+
+
+def test_v4_unknown_condition_retains_crop_and_withholds_forecast(monkeypatch):
+    from backend.main import classifier
+    from types import SimpleNamespace
+    logits = np.zeros(len(classifier.classes)); logits[classifier.classes.index("tomato_early_blight")] = 10
+    fake = {"obvious_nonplant":False,"accepted":True,"top":"tomato","candidates":[{"crop":"tomato","score":.99}],"disease_logits":logits,"features":(None,None,None)}
+    monkeypatch.setattr(classifier, "crop_gate", SimpleNamespace(evaluate=lambda *a,**k:fake))
+    monkeypatch.setattr(classifier, "disease_gate", SimpleNamespace(evaluate=lambda *a,**k:{"unsupported":True,"top":"__unsupported_disease__","accepted":False,"known":[],"original_condition":"tomato_early_blight"}))
+    r=client.post("/api/analyze",files={"image":("leaf.jpg",_jpeg(),"image/jpeg")},data={"weather_mode":"manual"})
+    assert r.status_code==200,r.text
+    x=r.json();assert x["diagnosis"]["crop"]=="tomato" and x["diagnosis"]["condition_review"] and x["diagnosis"]["rejected"]
+    assert x["disease"] is None and x["weather"] is None and x["simulation"] is None and x["recommendation"] is None
+
+
+def test_v4_disagreement_with_original_blocks_treatment(monkeypatch):
+    from backend.main import classifier
+    from types import SimpleNamespace
+    logits = np.zeros(len(classifier.classes)); logits[classifier.classes.index("tomato_early_blight")] = 10
+    fake={"obvious_nonplant":False,"accepted":True,"top":"tomato","candidates":[{"crop":"tomato","score":.99}],"disease_logits":logits,"features":(None,None,None)}
+    monkeypatch.setattr(classifier,"crop_gate",SimpleNamespace(evaluate=lambda *a,**k:fake))
+    monkeypatch.setattr(classifier,"disease_gate",SimpleNamespace(evaluate=lambda *a,**k:{"unsupported":False,"top":"tomato_late_blight","accepted":True,"known":[{"disease_id":"tomato_late_blight","confidence":.97}],"original_condition":"tomato_early_blight"}))
+    r=client.post("/api/analyze",files={"image":("leaf.jpg",_jpeg(),"image/jpeg")},data={"weather_mode":"manual"})
+    assert r.status_code==200,r.text
+    x=r.json();assert x["diagnosis"]["disease_id"]=="tomato_late_blight" and x["diagnosis"]["disease_method"]=="field_v4" and x["diagnosis"]["guidance_blocked"]
+    assert x["simulation"] is None and x["recommendation"] is None

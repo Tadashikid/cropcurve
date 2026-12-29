@@ -1,0 +1,50 @@
+{
+  "min_score": 0.5,
+  "C": 0.005,
+  "counts": {
+    "historical": {
+      "positive_n": 0,
+      "positive_correct": 0,
+      "negative_n": 392,
+      "negative_false": 0
+    },
+    "inat_historical": {
+      "positive_n": 0,
+      "positive_correct": 0,
+      "negative_n": 105,
+      "negative_false": 0
+    },
+    "nonplant_historical": {
+      "positive_n": 0,
+      "positive_correct": 0,
+      "negative_n": 10,
+      "negative_false": 0
+    },
+    "test": {
+      "positive_n": 45,
+      "positive_correct": 45,
+      "negative_n": 1123,
+      "negative_false": 0
+    },
+    "train": {
+      "positive_n": 73,
+      "positive_correct": 73,
+      "negative_n": 4342,
+      "negative_false": 0
+    },
+    "v3_historical": {
+      "positive_n": 0,
+      "positive_correct": 0,
+      "negative_n": 156,
+      "negative_false": 0
+    },
+    "val": {
+      "positive_n": 46,
+      "positive_correct": 46,
+      "negative_n": 1053,
+      "negative_false": 0
+    }
+  },
+  "test_false_crop": {},
+  "enabled": true
+}

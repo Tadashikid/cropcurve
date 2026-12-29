@@ -1,0 +1,355 @@
+{
+  "enabled": true,
+  "suggestion_enabled": false,
+  "max_base": 0.98,
+  "min_score": 0.85,
+  "min_margin": 0.7,
+  "targets": [
+    "corn",
+    "potato",
+    "tomato"
+  ],
+  "protected_baseline": [
+    "wheat",
+    "rice",
+    "orange",
+    "unsupported_plant"
+  ],
+  "suggest_score": 0.92,
+  "suggest_margin": 0.75,
+  "validation": {
+    "n": 1789,
+    "supported": 1789,
+    "v4_correct": 1459,
+    "v5_correct": 1627,
+    "gain": 170,
+    "loss": 2,
+    "changes": 172,
+    "control_loss": 1,
+    "unsupported_accept_v4": 0,
+    "unsupported_accept_v5": 0,
+    "suggestions": 4,
+    "suggestions_correct": 4,
+    "per_crop": {
+      "apple": {
+        "n": 49,
+        "v4_correct": 46,
+        "v5_correct": 46,
+        "suggested": 0,
+        "suggested_correct": 0
+      },
+      "blueberry": {
+        "n": 31,
+        "v4_correct": 29,
+        "v5_correct": 29,
+        "suggested": 0,
+        "suggested_correct": 0
+      },
+      "cherry": {
+        "n": 20,
+        "v4_correct": 18,
+        "v5_correct": 18,
+        "suggested": 0,
+        "suggested_correct": 0
+      },
+      "corn": {
+        "n": 151,
+        "v4_correct": 144,
+        "v5_correct": 144,
+        "suggested": 0,
+        "suggested_correct": 0
+      },
+      "grape": {
+        "n": 40,
+        "v4_correct": 39,
+        "v5_correct": 39,
+        "suggested": 0,
+        "suggested_correct": 0
+      },
+      "orange": {
+        "n": 46,
+        "v4_correct": 46,
+        "v5_correct": 46,
+        "suggested": 0,
+        "suggested_correct": 0
+      },
+      "peach": {
+        "n": 29,
+        "v4_correct": 27,
+        "v5_correct": 27,
+        "suggested": 0,
+        "suggested_correct": 0
+      },
+      "pepper": {
+        "n": 37,
+        "v4_correct": 34,
+        "v5_correct": 33,
+        "suggested": 0,
+        "suggested_correct": 0
+      },
+      "potato": {
+        "n": 254,
+        "v4_correct": 173,
+        "v5_correct": 236,
+        "suggested": 3,
+        "suggested_correct": 3
+      },
+      "raspberry": {
+        "n": 27,
+        "v4_correct": 26,
+        "v5_correct": 26,
+        "suggested": 0,
+        "suggested_correct": 0
+      },
+      "rice": {
+        "n": 424,
+        "v4_correct": 351,
+        "v5_correct": 351,
+        "suggested": 0,
+        "suggested_correct": 0
+      },
+      "soybean": {
+        "n": 20,
+        "v4_correct": 18,
+        "v5_correct": 18,
+        "suggested": 0,
+        "suggested_correct": 0
+      },
+      "squash": {
+        "n": 26,
+        "v4_correct": 25,
+        "v5_correct": 25,
+        "suggested": 0,
+        "suggested_correct": 0
+      },
+      "strawberry": {
+        "n": 26,
+        "v4_correct": 25,
+        "v5_correct": 25,
+        "suggested": 0,
+        "suggested_correct": 0
+      },
+      "tomato": {
+        "n": 399,
+        "v4_correct": 250,
+        "v5_correct": 356,
+        "suggested": 1,
+        "suggested_correct": 1
+      },
+      "wheat": {
+        "n": 210,
+        "v4_correct": 208,
+        "v5_correct": 208,
+        "suggested": 0,
+        "suggested_correct": 0
+      }
+    }
+  },
+  "external": {
+    "n": 211,
+    "supported": 193,
+    "v4_correct": 165,
+    "v5_correct": 179,
+    "gain": 14,
+    "loss": 0,
+    "changes": 14,
+    "control_loss": 0,
+    "unsupported_accept_v4": 16,
+    "unsupported_accept_v5": 16,
+    "suggestions": 0,
+    "suggestions_correct": 0,
+    "per_crop": {
+      "apple": {
+        "n": 16,
+        "v4_correct": 15,
+        "v5_correct": 15,
+        "suggested": 0,
+        "suggested_correct": 0
+      },
+      "corn": {
+        "n": 25,
+        "v4_correct": 21,
+        "v5_correct": 21,
+        "suggested": 0,
+        "suggested_correct": 0
+      },
+      "grape": {
+        "n": 18,
+        "v4_correct": 17,
+        "v5_correct": 17,
+        "suggested": 0,
+        "suggested_correct": 0
+      },
+      "pepper": {
+        "n": 24,
+        "v4_correct": 23,
+        "v5_correct": 23,
+        "suggested": 0,
+        "suggested_correct": 0
+      },
+      "potato": {
+        "n": 31,
+        "v4_correct": 29,
+        "v5_correct": 29,
+        "suggested": 0,
+        "suggested_correct": 0
+      },
+      "soybean": {
+        "n": 3,
+        "v4_correct": 3,
+        "v5_correct": 3,
+        "suggested": 0,
+        "suggested_correct": 0
+      },
+      "tomato": {
+        "n": 60,
+        "v4_correct": 41,
+        "v5_correct": 55,
+        "suggested": 0,
+        "suggested_correct": 0
+      },
+      "unsupported_plant": {
+        "n": 18,
+        "v4_correct": 0,
+        "v5_correct": 0,
+        "suggested": 0,
+        "suggested_correct": 0
+      },
+      "wheat": {
+        "n": 16,
+        "v4_correct": 16,
+        "v5_correct": 16,
+        "suggested": 0,
+        "suggested_correct": 0
+      }
+    }
+  },
+  "external_by_source": {
+    "iNaturalist 2022\u20132024 fresh author sample": {
+      "n": 182,
+      "supported": 164,
+      "v4_correct": 154,
+      "v5_correct": 154,
+      "gain": 0,
+      "loss": 0,
+      "changes": 0,
+      "control_loss": 0,
+      "unsupported_accept_v4": 16,
+      "unsupported_accept_v5": 16,
+      "suggestions": 0,
+      "suggestions_correct": 0,
+      "per_crop": {
+        "apple": {
+          "n": 16,
+          "v4_correct": 15,
+          "v5_correct": 15,
+          "suggested": 0,
+          "suggested_correct": 0
+        },
+        "corn": {
+          "n": 25,
+          "v4_correct": 21,
+          "v5_correct": 21,
+          "suggested": 0,
+          "suggested_correct": 0
+        },
+        "grape": {
+          "n": 18,
+          "v4_correct": 17,
+          "v5_correct": 17,
+          "suggested": 0,
+          "suggested_correct": 0
+        },
+        "pepper": {
+          "n": 24,
+          "v4_correct": 23,
+          "v5_correct": 23,
+          "suggested": 0,
+          "suggested_correct": 0
+        },
+        "potato": {
+          "n": 31,
+          "v4_correct": 29,
+          "v5_correct": 29,
+          "suggested": 0,
+          "suggested_correct": 0
+        },
+        "soybean": {
+          "n": 3,
+          "v4_correct": 3,
+          "v5_correct": 3,
+          "suggested": 0,
+          "suggested_correct": 0
+        },
+        "tomato": {
+          "n": 31,
+          "v4_correct": 30,
+          "v5_correct": 30,
+          "suggested": 0,
+          "suggested_correct": 0
+        },
+        "unsupported_plant": {
+          "n": 18,
+          "v4_correct": 0,
+          "v5_correct": 0,
+          "suggested": 0,
+          "suggested_correct": 0
+        },
+        "wheat": {
+          "n": 16,
+          "v4_correct": 16,
+          "v5_correct": 16,
+          "suggested": 0,
+          "suggested_correct": 0
+        }
+      }
+    },
+    "tomatica/tomato-leaf-disease untouched Sanghiang field photos": {
+      "n": 29,
+      "supported": 29,
+      "v4_correct": 11,
+      "v5_correct": 25,
+      "gain": 14,
+      "loss": 0,
+      "changes": 14,
+      "control_loss": 0,
+      "unsupported_accept_v4": 0,
+      "unsupported_accept_v5": 0,
+      "suggestions": 0,
+      "suggestions_correct": 0,
+      "per_crop": {
+        "tomato": {
+          "n": 29,
+          "v4_correct": 11,
+          "v5_correct": 25,
+          "suggested": 0,
+          "suggested_correct": 0
+        }
+      }
+    }
+  },
+  "wheat_control": {
+    "n": 233,
+    "supported": 233,
+    "v4_correct": 231,
+    "v5_correct": 231,
+    "gain": 0,
+    "loss": 0,
+    "changes": 0,
+    "control_loss": 0,
+    "unsupported_accept_v4": 0,
+    "unsupported_accept_v5": 0,
+    "suggestions": 0,
+    "suggestions_correct": 0,
+    "per_crop": {
+      "wheat": {
+        "n": 233,
+        "v4_correct": 231,
+        "v5_correct": 231,
+        "suggested": 0,
+        "suggested_correct": 0
+      }
+    }
+  },
+  "base_sha256": "6b23d0f7938573b30f23130ee897e01fcc5047eef3fc8e26323c525022c3cdfb"
+}

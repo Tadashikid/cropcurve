@@ -1,0 +1,1082 @@
+{
+  "clip_weight": 0.75,
+  "joint_weight": 0,
+  "text_weight": 0.5,
+  "rice_boost": 4,
+  "wheat_boost": 0,
+  "v2_boost": 0.75,
+  "bio_weight": 0.65,
+  "plant_gap": -0.015,
+  "crop_min": 0.25,
+  "margin": 0.015,
+  "val": {
+    "n": 819,
+    "known_n": 784,
+    "raw_accuracy": 0.9260204081632653,
+    "original_accuracy": 0.34438775510204084,
+    "v2_accuracy": 0.4387755102040816,
+    "top3_accuracy": 0.9923469387755102,
+    "accepted_accuracy": 0.9316129032258065,
+    "coverage": 0.9885204081632653,
+    "correct_accepted": 0.9209183673469388,
+    "nonplant_rejection": 0.9473684210526315,
+    "unsupported_rejection": 1.0,
+    "wheat_false_positive_original": 0.6949924127465857,
+    "wheat_false_positive_new": 0.013657056145675266,
+    "wheat_false_positive_accepted": 0.012139605462822459,
+    "per_crop": {
+      "apple": {
+        "n": 35,
+        "correct": 33,
+        "correct_accepted": 32,
+        "accepted": 34,
+        "original_correct": 0,
+        "prediction": {
+          "apple": 33,
+          "cherry": 1,
+          "peach": 1
+        },
+        "original_prediction": {
+          "wheat": 30,
+          "orange": 2,
+          "strawberry": 1,
+          "grape": 1,
+          "tomato": 1
+        }
+      },
+      "blueberry": {
+        "n": 29,
+        "correct": 28,
+        "correct_accepted": 28,
+        "accepted": 29,
+        "original_correct": 0,
+        "prediction": {
+          "blueberry": 28,
+          "pepper": 1
+        },
+        "original_prediction": {
+          "wheat": 27,
+          "strawberry": 2
+        }
+      },
+      "cherry": {
+        "n": 21,
+        "correct": 21,
+        "correct_accepted": 21,
+        "accepted": 21,
+        "original_correct": 0,
+        "prediction": {
+          "cherry": 21
+        },
+        "original_prediction": {
+          "wheat": 21
+        }
+      },
+      "corn": {
+        "n": 62,
+        "correct": 60,
+        "correct_accepted": 60,
+        "accepted": 62,
+        "original_correct": 17,
+        "prediction": {
+          "corn": 60,
+          "wheat": 2
+        },
+        "original_prediction": {
+          "wheat": 41,
+          "corn": 17,
+          "rice": 3,
+          "potato": 1
+        }
+      },
+      "grape": {
+        "n": 31,
+        "correct": 30,
+        "correct_accepted": 30,
+        "accepted": 31,
+        "original_correct": 5,
+        "prediction": {
+          "grape": 30,
+          "squash": 1
+        },
+        "original_prediction": {
+          "wheat": 25,
+          "grape": 5,
+          "tomato": 1
+        }
+      },
+      "nonplant": {
+        "n": 19,
+        "correct": 0,
+        "correct_accepted": 0,
+        "accepted": 1,
+        "original_correct": 0,
+        "prediction": {
+          "wheat": 1,
+          "corn": 10,
+          "tomato": 7,
+          "rice": 1
+        },
+        "original_prediction": {
+          "wheat": 18,
+          "tomato": 1
+        }
+      },
+      "peach": {
+        "n": 30,
+        "correct": 29,
+        "correct_accepted": 29,
+        "accepted": 30,
+        "original_correct": 0,
+        "prediction": {
+          "peach": 29,
+          "cherry": 1
+        },
+        "original_prediction": {
+          "wheat": 25,
+          "rice": 2,
+          "blueberry": 1,
+          "strawberry": 1,
+          "pepper": 1
+        }
+      },
+      "pepper": {
+        "n": 31,
+        "correct": 29,
+        "correct_accepted": 29,
+        "accepted": 31,
+        "original_correct": 3,
+        "prediction": {
+          "pepper": 29,
+          "tomato": 2
+        },
+        "original_prediction": {
+          "wheat": 27,
+          "pepper": 3,
+          "tomato": 1
+        }
+      },
+      "potato": {
+        "n": 34,
+        "correct": 22,
+        "correct_accepted": 22,
+        "accepted": 33,
+        "original_correct": 2,
+        "prediction": {
+          "potato": 22,
+          "tomato": 11,
+          "rice": 1
+        },
+        "original_prediction": {
+          "wheat": 30,
+          "potato": 2,
+          "grape": 1,
+          "tomato": 1
+        }
+      },
+      "raspberry": {
+        "n": 33,
+        "correct": 32,
+        "correct_accepted": 32,
+        "accepted": 33,
+        "original_correct": 4,
+        "prediction": {
+          "raspberry": 32,
+          "strawberry": 1
+        },
+        "original_prediction": {
+          "wheat": 25,
+          "strawberry": 2,
+          "grape": 1,
+          "rice": 1,
+          "raspberry": 4
+        }
+      },
+      "rice": {
+        "n": 202,
+        "correct": 177,
+        "correct_accepted": 175,
+        "accepted": 196,
+        "original_correct": 102,
+        "prediction": {
+          "rice": 177,
+          "corn": 17,
+          "wheat": 7,
+          "unsupported_plant": 1
+        },
+        "original_prediction": {
+          "rice": 102,
+          "corn": 7,
+          "wheat": 88,
+          "apple": 1,
+          "tomato": 3,
+          "peach": 1
+        }
+      },
+      "soybean": {
+        "n": 13,
+        "correct": 13,
+        "correct_accepted": 13,
+        "accepted": 13,
+        "original_correct": 0,
+        "prediction": {
+          "soybean": 13
+        },
+        "original_prediction": {
+          "wheat": 10,
+          "blueberry": 2,
+          "raspberry": 1
+        }
+      },
+      "squash": {
+        "n": 31,
+        "correct": 30,
+        "correct_accepted": 29,
+        "accepted": 30,
+        "original_correct": 10,
+        "prediction": {
+          "squash": 30,
+          "potato": 1
+        },
+        "original_prediction": {
+          "squash": 10,
+          "wheat": 18,
+          "grape": 2,
+          "rice": 1
+        }
+      },
+      "strawberry": {
+        "n": 19,
+        "correct": 18,
+        "correct_accepted": 18,
+        "accepted": 19,
+        "original_correct": 1,
+        "prediction": {
+          "strawberry": 18,
+          "raspberry": 1
+        },
+        "original_prediction": {
+          "strawberry": 1,
+          "raspberry": 4,
+          "wheat": 5,
+          "grape": 5,
+          "rice": 4
+        }
+      },
+      "tomato": {
+        "n": 88,
+        "correct": 82,
+        "correct_accepted": 82,
+        "accepted": 88,
+        "original_correct": 1,
+        "prediction": {
+          "tomato": 82,
+          "potato": 4,
+          "strawberry": 1,
+          "squash": 1
+        },
+        "original_prediction": {
+          "wheat": 86,
+          "tomato": 1,
+          "grape": 1
+        }
+      },
+      "unsupported_plant": {
+        "n": 16,
+        "correct": 16,
+        "correct_accepted": 0,
+        "accepted": 0,
+        "original_correct": 0,
+        "prediction": {
+          "unsupported_plant": 16
+        },
+        "original_prediction": {
+          "wheat": 16
+        }
+      },
+      "wheat": {
+        "n": 125,
+        "correct": 122,
+        "correct_accepted": 122,
+        "accepted": 125,
+        "original_correct": 125,
+        "prediction": {
+          "wheat": 122,
+          "tomato": 1,
+          "corn": 2
+        },
+        "original_prediction": {
+          "wheat": 125
+        }
+      }
+    }
+  },
+  "pdtest": {
+    "n": 236,
+    "known_n": 236,
+    "raw_accuracy": 0.8728813559322034,
+    "original_accuracy": 0.2330508474576271,
+    "v2_accuracy": 0.7966101694915254,
+    "top3_accuracy": 0.9872881355932204,
+    "accepted_accuracy": 0.8803418803418803,
+    "coverage": 0.9915254237288136,
+    "correct_accepted": 0.8728813559322034,
+    "nonplant_rejection": null,
+    "unsupported_rejection": null,
+    "wheat_false_positive_original": 0.5466101694915254,
+    "wheat_false_positive_new": 0.00423728813559322,
+    "wheat_false_positive_accepted": 0.00423728813559322,
+    "per_crop": {
+      "apple": {
+        "n": 29,
+        "correct": 27,
+        "correct_accepted": 27,
+        "accepted": 28,
+        "original_correct": 3,
+        "prediction": {
+          "apple": 27,
+          "squash": 1,
+          "pepper": 1
+        },
+        "original_prediction": {
+          "apple": 3,
+          "strawberry": 2,
+          "wheat": 17,
+          "potato": 2,
+          "grape": 1,
+          "raspberry": 1,
+          "blueberry": 2,
+          "cherry": 1
+        }
+      },
+      "blueberry": {
+        "n": 11,
+        "correct": 10,
+        "correct_accepted": 10,
+        "accepted": 11,
+        "original_correct": 4,
+        "prediction": {
+          "blueberry": 10,
+          "apple": 1
+        },
+        "original_prediction": {
+          "orange": 1,
+          "cherry": 1,
+          "wheat": 3,
+          "blueberry": 4,
+          "potato": 1,
+          "rice": 1
+        }
+      },
+      "cherry": {
+        "n": 10,
+        "correct": 8,
+        "correct_accepted": 8,
+        "accepted": 10,
+        "original_correct": 0,
+        "prediction": {
+          "cherry": 8,
+          "blueberry": 1,
+          "apple": 1
+        },
+        "original_prediction": {
+          "rice": 1,
+          "pepper": 1,
+          "apple": 3,
+          "wheat": 5
+        }
+      },
+      "corn": {
+        "n": 26,
+        "correct": 25,
+        "correct_accepted": 25,
+        "accepted": 26,
+        "original_correct": 7,
+        "prediction": {
+          "corn": 25,
+          "wheat": 1
+        },
+        "original_prediction": {
+          "wheat": 17,
+          "corn": 7,
+          "rice": 2
+        }
+      },
+      "grape": {
+        "n": 20,
+        "correct": 20,
+        "correct_accepted": 20,
+        "accepted": 20,
+        "original_correct": 14,
+        "prediction": {
+          "grape": 20
+        },
+        "original_prediction": {
+          "wheat": 6,
+          "grape": 14
+        }
+      },
+      "peach": {
+        "n": 9,
+        "correct": 8,
+        "correct_accepted": 8,
+        "accepted": 9,
+        "original_correct": 0,
+        "prediction": {
+          "cherry": 1,
+          "peach": 8
+        },
+        "original_prediction": {
+          "wheat": 3,
+          "rice": 4,
+          "blueberry": 2
+        }
+      },
+      "pepper": {
+        "n": 17,
+        "correct": 14,
+        "correct_accepted": 14,
+        "accepted": 17,
+        "original_correct": 6,
+        "prediction": {
+          "pepper": 14,
+          "corn": 1,
+          "blueberry": 1,
+          "cherry": 1
+        },
+        "original_prediction": {
+          "wheat": 10,
+          "tomato": 1,
+          "pepper": 6
+        }
+      },
+      "potato": {
+        "n": 16,
+        "correct": 13,
+        "correct_accepted": 13,
+        "accepted": 16,
+        "original_correct": 1,
+        "prediction": {
+          "potato": 13,
+          "tomato": 3
+        },
+        "original_prediction": {
+          "wheat": 11,
+          "tomato": 4,
+          "potato": 1
+        }
+      },
+      "raspberry": {
+        "n": 7,
+        "correct": 7,
+        "correct_accepted": 7,
+        "accepted": 7,
+        "original_correct": 7,
+        "prediction": {
+          "raspberry": 7
+        },
+        "original_prediction": {
+          "raspberry": 7
+        }
+      },
+      "soybean": {
+        "n": 8,
+        "correct": 6,
+        "correct_accepted": 6,
+        "accepted": 8,
+        "original_correct": 0,
+        "prediction": {
+          "soybean": 6,
+          "raspberry": 1,
+          "blueberry": 1
+        },
+        "original_prediction": {
+          "rice": 1,
+          "blueberry": 4,
+          "orange": 1,
+          "wheat": 2
+        }
+      },
+      "squash": {
+        "n": 6,
+        "correct": 6,
+        "correct_accepted": 6,
+        "accepted": 6,
+        "original_correct": 2,
+        "prediction": {
+          "squash": 6
+        },
+        "original_prediction": {
+          "wheat": 3,
+          "squash": 2,
+          "pepper": 1
+        }
+      },
+      "strawberry": {
+        "n": 8,
+        "correct": 8,
+        "correct_accepted": 8,
+        "accepted": 8,
+        "original_correct": 0,
+        "prediction": {
+          "strawberry": 8
+        },
+        "original_prediction": {
+          "raspberry": 2,
+          "grape": 6
+        }
+      },
+      "tomato": {
+        "n": 69,
+        "correct": 54,
+        "correct_accepted": 54,
+        "accepted": 68,
+        "original_correct": 11,
+        "prediction": {
+          "tomato": 54,
+          "potato": 9,
+          "peach": 1,
+          "squash": 1,
+          "pepper": 3,
+          "apple": 1
+        },
+        "original_prediction": {
+          "wheat": 52,
+          "tomato": 11,
+          "pepper": 1,
+          "potato": 2,
+          "squash": 1,
+          "rice": 1,
+          "raspberry": 1
+        }
+      }
+    }
+  },
+  "test": {
+    "n": 111,
+    "known_n": 111,
+    "raw_accuracy": 0.9099099099099099,
+    "original_accuracy": 0.0,
+    "v2_accuracy": 0.25225225225225223,
+    "top3_accuracy": 0.990990990990991,
+    "accepted_accuracy": 0.9090909090909091,
+    "coverage": 0.990990990990991,
+    "correct_accepted": 0.9009009009009009,
+    "nonplant_rejection": null,
+    "unsupported_rejection": null,
+    "wheat_false_positive_original": 0.972972972972973,
+    "wheat_false_positive_new": 0.0,
+    "wheat_false_positive_accepted": 0.0,
+    "per_crop": {
+      "apple": {
+        "n": 18,
+        "correct": 16,
+        "correct_accepted": 16,
+        "accepted": 18,
+        "original_correct": 0,
+        "prediction": {
+          "apple": 16,
+          "peach": 2
+        },
+        "original_prediction": {
+          "wheat": 18
+        }
+      },
+      "blueberry": {
+        "n": 13,
+        "correct": 13,
+        "correct_accepted": 13,
+        "accepted": 13,
+        "original_correct": 0,
+        "prediction": {
+          "blueberry": 13
+        },
+        "original_prediction": {
+          "wheat": 13
+        }
+      },
+      "cherry": {
+        "n": 10,
+        "correct": 9,
+        "correct_accepted": 9,
+        "accepted": 10,
+        "original_correct": 0,
+        "prediction": {
+          "cherry": 9,
+          "apple": 1
+        },
+        "original_prediction": {
+          "wheat": 10
+        }
+      },
+      "grape": {
+        "n": 10,
+        "correct": 9,
+        "correct_accepted": 9,
+        "accepted": 10,
+        "original_correct": 0,
+        "prediction": {
+          "grape": 9,
+          "blueberry": 1
+        },
+        "original_prediction": {
+          "wheat": 10
+        }
+      },
+      "peach": {
+        "n": 17,
+        "correct": 17,
+        "correct_accepted": 16,
+        "accepted": 16,
+        "original_correct": 0,
+        "prediction": {
+          "peach": 17
+        },
+        "original_prediction": {
+          "wheat": 17
+        }
+      },
+      "pepper": {
+        "n": 6,
+        "correct": 6,
+        "correct_accepted": 6,
+        "accepted": 6,
+        "original_correct": 0,
+        "prediction": {
+          "pepper": 6
+        },
+        "original_prediction": {
+          "wheat": 5,
+          "grape": 1
+        }
+      },
+      "potato": {
+        "n": 11,
+        "correct": 7,
+        "correct_accepted": 7,
+        "accepted": 11,
+        "original_correct": 0,
+        "prediction": {
+          "tomato": 3,
+          "potato": 7,
+          "apple": 1
+        },
+        "original_prediction": {
+          "wheat": 11
+        }
+      },
+      "raspberry": {
+        "n": 13,
+        "correct": 13,
+        "correct_accepted": 13,
+        "accepted": 13,
+        "original_correct": 0,
+        "prediction": {
+          "raspberry": 13
+        },
+        "original_prediction": {
+          "wheat": 13
+        }
+      },
+      "soybean": {
+        "n": 5,
+        "correct": 3,
+        "correct_accepted": 3,
+        "accepted": 5,
+        "original_correct": 0,
+        "prediction": {
+          "soybean": 3,
+          "raspberry": 1,
+          "potato": 1
+        },
+        "original_prediction": {
+          "wheat": 4,
+          "tomato": 1
+        }
+      },
+      "squash": {
+        "n": 8,
+        "correct": 8,
+        "correct_accepted": 8,
+        "accepted": 8,
+        "original_correct": 0,
+        "prediction": {
+          "squash": 8
+        },
+        "original_prediction": {
+          "grape": 1,
+          "wheat": 7
+        }
+      }
+    }
+  },
+  "rice_historical": {
+    "n": 156,
+    "known_n": 156,
+    "raw_accuracy": 0.6666666666666666,
+    "original_accuracy": 0.6153846153846154,
+    "v2_accuracy": 0.0,
+    "top3_accuracy": 0.9551282051282052,
+    "accepted_accuracy": 0.678082191780822,
+    "coverage": 0.9358974358974359,
+    "correct_accepted": 0.6346153846153846,
+    "nonplant_rejection": null,
+    "unsupported_rejection": null,
+    "wheat_false_positive_original": 0.26282051282051283,
+    "wheat_false_positive_new": 0.11538461538461539,
+    "wheat_false_positive_accepted": 0.10256410256410256,
+    "per_crop": {
+      "rice": {
+        "n": 156,
+        "correct": 104,
+        "correct_accepted": 99,
+        "accepted": 146,
+        "original_correct": 96,
+        "prediction": {
+          "rice": 104,
+          "corn": 29,
+          "tomato": 1,
+          "unsupported_plant": 1,
+          "wheat": 18,
+          "apple": 2,
+          "pepper": 1
+        },
+        "original_prediction": {
+          "rice": 96,
+          "tomato": 7,
+          "corn": 10,
+          "wheat": 41,
+          "peach": 2
+        }
+      }
+    }
+  },
+  "nonplant_historical": {
+    "n": 10,
+    "known_n": 0,
+    "raw_accuracy": null,
+    "original_accuracy": null,
+    "v2_accuracy": null,
+    "top3_accuracy": null,
+    "accepted_accuracy": null,
+    "coverage": null,
+    "correct_accepted": null,
+    "nonplant_rejection": 1.0,
+    "unsupported_rejection": null,
+    "wheat_false_positive_original": null,
+    "wheat_false_positive_new": null,
+    "wheat_false_positive_accepted": null,
+    "per_crop": {
+      "nonplant": {
+        "n": 10,
+        "correct": 0,
+        "correct_accepted": 0,
+        "accepted": 0,
+        "original_correct": 0,
+        "prediction": {
+          "raspberry": 3,
+          "potato": 1,
+          "corn": 1,
+          "peach": 1,
+          "rice": 2,
+          "wheat": 2
+        },
+        "original_prediction": {
+          "wheat": 10
+        }
+      }
+    }
+  },
+  "inat_historical": {
+    "n": 105,
+    "known_n": 105,
+    "raw_accuracy": 0.9809523809523809,
+    "original_accuracy": 0.3904761904761905,
+    "v2_accuracy": 0.23809523809523808,
+    "top3_accuracy": 1.0,
+    "accepted_accuracy": 0.9903846153846154,
+    "coverage": 0.9904761904761905,
+    "correct_accepted": 0.9809523809523809,
+    "nonplant_rejection": null,
+    "unsupported_rejection": null,
+    "wheat_false_positive_original": 0.9846153846153847,
+    "wheat_false_positive_new": 0.0,
+    "wheat_false_positive_accepted": 0.0,
+    "per_crop": {
+      "corn": {
+        "n": 18,
+        "correct": 17,
+        "correct_accepted": 17,
+        "accepted": 17,
+        "original_correct": 0,
+        "prediction": {
+          "corn": 17,
+          "unsupported_plant": 1
+        },
+        "original_prediction": {
+          "wheat": 18
+        }
+      },
+      "rice": {
+        "n": 7,
+        "correct": 7,
+        "correct_accepted": 7,
+        "accepted": 7,
+        "original_correct": 0,
+        "prediction": {
+          "rice": 7
+        },
+        "original_prediction": {
+          "wheat": 7
+        }
+      },
+      "tomato": {
+        "n": 40,
+        "correct": 39,
+        "correct_accepted": 39,
+        "accepted": 40,
+        "original_correct": 1,
+        "prediction": {
+          "tomato": 39,
+          "potato": 1
+        },
+        "original_prediction": {
+          "wheat": 39,
+          "tomato": 1
+        }
+      },
+      "wheat": {
+        "n": 40,
+        "correct": 40,
+        "correct_accepted": 40,
+        "accepted": 40,
+        "original_correct": 40,
+        "prediction": {
+          "wheat": 40
+        },
+        "original_prediction": {
+          "wheat": 40
+        }
+      }
+    }
+  },
+  "v3_historical": {
+    "n": 156,
+    "known_n": 156,
+    "raw_accuracy": 0.9743589743589743,
+    "original_accuracy": 0.20512820512820512,
+    "v2_accuracy": 0.10256410256410256,
+    "top3_accuracy": 1.0,
+    "accepted_accuracy": 0.9805194805194806,
+    "coverage": 0.9871794871794872,
+    "correct_accepted": 0.967948717948718,
+    "nonplant_rejection": null,
+    "unsupported_rejection": null,
+    "wheat_false_positive_original": 0.9841269841269841,
+    "wheat_false_positive_new": 0.031746031746031744,
+    "wheat_false_positive_accepted": 0.023809523809523808,
+    "per_crop": {
+      "rice": {
+        "n": 96,
+        "correct": 92,
+        "correct_accepted": 91,
+        "accepted": 94,
+        "original_correct": 2,
+        "prediction": {
+          "rice": 92,
+          "wheat": 4
+        },
+        "original_prediction": {
+          "wheat": 94,
+          "rice": 2
+        }
+      },
+      "tomato": {
+        "n": 30,
+        "correct": 30,
+        "correct_accepted": 30,
+        "accepted": 30,
+        "original_correct": 0,
+        "prediction": {
+          "tomato": 30
+        },
+        "original_prediction": {
+          "wheat": 30
+        }
+      },
+      "wheat": {
+        "n": 30,
+        "correct": 30,
+        "correct_accepted": 30,
+        "accepted": 30,
+        "original_correct": 30,
+        "prediction": {
+          "wheat": 30
+        },
+        "original_prediction": {
+          "wheat": 30
+        }
+      }
+    }
+  },
+  "external_by_source": {
+    "iNaturalist V4 broad crops new authors 2025\u20132026": {
+      "n": 111,
+      "known_n": 111,
+      "raw_accuracy": 0.9099099099099099,
+      "original_accuracy": 0.0,
+      "v2_accuracy": 0.25225225225225223,
+      "top3_accuracy": 0.990990990990991,
+      "accepted_accuracy": 0.9090909090909091,
+      "coverage": 0.990990990990991,
+      "correct_accepted": 0.9009009009009009,
+      "nonplant_rejection": null,
+      "unsupported_rejection": null,
+      "wheat_false_positive_original": 0.972972972972973,
+      "wheat_false_positive_new": 0.0,
+      "wheat_false_positive_accepted": 0.0,
+      "per_crop": {
+        "apple": {
+          "n": 18,
+          "correct": 16,
+          "correct_accepted": 16,
+          "accepted": 18,
+          "original_correct": 0,
+          "prediction": {
+            "apple": 16,
+            "peach": 2
+          },
+          "original_prediction": {
+            "wheat": 18
+          }
+        },
+        "blueberry": {
+          "n": 13,
+          "correct": 13,
+          "correct_accepted": 13,
+          "accepted": 13,
+          "original_correct": 0,
+          "prediction": {
+            "blueberry": 13
+          },
+          "original_prediction": {
+            "wheat": 13
+          }
+        },
+        "cherry": {
+          "n": 10,
+          "correct": 9,
+          "correct_accepted": 9,
+          "accepted": 10,
+          "original_correct": 0,
+          "prediction": {
+            "cherry": 9,
+            "apple": 1
+          },
+          "original_prediction": {
+            "wheat": 10
+          }
+        },
+        "grape": {
+          "n": 10,
+          "correct": 9,
+          "correct_accepted": 9,
+          "accepted": 10,
+          "original_correct": 0,
+          "prediction": {
+            "grape": 9,
+            "blueberry": 1
+          },
+          "original_prediction": {
+            "wheat": 10
+          }
+        },
+        "peach": {
+          "n": 17,
+          "correct": 17,
+          "correct_accepted": 16,
+          "accepted": 16,
+          "original_correct": 0,
+          "prediction": {
+            "peach": 17
+          },
+          "original_prediction": {
+            "wheat": 17
+          }
+        },
+        "pepper": {
+          "n": 6,
+          "correct": 6,
+          "correct_accepted": 6,
+          "accepted": 6,
+          "original_correct": 0,
+          "prediction": {
+            "pepper": 6
+          },
+          "original_prediction": {
+            "wheat": 5,
+            "grape": 1
+          }
+        },
+        "potato": {
+          "n": 11,
+          "correct": 7,
+          "correct_accepted": 7,
+          "accepted": 11,
+          "original_correct": 0,
+          "prediction": {
+            "tomato": 3,
+            "potato": 7,
+            "apple": 1
+          },
+          "original_prediction": {
+            "wheat": 11
+          }
+        },
+        "raspberry": {
+          "n": 13,
+          "correct": 13,
+          "correct_accepted": 13,
+          "accepted": 13,
+          "original_correct": 0,
+          "prediction": {
+            "raspberry": 13
+          },
+          "original_prediction": {
+            "wheat": 13
+          }
+        },
+        "soybean": {
+          "n": 5,
+          "correct": 3,
+          "correct_accepted": 3,
+          "accepted": 5,
+          "original_correct": 0,
+          "prediction": {
+            "soybean": 3,
+            "raspberry": 1,
+            "potato": 1
+          },
+          "original_prediction": {
+            "wheat": 4,
+            "tomato": 1
+          }
+        },
+        "squash": {
+          "n": 8,
+          "correct": 8,
+          "correct_accepted": 8,
+          "accepted": 8,
+          "original_correct": 0,
+          "prediction": {
+            "squash": 8
+          },
+          "original_prediction": {
+            "grape": 1,
+            "wheat": 7
+          }
+        }
+      }
+    }
+  }
+}

@@ -459,3 +459,6 @@ img { max-width: 100%; display: block; }
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .8rem 2rem;
 }
 .footer-bottom .footer-note { max-width: 42rem; margin: 0; padding: 0; border: 0; }
+#crop-select {width:100%;padding:.65rem .8rem;border:1px solid #a8b5a4;border-radius:.45rem;background:#fff;color:inherit;font:inherit}
+#crop-select:focus {outline:2px solid #3c6b4a;outline-offset:2px}
+#correct-crop {margin:.25rem 0 .7rem}

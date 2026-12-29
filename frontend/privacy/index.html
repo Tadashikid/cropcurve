@@ -28,7 +28,7 @@
       <h2>In short</h2>
       <ul>
         <li>You don't need an account. We never ask for your name, phone number or email to use CropCurve.</li>
-        <li>Your leaf photo is analysed and then discarded. We never store it.</li>
+        <li>Your leaf photo is analysed and then discarded. We do not retain it. An optional third-party crop suggestion, if available, requires your explicit opt-in.</li>
         <li>Your location is used only to fetch your weather forecast, and is not stored.</li>
         <li>We don't use cookies, advertising or tracking, and we never sell or share data for marketing.</li>
       </ul>
@@ -61,7 +61,7 @@
         <table class="legal-table">
           <thead><tr><th scope="col">Data</th><th scope="col">Why we use it</th><th scope="col">How long we keep it</th></tr></thead>
           <tbody>
-            <tr><td>The leaf photo you upload</td><td>To identify the crop and disease.</td><td>Only in memory for the few seconds the check takes. It is never saved to disk or kept.</td></tr>
+            <tr><td>The leaf photo you upload</td><td>To identify the crop and disease.</td><td>Processed for the duration of the check and not retained by CropCurve. If you explicitly opt in to the optional Groq crop check, a resized copy is sent to that service.</td></tr>
             <tr><td>Your location, if you share it or type a place</td><td>To fetch the weather forecast that the spread forecast and spray timing are based on.</td><td>Sent to our weather provider (see below). Kept in our server's memory for up to 30 minutes, at about 1 km precision, so repeat checks nearby are quick. Never saved.</td></tr>
             <tr><td>Your other answers (how much of the crop is affected, weather you set yourself)</td><td>To run the forecast for that check.</td><td>Only for that check.</td></tr>
             <tr><td>Technical data: IP address, browser type, time of visit, pages requested</td><td>Needed to deliver the website and keep it secure.</td><td>Recorded automatically in short-lived server logs by our hosting provider.</td></tr>
@@ -89,6 +89,7 @@
         <ul>
           <li><strong>OpenWeather</strong> provides the weather forecast. Our server sends it your coordinates or the place name you typed. It does not receive your IP address. <a href="https://openweather.co.uk/privacy-policy" rel="noopener">OpenWeather privacy policy</a>.</li>
           <li><strong>Our hosting provider (currently Vercel)</strong> runs our servers and keeps the short-lived technical logs described above. <a href="https://vercel.com/legal/privacy-policy" rel="noopener">Vercel privacy policy</a>.</li>
+          <li><strong>Groq (optional)</strong> receives a resized leaf photo only if this feature is available and you explicitly select the optional check. Its handling of the photo is subject to the <a href="https://groq.com/privacy-policy/" rel="noopener">Groq privacy policy</a>. The local model otherwise needs no external vision service.</li>
           <li><strong>Google Fonts and cdnjs (Cloudflare)</strong> deliver the website's fonts and charting library, so they receive your IP address and browser details when a page loads. <a href="https://policies.google.com/privacy" rel="noopener">Google privacy policy</a>, <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare privacy policy</a>.</li>
         </ul>
         <p>Sharing your location is always optional. Your browser asks first, and you can decline and type a town or set the weather yourself instead.</p>
@@ -99,7 +100,7 @@
       </section>
       <section id="how-we-protect-it" aria-labelledby="how-we-protect-it-h">
         <h2 id="how-we-protect-it-h">How we protect it</h2>
-        <p>All connections to CropCurve are encrypted (HTTPS). Photos are never stored, so there is nothing to leak. Access to our servers is limited to the team.</p>
+        <p>All connections to CropCurve are encrypted (HTTPS). CropCurve does not retain submitted photos. Access to our servers is limited to the team.</p>
       </section>
       <section id="your-rights" aria-labelledby="your-rights-h">
         <h2 id="your-rights-h">Your rights</h2>

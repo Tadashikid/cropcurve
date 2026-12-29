@@ -1,0 +1,56 @@
+{
+  "min_top": 0.25,
+  "min_broad_sum": 0.4,
+  "min_delta": -0.45,
+  "priority": [
+    "rice",
+    "corn",
+    "tomato",
+    "wheat"
+  ],
+  "validation_priority_correct": 0.9329140461215933,
+  "validation_broad_correct": 0.9381107491856677,
+  "v3_priority_validation": 0.9350104821802935,
+  "val": {
+    "n": 784,
+    "v3_correct": 688,
+    "route_correct": 733,
+    "routed": 297
+  },
+  "test": {
+    "n": 111,
+    "v3_correct": 72,
+    "route_correct": 100,
+    "routed": 107
+  },
+  "v3_historical": {
+    "n": 156,
+    "v3_correct": 147,
+    "route_correct": 147,
+    "routed": 0
+  },
+  "rice_historical": {
+    "n": 156,
+    "v3_correct": 119,
+    "route_correct": 117,
+    "routed": 3
+  },
+  "inat_historical": {
+    "n": 105,
+    "v3_correct": 103,
+    "route_correct": 102,
+    "routed": 1
+  },
+  "pdtest": {
+    "n": 236,
+    "v3_correct": 198,
+    "route_correct": 198,
+    "routed": 150
+  },
+  "nonplant_historical": {
+    "n": 0,
+    "v3_correct": 0,
+    "route_correct": 0,
+    "routed": 0
+  }
+}
