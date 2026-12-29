@@ -11,6 +11,19 @@ def _norm(a):return a/max(float(np.linalg.norm(a)),1e-8)
 def _clip(im):
  w,h=im.size;s=224/min(w,h);im=im.resize((max(1,round(w*s)),max(1,round(h*s))),Image.Resampling.BICUBIC);w,h=im.size;l,t=(w-224)//2,(h-224)//2
  return ((np.asarray(im.crop((l,t,l+224,t+224)),np.float32)/255-np.array([.48145466,.4578275,.40821073],np.float32))/np.array([.26862954,.26130258,.27577711],np.float32)).transpose(2,0,1)[None]
+def _sky_leaf_view(im):
+ """Only isolate a clearly plant-coloured, elongated region in dominant blue sky.
+ Do not crop typical green, soil, white or ambiguous backgrounds."""
+ im=im.convert('RGB')
+ a=np.asarray(im.resize((160,160),Image.Resampling.BILINEAR),np.float32)/255
+ r,g,b=a.transpose(2,0,1);blue=(b>r+.11)&(b>g+.035)&(b>.25)
+ if blue.mean()<.40:return None
+ fg=((g>b+.075)|(r>b+.12))&((np.max(a,axis=2)-np.min(a,axis=2))>.10)
+ if not .035<fg.mean()<.55:return None
+ y,x=np.where(fg);l,r=np.percentile(x,[1,99]);t,b=np.percentile(y,[1,99]);w=r-l;h=b-t
+ if min(w,h)<6 or max(w,h)/max(1,min(w,h))<1.65 or w*h>160*160*.65:return None
+ px=max(3,w*.08);py=max(3,h*.12)
+ return im.crop((max(0,int((l-px)*im.width/160)),max(0,int((t-py)*im.height/160)),min(im.width,int((r+px+1)*im.width/160)),min(im.height,int((b+py+1)*im.height/160))))
 class CropGate:
  def __init__(self,model_path):
   import onnxruntime as ort
@@ -44,7 +57,27 @@ class CropGate:
    if not set(vh['names']).issubset(set(self.names)):raise ValueError('V5 verifier label mismatch')
    self.v5=(vh,vm)
 
- def evaluate(self,im,x):
+  self.v6=None
+  if (d/'crop_v6_tomato.npz').exists() and (d/'crop_v6_tomato_meta.json').exists():
+   vm=json.loads((d/'crop_v6_tomato_meta.json').read_text())
+   if vm.get('enabled'):
+    if vm['base_sha256']!=self.meta['base_sha256']:raise ValueError('V6 tomato verifier belongs to another model')
+    vh=np.load(d/'crop_v6_tomato.npz')
+    dim=1280+512+512+len(self.dc)
+    if vh['W'].shape!=(dim,) or vh['Wbio'].shape!=(dim,):raise ValueError('V6 tomato verifier dimension mismatch')
+    self.v6=(vh,vm)
+  self.v7_foreground=None
+  if (d/'crop_v7_foreground.npz').exists() and (d/'crop_v7_foreground_meta.json').exists():
+   vm=json.loads((d/'crop_v7_foreground_meta.json').read_text())
+   if vm.get('foreground_enabled'):
+    if vm['base_sha256']!=self.meta['base_sha256']:raise ValueError('V7 foreground verifier belongs to another model')
+    if vm['classes']!=['corn','other','rice','wheat']:raise ValueError('V7 foreground verifier class mismatch')
+    vh=np.load(d/'crop_v7_foreground.npz');dim=1280+512+512+len(self.dc)
+    if any(vh[k].shape!=(dim,4) for k in ('W','Wbio','Wmc')):raise ValueError('V7 foreground verifier dimension mismatch')
+    self.v7_foreground=(vh,vm)
+    self.image_labels=json.loads((d/'labels.json').read_text())
+
+ def evaluate(self,im,x,allow_foreground=True):
   raw=self.mobile.run(None,{self.mobile.get_inputs()[0].name:x})
   f=raw[-1][0];disease=raw[0][0]
   e=_norm(self.clip.run(['image_embeds'],{self.clip.get_inputs()[0].name:_clip(im)})[0][0])
@@ -103,12 +136,45 @@ class CropGate:
    elif vm['suggestion_enabled'] and not prior_accepted and qc in vm['targets'] and qs>=vm['suggest_score'] and qm>=vm['suggest_margin']:
     # Review only: preserve rejection; never convert an unsupported or uncertain image into an automatic decision.
     suggestion={'crop':qc,'score':round(qs,4)}
+  veto=False;rescued=False
+  if self.v6 is not None and be is not None and plant>=self.meta['plant_gap']:
+   vh,vm=self.v6;before=np.argsort(p)[::-1];bc=str(self.names[before[0]]);bs=float(p[before[0]]);bm=bs-float(p[before[1]])
+   prior_accepted=bc!='unsupported_plant' and bs>=gate_meta['crop_min'] and bm>=gate_meta['margin']
+   z=np.concatenate([f,e,be,disease]);q=float(1/(1+np.exp(-np.clip(z@vh['W']+float(vh['b']),-60,60))));qb=float(1/(1+np.exp(-np.clip(z@vh['Wbio']+float(vh['bbio']),-60,60))))
+   ti=int(np.where(self.names=='tomato')[0][0])
+   if prior_accepted and bc=='tomato' and q<=vm['reject_score'] and qb<=vm['reject_bio']:
+    veto=True;method='field_v6_tomato_veto';suggestion=None
+   elif bc!='tomato' and bc not in vm['protected'] and method!='field_v4_orange' and p[ti]>=vm['min_prior'] and q>=vm['min_score'] and qb>=vm['min_bio'] and bs<=vm['max_base'] and (prior_accepted or (q>=vm['new_accept_min'] and qb>=vm['new_accept_bio'])):
+    p=p.copy();p[ti]=0;p=p/max(float(p.sum()),1e-12)*(1-q);p[ti]=q
+    rescued=True;method='field_v6_tomato';gate_meta=self.meta;suggestion=None
+  # Preserve original disease logits/features. A second view can only rerank
+  # uncertain crop identity when original and leaf-only crop evidence support it.
+  foreground_review=False
+  if allow_foreground and self.v7_foreground is not None and not veto and not rescued and be is not None and plant>=self.meta['plant_gap']:
+   hh,mm=self.v7_foreground;rule=mm['foreground_rule'];cereals=['corn','rice','wheat'];before=np.argsort(p)[::-1];bc=str(self.names[before[0]]);bs=float(p[before[0]]);bm=bs-float(p[before[1]])
+   if bc in cereals and bs<=rule['max_original_crop_score'] and sum(p[np.where(self.names==c)[0][0]]>rule['min_original_target_score'] for c in cereals)>=2:
+    fg=_sky_leaf_view(im)
+    if fg is not None:
+     from .classifier import preprocess
+     labels=self.image_labels
+     vv=self.evaluate(fg,preprocess(fg,labels.get('input_size',224),labels['mean'],labels['std']),allow_foreground=False)
+     c=vv['top']
+     if c in cereals and c!=bc and p[np.where(self.names==c)[0][0]]>rule['min_original_target_score'] and vv['plant_gap']>=self.meta['plant_gap'] and vv['score']>=rule['min_foreground_crop_score'] and vv['margin']>=rule['min_foreground_margin']:
+      ff,ee,bb=vv['features']
+      if bb is not None:
+       z=np.concatenate([ff,ee,bb,vv['disease_logits']]);q=_softmax(z@hh['W']+hh['b']);qb=_softmax(z@hh['Wbio']+hh['bbio']);qm=_softmax(z@hh['Wmc']+hh['bmc']);idx=mm['classes'].index(c)
+       if q.argmax()==idx and qb.argmax()==idx and qm.argmax()==idx and q[idx]>=rule['min_specialist'] and qb[idx]>=rule['min_bio'] and qm[idx]>=rule['min_mobile_clip']:
+        foreground_review=bs<gate_meta['crop_min'] or bm<gate_meta['margin']
+        p=vv['probabilities'].copy();method='field_v7_foreground';gate_meta=self.meta;suggestion=None
   order=np.argsort(p)[::-1];top=str(self.names[order[0]]);conf=float(p[order[0]]);margin=conf-float(p[order[1]])
   candidates=[{'crop':str(self.names[i]),'score':round(float(p[i]),4)} for i in order if self.names[i]!='unsupported_plant'][:3]
   # Keep the actual scores, not the review-only suggestion or a top-three truncation.
   plan_candidates=[{'crop':str(self.names[i]),'score':float(p[i])} for i in order if self.names[i]!='unsupported_plant' and float(p[i])>CROP_PLAN_THRESHOLD]
+  if veto:
+   candidates=[c for c in candidates if c['crop']!='tomato']
+   plan_candidates=[c for c in plan_candidates if c['crop']!='tomato']
   if suggestion is not None:candidates=[suggestion]+[c for c in candidates if c['crop']!=suggestion['crop']][:2]
   obvious_nonplant=plant<self.meta['plant_gap']
   supported=top!='unsupported_plant'
-  accepted=not obvious_nonplant and supported and conf>=gate_meta['crop_min'] and margin>=gate_meta['margin']
-  return dict(top=top,score=conf,margin=margin,accepted=accepted,obvious_nonplant=obvious_nonplant,candidates=candidates,plant_gap=plant,disease_logits=disease,features=(f,e,be),gate_method=method,plan_candidates=plan_candidates)
+  accepted=not foreground_review and not veto and not obvious_nonplant and supported and (rescued or (conf>=gate_meta['crop_min'] and margin>=gate_meta['margin']))
+  return dict(top=top,score=conf,margin=margin,accepted=accepted,obvious_nonplant=obvious_nonplant,candidates=candidates,plant_gap=plant,disease_logits=disease,features=(f,e,be),gate_method=method,plan_candidates=plan_candidates,probabilities=p)

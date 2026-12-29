@@ -1,0 +1,3 @@
+V7 local verification: 43 automated backend tests passed; frontend regression tests passed.
+28 additional full API calls (V6 versus V7 on 12 independent real photographs and 2 synthetic changed cases) all returned HTTP 200. Real crop/disease results were unchanged. Synthetic wheat corrected corn to wheat; synthetic unsupported oat remained a wrong crop identification but changed rice to wheat.
+The reported leaf screenshot was tested in 3 API calls: V6 automatic maize/northern leaf blight 4.48%; V7 automatic wheat/yellow rust 41.47%; V7 manually selected wheat/yellow rust 41.47%. Conditional primary forecast returned in all 3.

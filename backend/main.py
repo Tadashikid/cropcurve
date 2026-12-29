@@ -149,6 +149,8 @@ def health():
         "crop_v3_loaded": classifier.crop_gate is not None,
         "crop_v3_error": classifier.crop_gate_error,
         "crop_plan_threshold": config.CROP_PLAN_THRESHOLD,
+        "crop_v7_foreground_loaded": bool(classifier.crop_gate and getattr(classifier.crop_gate, "v7_foreground", None)),
+        "crop_v6_loaded": bool(classifier.crop_gate and getattr(classifier.crop_gate, "v6", None)),
         "crop_v5_loaded": bool(classifier.crop_gate and getattr(classifier.crop_gate, "v5", None)),
         "crop_v5_targets": classifier.crop_gate.v5[1]["targets"] if classifier.crop_gate and getattr(classifier.crop_gate, "v5", None) else [],
         "disease_v4_loaded": classifier.disease_gate is not None,

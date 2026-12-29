@@ -276,3 +276,45 @@ def test_ambiguous_crop_over_threshold_gets_one_primary_preview(monkeypatch):
     assert x["primary_preview"]["disease"]["id"]=="tomato_late_blight"
     assert x["primary_preview"]["simulation"]["treated"]
     assert "candidate-plans-details" not in client.get("/").text
+
+def test_v6_tomato_veto_requires_both_heads_and_manual_remains(monkeypatch):
+    from pathlib import Path
+    from backend.main import classifier
+    gate = classifier.crop_gate
+    if gate is None or not getattr(gate, "v6", None):
+        pytest.skip("Optional V6 verifier not installed")
+    sample = Path("models/samples/tomato_late_blight__1.jpg")
+    files = {"image": (sample.name, sample.read_bytes(), "image/jpeg")}
+    data = {"weather_mode": "manual"}
+    head, meta = gate.v6
+    monkeypatch.setattr(gate, "v6", None)
+    before = client.post("/api/analyze", files=files, data=data).json()["diagnosis"]
+    assert before.get("crop") == "tomato" and not before.get("crop_review")
+    # One independent head dissenting is insufficient to veto a tomato.
+    zeros = np.zeros_like(head["W"])
+    monkeypatch.setattr(gate, "v6", ({"W": zeros, "b": -30., "Wbio": zeros, "bbio": 30.}, meta))
+    one = client.post("/api/analyze", files=files, data=data).json()["diagnosis"]
+    assert one.get("crop") == "tomato" and not one.get("crop_review")
+    # Independent corroboration triggers review and suppresses a false tomato plan.
+    monkeypatch.setattr(gate, "v6", ({"W": zeros, "b": -30., "Wbio": zeros, "bbio": -30.}, meta))
+    x = client.post("/api/analyze", files=files, data=data).json()
+    assert x["diagnosis"]["crop_review"] and x["diagnosis"]["guidance_blocked"]
+    assert not any(p["crop"] == "tomato" for p in x["diagnosis"].get("crop_plan_candidates", []))
+    assert x["recommendation"] is None and x["simulation"] is None
+    manual = client.post("/api/analyze", files=files, data={**data, "crop": "tomato"}).json()["diagnosis"]
+    assert manual.get("crop") == "tomato" and manual["crop_method"] == "user_selected"
+
+def test_v7_background_view_is_narrow_and_optional():
+    """Background crop is only attempted on a clear blue, elongated plant scene."""
+    from PIL import Image, ImageDraw
+    from backend.crop_gate import _sky_leaf_view
+    plain = Image.new("RGB", (440,440), (35,120,55))
+    assert _sky_leaf_view(plain) is None
+    sky = Image.new("RGB", (440,440), (65,145,205))
+    ImageDraw.Draw(sky).rectangle((8,170,430,265),fill=(90,145,52))
+    leaf = _sky_leaf_view(sky)
+    assert leaf is not None and leaf.height < sky.height // 2
+    from backend.main import classifier
+    g=classifier.crop_gate
+    if g is not None and getattr(g,"v7_foreground",None):
+        assert client.get("/api/health").json()["crop_v7_foreground_loaded"]

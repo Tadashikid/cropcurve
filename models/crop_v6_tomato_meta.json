@@ -1,0 +1,458 @@
+{
+  "enabled": true,
+  "representation": "joint_logits",
+  "reg": 0.4,
+  "bio_reg": 0.005,
+  "min_score": 0.94,
+  "min_bio": 0.9,
+  "min_prior": 0.03,
+  "max_base": 0.85,
+  "protected": [
+    "wheat",
+    "rice",
+    "orange",
+    "unsupported_plant"
+  ],
+  "new_accept_min": 0.985,
+  "new_accept_bio": 0.9,
+  "reject_score": 0.15,
+  "reject_bio": 0.3,
+  "stress_test": {
+    "n": 555,
+    "tomato_n": 190,
+    "baseline_tomato_correct": 171,
+    "candidate_tomato_correct": 170,
+    "baseline_total_correct": 375,
+    "candidate_total_correct": 374,
+    "gains": 3,
+    "losses": 4,
+    "changes": 3,
+    "vetoes": 14,
+    "tomato_losses": 4,
+    "false_reduced": 10,
+    "baseline_false_tomato": 44,
+    "candidate_false_tomato": 34,
+    "new_false_tomato": 0,
+    "new_unsupported_tomato": 0,
+    "per_crop": {
+      "corn": {
+        "n": 56,
+        "before": 55,
+        "after": 55
+      },
+      "potato": {
+        "n": 41,
+        "before": 32,
+        "after": 32
+      },
+      "rice": {
+        "n": 130,
+        "before": 117,
+        "after": 117
+      },
+      "tomato": {
+        "n": 190,
+        "before": 171,
+        "after": 170
+      },
+      "unsupported_plant": {
+        "n": 138,
+        "before": 0,
+        "after": 0
+      }
+    }
+  },
+  "base_sha256": "6b23d0f7938573b30f23130ee897e01fcc5047eef3fc8e26323c525022c3cdfb",
+  "validation": {
+    "n": 1895,
+    "tomato_n": 504,
+    "baseline_tomato_correct": 452,
+    "candidate_tomato_correct": 458,
+    "baseline_total_correct": 1711,
+    "candidate_total_correct": 1717,
+    "gains": 6,
+    "losses": 0,
+    "changes": 7,
+    "vetoes": 5,
+    "tomato_losses": 0,
+    "false_reduced": 5,
+    "baseline_false_tomato": 17,
+    "candidate_false_tomato": 13,
+    "new_false_tomato": 1,
+    "new_unsupported_tomato": 0,
+    "per_crop": {
+      "apple": {
+        "n": 49,
+        "before": 46,
+        "after": 46
+      },
+      "blueberry": {
+        "n": 31,
+        "before": 29,
+        "after": 29
+      },
+      "cherry": {
+        "n": 20,
+        "before": 18,
+        "after": 18
+      },
+      "corn": {
+        "n": 67,
+        "before": 64,
+        "after": 64
+      },
+      "grape": {
+        "n": 40,
+        "before": 39,
+        "after": 39
+      },
+      "orange": {
+        "n": 46,
+        "before": 46,
+        "after": 46
+      },
+      "peach": {
+        "n": 29,
+        "before": 27,
+        "after": 27
+      },
+      "pepper": {
+        "n": 42,
+        "before": 38,
+        "after": 38
+      },
+      "potato": {
+        "n": 335,
+        "before": 313,
+        "after": 313
+      },
+      "raspberry": {
+        "n": 27,
+        "before": 26,
+        "after": 26
+      },
+      "rice": {
+        "n": 393,
+        "before": 337,
+        "after": 337
+      },
+      "soybean": {
+        "n": 20,
+        "before": 18,
+        "after": 18
+      },
+      "squash": {
+        "n": 26,
+        "before": 25,
+        "after": 25
+      },
+      "strawberry": {
+        "n": 26,
+        "before": 25,
+        "after": 25
+      },
+      "tomato": {
+        "n": 504,
+        "before": 452,
+        "after": 458
+      },
+      "unsupported_plant": {
+        "n": 30,
+        "before": 0,
+        "after": 0
+      },
+      "wheat": {
+        "n": 210,
+        "before": 208,
+        "after": 208
+      }
+    }
+  },
+  "external_raw": {
+    "n": 115,
+    "tomato_n": 87,
+    "baseline_tomato_correct": 70,
+    "candidate_tomato_correct": 70,
+    "baseline_total_correct": 73,
+    "candidate_total_correct": 73,
+    "gains": 1,
+    "losses": 1,
+    "changes": 1,
+    "vetoes": 14,
+    "tomato_losses": 1,
+    "false_reduced": 13,
+    "baseline_false_tomato": 17,
+    "candidate_false_tomato": 4,
+    "new_false_tomato": 0,
+    "new_unsupported_tomato": 0,
+    "per_crop": {
+      "potato": {
+        "n": 4,
+        "before": 3,
+        "after": 3
+      },
+      "tomato": {
+        "n": 87,
+        "before": 70,
+        "after": 70
+      },
+      "unsupported_plant": {
+        "n": 24,
+        "before": 0,
+        "after": 0
+      }
+    }
+  },
+  "external_dedup": {
+    "n": 115,
+    "tomato_n": 87,
+    "baseline_tomato_correct": 70,
+    "candidate_tomato_correct": 70,
+    "baseline_total_correct": 73,
+    "candidate_total_correct": 73,
+    "gains": 1,
+    "losses": 1,
+    "changes": 1,
+    "vetoes": 14,
+    "tomato_losses": 1,
+    "false_reduced": 13,
+    "baseline_false_tomato": 17,
+    "candidate_false_tomato": 4,
+    "new_false_tomato": 0,
+    "new_unsupported_tomato": 0,
+    "per_crop": {
+      "potato": {
+        "n": 4,
+        "before": 3,
+        "after": 3
+      },
+      "tomato": {
+        "n": 87,
+        "before": 70,
+        "after": 70
+      },
+      "unsupported_plant": {
+        "n": 24,
+        "before": 0,
+        "after": 0
+      }
+    }
+  },
+  "external_by_source": {
+    "akshaykburusa/tomato_greenhouse_dataset": {
+      "n": 83,
+      "tomato_n": 83,
+      "baseline_tomato_correct": 66,
+      "candidate_tomato_correct": 66,
+      "baseline_total_correct": 66,
+      "candidate_total_correct": 66,
+      "gains": 1,
+      "losses": 1,
+      "changes": 1,
+      "vetoes": 1,
+      "tomato_losses": 1,
+      "false_reduced": 0,
+      "baseline_false_tomato": 0,
+      "candidate_false_tomato": 0,
+      "new_false_tomato": 0,
+      "new_unsupported_tomato": 0,
+      "per_crop": {
+        "tomato": {
+          "n": 83,
+          "before": 66,
+          "after": 66
+        }
+      }
+    },
+    "iNaturalist 2026 fresh second Solanum lycopersicum": {
+      "n": 4,
+      "tomato_n": 4,
+      "baseline_tomato_correct": 4,
+      "candidate_tomato_correct": 4,
+      "baseline_total_correct": 4,
+      "candidate_total_correct": 4,
+      "gains": 0,
+      "losses": 0,
+      "changes": 0,
+      "vetoes": 0,
+      "tomato_losses": 0,
+      "false_reduced": 0,
+      "baseline_false_tomato": 0,
+      "candidate_false_tomato": 0,
+      "new_false_tomato": 0,
+      "new_unsupported_tomato": 0,
+      "per_crop": {
+        "tomato": {
+          "n": 4,
+          "before": 4,
+          "after": 4
+        }
+      }
+    },
+    "iNaturalist 2026 fresh second Solanum nigrum": {
+      "n": 24,
+      "tomato_n": 0,
+      "baseline_tomato_correct": 0,
+      "candidate_tomato_correct": 0,
+      "baseline_total_correct": 0,
+      "candidate_total_correct": 0,
+      "gains": 0,
+      "losses": 0,
+      "changes": 0,
+      "vetoes": 12,
+      "tomato_losses": 0,
+      "false_reduced": 12,
+      "baseline_false_tomato": 16,
+      "candidate_false_tomato": 4,
+      "new_false_tomato": 0,
+      "new_unsupported_tomato": 0,
+      "per_crop": {
+        "unsupported_plant": {
+          "n": 24,
+          "before": 0,
+          "after": 0
+        }
+      }
+    },
+    "iNaturalist 2026 fresh second Solanum tuberosum": {
+      "n": 4,
+      "tomato_n": 0,
+      "baseline_tomato_correct": 0,
+      "candidate_tomato_correct": 0,
+      "baseline_total_correct": 3,
+      "candidate_total_correct": 3,
+      "gains": 0,
+      "losses": 0,
+      "changes": 0,
+      "vetoes": 1,
+      "tomato_losses": 0,
+      "false_reduced": 1,
+      "baseline_false_tomato": 1,
+      "candidate_false_tomato": 0,
+      "new_false_tomato": 0,
+      "new_unsupported_tomato": 0,
+      "per_crop": {
+        "potato": {
+          "n": 4,
+          "before": 3,
+          "after": 3
+        }
+      }
+    }
+  },
+  "v5c_regression": {
+    "n": 211,
+    "tomato_n": 60,
+    "baseline_tomato_correct": 55,
+    "candidate_tomato_correct": 54,
+    "baseline_total_correct": 179,
+    "candidate_total_correct": 178,
+    "gains": 0,
+    "losses": 1,
+    "changes": 0,
+    "vetoes": 3,
+    "tomato_losses": 1,
+    "false_reduced": 2,
+    "baseline_false_tomato": 5,
+    "candidate_false_tomato": 3,
+    "new_false_tomato": 0,
+    "new_unsupported_tomato": 0,
+    "per_crop": {
+      "apple": {
+        "n": 16,
+        "before": 15,
+        "after": 15
+      },
+      "corn": {
+        "n": 25,
+        "before": 21,
+        "after": 21
+      },
+      "grape": {
+        "n": 18,
+        "before": 17,
+        "after": 17
+      },
+      "pepper": {
+        "n": 24,
+        "before": 23,
+        "after": 23
+      },
+      "potato": {
+        "n": 31,
+        "before": 29,
+        "after": 29
+      },
+      "soybean": {
+        "n": 3,
+        "before": 3,
+        "after": 3
+      },
+      "tomato": {
+        "n": 60,
+        "before": 55,
+        "after": 54
+      },
+      "unsupported_plant": {
+        "n": 18,
+        "before": 0,
+        "after": 0
+      },
+      "wheat": {
+        "n": 16,
+        "before": 16,
+        "after": 16
+      }
+    }
+  },
+  "older_regression": {
+    "n": 1768,
+    "tomato_n": 423,
+    "baseline_tomato_correct": 392,
+    "candidate_tomato_correct": 396,
+    "baseline_total_correct": 1575,
+    "candidate_total_correct": 1579,
+    "gains": 6,
+    "losses": 2,
+    "changes": 6,
+    "vetoes": 2,
+    "tomato_losses": 2,
+    "false_reduced": 0,
+    "baseline_false_tomato": 4,
+    "candidate_false_tomato": 4,
+    "new_false_tomato": 0,
+    "new_unsupported_tomato": 0,
+    "per_crop": {
+      "corn": {
+        "n": 513,
+        "before": 446,
+        "after": 446
+      },
+      "orange": {
+        "n": 45,
+        "before": 45,
+        "after": 45
+      },
+      "potato": {
+        "n": 142,
+        "before": 133,
+        "after": 133
+      },
+      "rice": {
+        "n": 412,
+        "before": 328,
+        "after": 328
+      },
+      "tomato": {
+        "n": 423,
+        "before": 392,
+        "after": 396
+      },
+      "wheat": {
+        "n": 233,
+        "before": 231,
+        "after": 231
+      }
+    }
+  }
+}

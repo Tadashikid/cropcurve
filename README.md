@@ -8,6 +8,14 @@ good day to treat it**, with a matched spray recommendation.
 
 ---
 
+## V7 background-aware crop verification (test build)
+
+A narrowly scoped automatic second view can separate a leaf from a dominant blue sky and correct an ambiguous cereal crop, without changing the disease models or UI. The general full-image reranker remains disabled. See docs/v7-background-verification.md for results and limitations.
+
+## V6 experimental tomato verifier
+
+This separate test build retains the V5 production interface and disease models. The new independent verifier reduces false tomato identifications on a source-disjoint evaluation, with unchanged positive tomato recall on that test. See `TEST-BUILD.md` and `docs/v6-tomato-validation.md` for the exact results and limitations.
+
 ## V5 model release
 
 The automatic crop-first ensemble combines MobileNet, CLIP and BioCLIP with the V4 wheat disease head and V5 crop verifier. On 193 newly evaluated supported crop photos, the V4-to-V5 API crop identity result improved from 165/193 (85.5%) to 179/193 (92.7%); tomato improved from 41/60 to 55/60. These are dataset-specific crop recognition results, not field disease accuracy. The previous wheat disease head and original 57-class disease model are retained. Experimental disease heads that failed independent evaluation were not enabled. Unsupported plant rejection remains limited; uncertain results should be reviewed.

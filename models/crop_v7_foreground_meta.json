@@ -1,0 +1,459 @@
+{
+  "enabled": false,
+  "representation": "joint",
+  "reg": 0.25,
+  "corroborator_reg": 0.25,
+  "max_base": 0.75,
+  "min_score": 0.9,
+  "min_margin": 0.15,
+  "min_corroboration": 0.45,
+  "min_prior": 0.08,
+  "classes": [
+    "corn",
+    "other",
+    "rice",
+    "wheat"
+  ],
+  "base_sha256": "6b23d0f7938573b30f23130ee897e01fcc5047eef3fc8e26323c525022c3cdfb",
+  "validation": {
+    "n": 1855,
+    "cereal_n": 737,
+    "before_correct": 672,
+    "after_correct": 683,
+    "gains": 11,
+    "losses": 0,
+    "wrong_switches": 0,
+    "changes": 11,
+    "per_crop": {
+      "apple": {
+        "n": 49,
+        "before": 46,
+        "after": 46
+      },
+      "blueberry": {
+        "n": 31,
+        "before": 29,
+        "after": 29
+      },
+      "cherry": {
+        "n": 20,
+        "before": 18,
+        "after": 18
+      },
+      "corn": {
+        "n": 88,
+        "before": 85,
+        "after": 85
+      },
+      "grape": {
+        "n": 40,
+        "before": 39,
+        "after": 39
+      },
+      "orange": {
+        "n": 46,
+        "before": 46,
+        "after": 46
+      },
+      "peach": {
+        "n": 29,
+        "before": 27,
+        "after": 27
+      },
+      "pepper": {
+        "n": 38,
+        "before": 34,
+        "after": 34
+      },
+      "potato": {
+        "n": 354,
+        "before": 326,
+        "after": 326
+      },
+      "raspberry": {
+        "n": 27,
+        "before": 26,
+        "after": 26
+      },
+      "rice": {
+        "n": 400,
+        "before": 349,
+        "after": 355
+      },
+      "soybean": {
+        "n": 20,
+        "before": 18,
+        "after": 18
+      },
+      "squash": {
+        "n": 26,
+        "before": 25,
+        "after": 25
+      },
+      "strawberry": {
+        "n": 26,
+        "before": 25,
+        "after": 25
+      },
+      "tomato": {
+        "n": 377,
+        "before": 340,
+        "after": 340
+      },
+      "unsupported_plant": {
+        "n": 35,
+        "before": 0,
+        "after": 0
+      },
+      "wheat": {
+        "n": 249,
+        "before": 238,
+        "after": 243
+      }
+    }
+  },
+  "fresh": {
+    "n": 415,
+    "cereal_n": 268,
+    "before_correct": 260,
+    "after_correct": 260,
+    "gains": 1,
+    "losses": 1,
+    "wrong_switches": 1,
+    "changes": 2,
+    "per_crop": {
+      "corn": {
+        "n": 40,
+        "before": 40,
+        "after": 40
+      },
+      "potato": {
+        "n": 28,
+        "before": 24,
+        "after": 24
+      },
+      "rice": {
+        "n": 63,
+        "before": 57,
+        "after": 58
+      },
+      "tomato": {
+        "n": 24,
+        "before": 22,
+        "after": 22
+      },
+      "unsupported_plant": {
+        "n": 95,
+        "before": 0,
+        "after": 0
+      },
+      "wheat": {
+        "n": 165,
+        "before": 163,
+        "after": 162
+      }
+    }
+  },
+  "external_raw": {
+    "n": 415,
+    "cereal_n": 268,
+    "before_correct": 260,
+    "after_correct": 260,
+    "gains": 1,
+    "losses": 1,
+    "wrong_switches": 1,
+    "changes": 2,
+    "per_crop": {
+      "corn": {
+        "n": 40,
+        "before": 40,
+        "after": 40
+      },
+      "potato": {
+        "n": 28,
+        "before": 24,
+        "after": 24
+      },
+      "rice": {
+        "n": 63,
+        "before": 57,
+        "after": 58
+      },
+      "tomato": {
+        "n": 24,
+        "before": 22,
+        "after": 22
+      },
+      "unsupported_plant": {
+        "n": 95,
+        "before": 0,
+        "after": 0
+      },
+      "wheat": {
+        "n": 165,
+        "before": 163,
+        "after": 162
+      }
+    }
+  },
+  "regression": {
+    "n": 2141,
+    "cereal_n": 1199,
+    "before_correct": 1049,
+    "after_correct": 1062,
+    "gains": 15,
+    "losses": 2,
+    "wrong_switches": 2,
+    "changes": 17,
+    "per_crop": {
+      "apple": {
+        "n": 17,
+        "before": 16,
+        "after": 16
+      },
+      "corn": {
+        "n": 538,
+        "before": 470,
+        "after": 476
+      },
+      "grape": {
+        "n": 18,
+        "before": 17,
+        "after": 17
+      },
+      "orange": {
+        "n": 45,
+        "before": 45,
+        "after": 45
+      },
+      "pepper": {
+        "n": 31,
+        "before": 29,
+        "after": 29
+      },
+      "potato": {
+        "n": 187,
+        "before": 175,
+        "after": 175
+      },
+      "rice": {
+        "n": 412,
+        "before": 332,
+        "after": 338
+      },
+      "soybean": {
+        "n": 3,
+        "before": 3,
+        "after": 3
+      },
+      "tomato": {
+        "n": 611,
+        "before": 573,
+        "after": 573
+      },
+      "unsupported_plant": {
+        "n": 30,
+        "before": 0,
+        "after": 0
+      },
+      "wheat": {
+        "n": 249,
+        "before": 247,
+        "after": 248
+      }
+    }
+  },
+  "fresh_sources": {
+    "InriaXagriscienceFM/bread_wheat_wheat_disease_small_set_long_et_a_unlabeled": {
+      "n": 119,
+      "cereal_n": 119,
+      "before_correct": 117,
+      "after_correct": 117,
+      "gains": 0,
+      "losses": 0,
+      "wrong_switches": 0,
+      "changes": 0,
+      "per_crop": {
+        "wheat": {
+          "n": 119,
+          "before": 117,
+          "after": 117
+        }
+      }
+    },
+    "InriaXagriscienceFM/field_rice_disease_and_pest_unlabeled": {
+      "n": 51,
+      "cereal_n": 51,
+      "before_correct": 47,
+      "after_correct": 48,
+      "gains": 1,
+      "losses": 0,
+      "wrong_switches": 0,
+      "changes": 1,
+      "per_crop": {
+        "rice": {
+          "n": 51,
+          "before": 47,
+          "after": 48
+        }
+      }
+    },
+    "iNaturalist Avena sativa independent test": {
+      "n": 22,
+      "cereal_n": 0,
+      "before_correct": 0,
+      "after_correct": 0,
+      "gains": 0,
+      "losses": 0,
+      "wrong_switches": 0,
+      "changes": 0,
+      "per_crop": {
+        "unsupported_plant": {
+          "n": 22,
+          "before": 0,
+          "after": 0
+        }
+      }
+    },
+    "iNaturalist Hordeum vulgare independent test": {
+      "n": 36,
+      "cereal_n": 0,
+      "before_correct": 0,
+      "after_correct": 0,
+      "gains": 0,
+      "losses": 0,
+      "wrong_switches": 0,
+      "changes": 0,
+      "per_crop": {
+        "unsupported_plant": {
+          "n": 36,
+          "before": 0,
+          "after": 0
+        }
+      }
+    },
+    "iNaturalist Oryza sativa independent test": {
+      "n": 12,
+      "cereal_n": 12,
+      "before_correct": 10,
+      "after_correct": 10,
+      "gains": 0,
+      "losses": 0,
+      "wrong_switches": 0,
+      "changes": 0,
+      "per_crop": {
+        "rice": {
+          "n": 12,
+          "before": 10,
+          "after": 10
+        }
+      }
+    },
+    "iNaturalist Solanum lycopersicum independent test": {
+      "n": 24,
+      "cereal_n": 0,
+      "before_correct": 0,
+      "after_correct": 0,
+      "gains": 0,
+      "losses": 0,
+      "wrong_switches": 0,
+      "changes": 0,
+      "per_crop": {
+        "tomato": {
+          "n": 24,
+          "before": 22,
+          "after": 22
+        }
+      }
+    },
+    "iNaturalist Solanum tuberosum independent test": {
+      "n": 28,
+      "cereal_n": 0,
+      "before_correct": 0,
+      "after_correct": 0,
+      "gains": 0,
+      "losses": 0,
+      "wrong_switches": 0,
+      "changes": 0,
+      "per_crop": {
+        "potato": {
+          "n": 28,
+          "before": 24,
+          "after": 24
+        }
+      }
+    },
+    "iNaturalist Sorghum bicolor independent test": {
+      "n": 37,
+      "cereal_n": 0,
+      "before_correct": 0,
+      "after_correct": 0,
+      "gains": 0,
+      "losses": 0,
+      "wrong_switches": 0,
+      "changes": 0,
+      "per_crop": {
+        "unsupported_plant": {
+          "n": 37,
+          "before": 0,
+          "after": 0
+        }
+      }
+    },
+    "iNaturalist Triticum aestivum independent test": {
+      "n": 46,
+      "cereal_n": 46,
+      "before_correct": 46,
+      "after_correct": 45,
+      "gains": 0,
+      "losses": 1,
+      "wrong_switches": 1,
+      "changes": 1,
+      "per_crop": {
+        "wheat": {
+          "n": 46,
+          "before": 46,
+          "after": 45
+        }
+      }
+    },
+    "iNaturalist Zea mays independent test": {
+      "n": 40,
+      "cereal_n": 40,
+      "before_correct": 40,
+      "after_correct": 40,
+      "gains": 0,
+      "losses": 0,
+      "wrong_switches": 0,
+      "changes": 0,
+      "per_crop": {
+        "corn": {
+          "n": 40,
+          "before": 40,
+          "after": 40
+        }
+      }
+    }
+  },
+  "full_image_rerank_enabled": false,
+  "foreground_enabled": true,
+  "foreground_rule": {
+    "min_specialist": 0.8,
+    "min_bio": 0.8,
+    "min_mobile_clip": 0.8,
+    "max_original_crop_score": 0.7,
+    "min_original_target_score": 0.15,
+    "min_foreground_crop_score": 0.4,
+    "min_foreground_margin": 0.1
+  },
+  "foreground_validation": {
+    "real_trigger_eligible": 0,
+    "real_screened": 415,
+    "synthetic_n": 48,
+    "synthetic_supported_correct_before": 24,
+    "synthetic_supported_correct_after": 25,
+    "synthetic_new_supported_losses": 0,
+    "synthetic_existing_wrong_unsupported_switches": 1,
+    "user_case_auto_manual_match": true
+  }
+}
