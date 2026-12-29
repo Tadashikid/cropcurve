@@ -250,6 +250,7 @@
     for (const id of ["dx-latin","dx-crop","dx-name","dx-pathogen","dx-conf","crop-result","verdict-title","verdict-sub"]) $(id).textContent = "";
     $("dx-alt").innerHTML = "";
     $("candidate-plans").innerHTML = "";
+    $("candidate-plans-details").open = false;
     $("result-photo").removeAttribute("src");
     if (state.chart) { state.chart.destroy(); state.chart = null; }
   }
@@ -361,6 +362,8 @@
     const root = $("candidate-plans");
     root.innerHTML = "";
     $("candidate-plans-block").hidden = !plans.length;
+    $("candidate-plans-details").open = false;
+    $("candidate-plans-title").textContent = `Explore possible crop plans (${plans.length} above 15%)`;
     for (const plan of plans) {
       const disease = plan.disease;
       const cropLabel = disease?.crop || state.diseases.find(d => d.id.split("_")[0] === plan.crop)?.crop || plan.crop;

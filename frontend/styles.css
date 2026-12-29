@@ -470,3 +470,11 @@ img { max-width: 100%; display: block; }
 .candidate-plan .candidate-score { font-size: .85rem; color: var(--ink-soft); }
 .candidate-plan .candidate-curve { display: block; width: 100%; height: auto; max-width: 32rem; margin: .5rem 0; }
 .candidate-plan .link { margin-top: .5rem; }
+/* Optional crop scenarios stay separate from the main diagnosis and treatment. */
+#candidate-plans-block { display: block; border-top: 1px solid var(--rule); padding-top: 1.25rem; margin-top: 1.6rem; }
+#candidate-plans-details { min-width: 0; border: 1px solid var(--rule); border-radius: .35rem; background: var(--paper-hi); }
+#candidate-plans-details > summary { cursor: pointer; font-weight: 600; color: var(--moss); padding: .9rem 1rem; }
+#candidate-plans-details > .hint { margin: 0; padding: 0 1rem .9rem; }
+#candidate-plans { width: 100%; box-sizing: border-box; padding: 0 1rem 1rem; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+#candidate-plans .candidate-plan { width: 100%; min-width: 0; box-sizing: border-box; margin: 0; overflow-wrap: break-word; }
+#candidate-plans .candidate-curve { width: 100%; max-width: none; }

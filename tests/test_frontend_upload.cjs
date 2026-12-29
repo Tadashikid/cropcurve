@@ -28,7 +28,7 @@ const positive=crop=>({diagnosis:{rejected:false,guidance_blocked:true,disease_i
  choose('ambiguous.jpg');const ambiguous=submit();
  const candidate=(crop,score)=>({crop,crop_score:score,disease_score:.2,provisional:true,disease:{crop,name:'spot disease',is_healthy:false,symptoms:'spots'},care_if_confirmed:'Monitor leaves; confirm first.',simulation:null});
  pending.shift()(response({diagnosis:{rejected:true,crop_review:true,reason:'Uncertain'},candidate_plans:[candidate('tomato',.4),candidate('potato',.25),candidate('corn',.16),candidate('rice',.15)]}));
- await ambiguous;assert.equal(elem('candidate-plans-block').hidden,false);assert.equal(elem('candidate-plans').children.length,3);assert.equal(elem('treat-block').hidden,true);
+ await ambiguous;assert.equal(elem('candidate-plans-block').hidden,false);assert.equal(elem('candidate-plans-details').open,false);assert.equal(elem('candidate-plans-title').textContent,'Explore possible crop plans (3 above 15%)');assert.equal(elem('candidate-plans').children.length,3);assert.equal(elem('treat-block').hidden,true);
  const card=elem('candidate-plans').children[0];assert.ok(card.innerHTML.includes('40.00%'));assert.ok(card.innerHTML.includes('Care only if confirmed'));
  card.children[0].events.click();assert.equal(elem('crop-select').value,'tomato');assert.equal(elem('check').hidden,false);
  choose('replacement2.jpg');assert.equal(elem('candidate-plans-block').hidden,true);
