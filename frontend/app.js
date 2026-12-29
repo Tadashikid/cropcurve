@@ -30,7 +30,7 @@
     if (!res.ok) {
       let msg = body?.detail;
       if (Array.isArray(msg)) msg = msg.map((d) => d.msg).join("; ");
-      throw new Error(msg || `The server returned an error (${res.status}).`);
+      throw new Error(msg || (res.status === 413 ? "The photo is too large for the server. Choose a smaller JPG or PNG." : `The server returned an error (${res.status}).`));
     }
     return body;
   }
@@ -201,6 +201,43 @@
     });
   });
 
+  // Leave ordinary uploads untouched. Reduce only oversized photos in the
+  // browser, below Vercel's 4.5 MB multipart request limit.
+  const MAX_PHOTO_UPLOAD_BYTES = 4_000_000;
+  async function fitPhotoForUpload(file) {
+    if (file.size <= MAX_PHOTO_UPLOAD_BYTES) return file;
+    const url = URL.createObjectURL(file);
+    try {
+      const image = new Image();
+      await new Promise((resolve, reject) => {
+        image.onload = resolve;
+        image.onerror = () => reject(new Error("This large photo cannot be opened. Choose a JPG or PNG."));
+        image.src = url;
+      });
+      if (!image.naturalWidth || !image.naturalHeight) throw new Error("This photo cannot be opened.");
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d", { alpha: false });
+      if (!ctx) throw new Error("Your browser cannot resize this photo. Choose a smaller JPG or PNG.");
+      for (const edge of [2048, 1600, 1200]) {
+        const scale = Math.min(1, edge / Math.max(image.naturalWidth, image.naturalHeight));
+        canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+        canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+        ctx.fillStyle = "white";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+        for (const quality of [0.92, 0.82, 0.72]) {
+          const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", quality));
+          if (blob && blob.size <= MAX_PHOTO_UPLOAD_BYTES) {
+            return new File([blob], file.name.replace(/\.[^.]+$/, "") + ".jpg", {type:"image/jpeg"});
+          }
+        }
+      }
+      throw new Error("This photo is too large even after resizing. Choose a smaller JPG or PNG.");
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
+
   // ---------- submit ----------
   function showFormError(msg) { const el = $("form-error"); el.textContent = msg; el.hidden = false; }
   function hideFormError() { $("form-error").hidden = true; }
@@ -225,7 +262,7 @@
     const fileVersion = state.fileVersion;
     resetResult();
     const fd = new FormData();
-    fd.append("image", state.file, state.file.name);
+    const selectedFile = state.file;
     if ($("crop-select").value) fd.append("crop", $("crop-select").value);
     if ($("vision-consent").checked && state.health?.vision_fallback_available) fd.append("vision_consent", "true");
     fd.append("extent", document.querySelector('input[name="extent"]:checked').value);
@@ -242,6 +279,14 @@
     btn.disabled = true;
     btn.textContent = "Checking the leaf…";
     try {
+      let uploadFile = selectedFile;
+      if (selectedFile.size > MAX_PHOTO_UPLOAD_BYTES) {
+        btn.textContent = "Preparing the photo.";
+        uploadFile = await fitPhotoForUpload(selectedFile);
+        if (request !== state.requestVersion || fileVersion !== state.fileVersion) return;
+        btn.textContent = "Checking the leaf.";
+      }
+      fd.append("image", uploadFile, uploadFile.name);
       const result = await api("/api/analyze", { method: "POST", body: fd });
       if (request !== state.requestVersion || fileVersion !== state.fileVersion) return;
       state.result = result;
