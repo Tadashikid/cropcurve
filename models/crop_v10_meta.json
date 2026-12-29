@@ -1,0 +1,56 @@
+{
+  "enabled": true,
+  "head_kind": "network",
+  "subclasses": null,
+  "reg": null,
+  "route_mode": "priority_conditional",
+  "temperature": 0.75,
+  "blend": 0.5,
+  "min_score": 0.85,
+  "base_ceiling": 0.7,
+  "model_sha256": "067fa3aa5481b28db8d6358a02d7f90bdb69fa7ca5f1b78924d1f4ffb5efb3fe",
+  "checkpoint": "v10_dino_upper/best.pt",
+  "encoder_meta": {
+    "encoder_sha256": "b6ac492317350471f4010ea2286512b35d51788cd5fcbf059f885f085a454fac",
+    "input_size": 196,
+    "frozen_blocks": 10,
+    "random_token_cosine": 0.9849878549575806
+  },
+  "base_sha256": "6b23d0f7938573b30f23130ee897e01fcc5047eef3fc8e26323c525022c3cdfb",
+  "validation_pass": true,
+  "validation_priority_before": 329,
+  "validation_priority_after": 334,
+  "validation_priority_n": 376,
+  "per_crop": {
+    "corn": [
+      108,
+      105,
+      105
+    ],
+    "rice": [
+      136,
+      105,
+      112
+    ],
+    "tomato": [
+      50,
+      46,
+      46
+    ],
+    "wheat": [
+      82,
+      73,
+      71
+    ]
+  },
+  "gains": 9,
+  "losses": 4,
+  "new_false_priority": 0,
+  "removed_false_priority": 0,
+  "other_losses": 0,
+  "other_gains": 0,
+  "worst_source_delta": -1,
+  "upper_onnx_sha256": "9f3f21c66bec9230f85f4eac059db92b4aa887a83cac9e2bc2e0418a67ea619a",
+  "upper_onnx_bytes": 14429049,
+  "experimental_not_release": true
+}
