@@ -318,3 +318,61 @@ def test_v7_background_view_is_narrow_and_optional():
     g=classifier.crop_gate
     if g is not None and getattr(g,"v7_foreground",None):
         assert client.get("/api/health").json()["crop_v7_foreground_loaded"]
+
+
+def test_v10_is_explicit_and_preserves_default(monkeypatch):
+    from pathlib import Path
+    from backend.main import classifier
+    gate = classifier.crop_gate
+    if not getattr(gate, "v10_available", False):
+        pytest.skip("V10 assets not installed")
+    image = Path("models/samples/tomato_late_blight__1.jpg").read_bytes()
+    seen = []
+    original = gate.evaluate
+    def evaluate(*args, **kwargs):
+        seen.append(kwargs.get("allow_v10", False))
+        return original(*args, **kwargs)
+    monkeypatch.setattr(gate, "evaluate", evaluate)
+    payload = {"weather_mode": "manual", "temp": "20", "humidity": "90", "rain_mm":"1"}
+    def analyze(crop=""):
+        r = client.post("/api/analyze", files={"image": ("leaf.jpg", image, "image/jpeg")},
+                        data={**payload, "crop": crop})
+        assert r.status_code == 200, r.text
+        return r.json()
+    default = analyze()
+    assert seen and not any(seen)
+    seen.clear()
+    manually_selected = analyze("tomato")
+    assert seen and not any(seen)
+    seen.clear()
+    opt_in = analyze("__v10__")
+    assert any(seen)
+    h = client.get("/api/health").json()
+    assert h["crop_v10_available"] and h["crop_v10_loaded"] and not h["crop_v10_error"]
+    assert opt_in["diagnosis"]["crop"] == "tomato"
+    # Default and manually selected crop outputs must be identical after V10 is initialized.
+    seen.clear()
+    assert analyze() == default
+    assert analyze("tomato") == manually_selected
+    assert not any(seen)
+    assert opt_in["diagnosis"]["disease_id"] == default["diagnosis"]["disease_id"]
+    assert opt_in["simulation"] == default["simulation"]
+    assert opt_in["recommendation"] == default["recommendation"]
+    assert opt_in["primary_preview"] == default["primary_preview"]
+
+
+def test_failed_v10_does_not_disable_v7(monkeypatch):
+    from pathlib import Path
+    from backend.main import classifier
+    gate = classifier.crop_gate
+    if not getattr(gate, "v10_available", False):
+        pytest.skip("V10 assets not installed")
+    def broken():
+        raise ValueError("test V10 download failure")
+    monkeypatch.setattr(gate, "ensure_v10", broken)
+    p = Path("models/samples/tomato_late_blight__1.jpg")
+    def analyze(crop):
+        return client.post("/api/analyze", files={"image": (p.name, p.read_bytes(), "image/jpeg")},
+                           data={"weather_mode": "manual", "crop": crop})
+    assert analyze("__v10__").status_code == 400
+    assert analyze("").status_code == 200

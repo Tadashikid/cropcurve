@@ -228,10 +228,13 @@ class Classifier:
         img = load_image(data)
         legacy = crop == "__legacy__"
         v2 = crop == "__v2__"
-        if legacy or v2:
+        v10 = crop == "__v10__"
+        if legacy or v2 or v10:
             crop = None
         if self.crop_gate_error and not legacy and not v2:
             raise ImageError("The new crop model failed to load. Please retry later or select the previous model explicitly.")
+        if v10 and not (self.loaded and self.crop_gate is not None and getattr(self.crop_gate, "v10_available", False)):
+            raise ImageError("V10 is unavailable. Select the stable V7 model and retry.")
         if crop and crop not in self.crops:
             raise ImageError("Select a supported crop or choose automatic detection.")
         crop_names = np.array(self.crops)
@@ -240,7 +243,13 @@ class Classifier:
         gate = None
         if self.loaded and self.crop_gate is not None and not legacy and not v2:
             x = preprocess(img, self.size, self.mean, self.std)
-            gate = self.crop_gate.evaluate(img, x)
+            if v10:
+                try:
+                    gate = self.crop_gate.evaluate(img, x, allow_v10=True)
+                except Exception as exc:
+                    raise ImageError("V10 could not run. Please retry or select the stable V7 model.") from exc
+            else:
+                gate = self.crop_gate.evaluate(img, x)
             if gate["obvious_nonplant"] or (not crop and not gate["accepted"]):
                 provisional = self._crop_plan_conditions(
                     gate.get("plan_candidates", gate["candidates"]),

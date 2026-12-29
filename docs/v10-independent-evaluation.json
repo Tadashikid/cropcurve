@@ -1,0 +1,901 @@
+{
+  "standalone_head_kind": "network",
+  "meta": {
+    "enabled": false,
+    "head_kind": "network",
+    "subclasses": null,
+    "reg": null,
+    "route_mode": "priority_conditional",
+    "temperature": 0.75,
+    "blend": 0.5,
+    "min_score": 0.85,
+    "base_ceiling": 0.7,
+    "model_sha256": "067fa3aa5481b28db8d6358a02d7f90bdb69fa7ca5f1b78924d1f4ffb5efb3fe",
+    "checkpoint": "v10_dino_upper/best.pt",
+    "encoder_meta": {
+      "encoder_sha256": "b6ac492317350471f4010ea2286512b35d51788cd5fcbf059f885f085a454fac",
+      "input_size": 196,
+      "frozen_blocks": 10,
+      "random_token_cosine": 0.9849878549575806
+    },
+    "base_sha256": "6b23d0f7938573b30f23130ee897e01fcc5047eef3fc8e26323c525022c3cdfb",
+    "validation_pass": true,
+    "validation_priority_before": 329,
+    "validation_priority_after": 334,
+    "validation_priority_n": 376,
+    "per_crop": {
+      "corn": [
+        108,
+        105,
+        105
+      ],
+      "rice": [
+        136,
+        105,
+        112
+      ],
+      "tomato": [
+        50,
+        46,
+        46
+      ],
+      "wheat": [
+        82,
+        73,
+        71
+      ]
+    },
+    "gains": 9,
+    "losses": 4,
+    "new_false_priority": 0,
+    "removed_false_priority": 0,
+    "other_losses": 0,
+    "other_gains": 0,
+    "worst_source_delta": -1,
+    "upper_onnx_sha256": "9f3f21c66bec9230f85f4eac059db92b4aa887a83cac9e2bc2e0418a67ea619a",
+    "upper_onnx_bytes": 14429049
+  },
+  "n_original": 447,
+  "dropped": [
+    [
+      "v6_photos/v8_static_maize_detection10_0_1188.jpg",
+      "v6_photos/v8_static_rice_pakistan_0_529.jpg",
+      0.9880891442298889
+    ],
+    [
+      "v6_photos/v8_static_sorghum_arusha10_0_20.jpg",
+      "v6_photos/v8_static_maize_safari_0_49.jpg",
+      0.9955888390541077
+    ],
+    [
+      "v6_photos/v8_static_sorghum_arusha10_0_134.jpg",
+      "v6_photos/v8_static_maize_safari_0_49.jpg",
+      0.9956094026565552
+    ],
+    [
+      "v6_photos/v8_static_sorghum_arusha10_0_190.jpg",
+      "v6_photos/v8_static_maize_safari_0_136.jpg",
+      0.9963533282279968
+    ],
+    [
+      "v6_photos/v8_static_sorghum_arusha10_0_35.jpg",
+      "v6_photos/v8_static_maize_nitrogen_0_530.jpg",
+      0.9955002665519714
+    ],
+    [
+      "v6_photos/v8_static_sorghum_arusha10_0_101.jpg",
+      "v6_photos/v8_static_maize_safari_0_49.jpg",
+      0.9946121573448181
+    ],
+    [
+      "v6_photos/v10_inat_wheat_83206852.jpg",
+      "v6_photos/digigreen_00110.jpg",
+      0.9950612187385559
+    ]
+  ],
+  "main": {
+    "n": 375,
+    "priority_n": 278,
+    "before_correct": 273,
+    "after_correct": 275,
+    "standalone_correct": 256,
+    "gains": 2,
+    "losses": 0,
+    "false_priority_before": 38,
+    "false_priority_after": 38,
+    "new_false_priority": 0,
+    "other_before_correct": 57,
+    "other_after_correct": 57,
+    "per_crop": {
+      "apple": {
+        "n": 7,
+        "before": 7,
+        "after": 7,
+        "standalone": 0
+      },
+      "blueberry": {
+        "n": 7,
+        "before": 7,
+        "after": 7,
+        "standalone": 0
+      },
+      "cherry": {
+        "n": 3,
+        "before": 3,
+        "after": 3,
+        "standalone": 0
+      },
+      "corn": {
+        "n": 110,
+        "before": 110,
+        "after": 110,
+        "standalone": 107
+      },
+      "grape": {
+        "n": 6,
+        "before": 6,
+        "after": 6,
+        "standalone": 0
+      },
+      "peach": {
+        "n": 1,
+        "before": 0,
+        "after": 0,
+        "standalone": 0
+      },
+      "pepper": {
+        "n": 14,
+        "before": 14,
+        "after": 14,
+        "standalone": 9
+      },
+      "raspberry": {
+        "n": 4,
+        "before": 4,
+        "after": 4,
+        "standalone": 0
+      },
+      "rice": {
+        "n": 55,
+        "before": 50,
+        "after": 52,
+        "standalone": 53
+      },
+      "soybean": {
+        "n": 3,
+        "before": 2,
+        "after": 2,
+        "standalone": 0
+      },
+      "squash": {
+        "n": 7,
+        "before": 7,
+        "after": 7,
+        "standalone": 0
+      },
+      "strawberry": {
+        "n": 7,
+        "before": 7,
+        "after": 7,
+        "standalone": 0
+      },
+      "tomato": {
+        "n": 67,
+        "before": 67,
+        "after": 67,
+        "standalone": 50
+      },
+      "unsupported_plant": {
+        "n": 38,
+        "before": 0,
+        "after": 0,
+        "standalone": 25
+      },
+      "wheat": {
+        "n": 46,
+        "before": 46,
+        "after": 46,
+        "standalone": 46
+      }
+    }
+  },
+  "cluster": {
+    "n": 329,
+    "priority_n": 246,
+    "before_correct": 241,
+    "after_correct": 243,
+    "standalone_correct": 226,
+    "gains": 2,
+    "losses": 0,
+    "false_priority_before": 28,
+    "false_priority_after": 28,
+    "new_false_priority": 0,
+    "other_before_correct": 53,
+    "other_after_correct": 53,
+    "per_crop": {
+      "apple": {
+        "n": 7,
+        "before": 7,
+        "after": 7,
+        "standalone": 0
+      },
+      "blueberry": {
+        "n": 5,
+        "before": 5,
+        "after": 5,
+        "standalone": 0
+      },
+      "cherry": {
+        "n": 3,
+        "before": 3,
+        "after": 3,
+        "standalone": 0
+      },
+      "corn": {
+        "n": 92,
+        "before": 92,
+        "after": 92,
+        "standalone": 89
+      },
+      "grape": {
+        "n": 5,
+        "before": 5,
+        "after": 5,
+        "standalone": 0
+      },
+      "peach": {
+        "n": 1,
+        "before": 0,
+        "after": 0,
+        "standalone": 0
+      },
+      "pepper": {
+        "n": 14,
+        "before": 14,
+        "after": 14,
+        "standalone": 9
+      },
+      "raspberry": {
+        "n": 3,
+        "before": 3,
+        "after": 3,
+        "standalone": 0
+      },
+      "rice": {
+        "n": 46,
+        "before": 41,
+        "after": 43,
+        "standalone": 45
+      },
+      "soybean": {
+        "n": 3,
+        "before": 2,
+        "after": 2,
+        "standalone": 0
+      },
+      "squash": {
+        "n": 7,
+        "before": 7,
+        "after": 7,
+        "standalone": 0
+      },
+      "strawberry": {
+        "n": 7,
+        "before": 7,
+        "after": 7,
+        "standalone": 0
+      },
+      "tomato": {
+        "n": 62,
+        "before": 62,
+        "after": 62,
+        "standalone": 46
+      },
+      "unsupported_plant": {
+        "n": 28,
+        "before": 0,
+        "after": 0,
+        "standalone": 20
+      },
+      "wheat": {
+        "n": 46,
+        "before": 46,
+        "after": 46,
+        "standalone": 46
+      }
+    }
+  },
+  "stress": {
+    "n": 65,
+    "priority_n": 65,
+    "before_correct": 33,
+    "after_correct": 58,
+    "standalone_correct": 62,
+    "gains": 25,
+    "losses": 0,
+    "false_priority_before": 0,
+    "false_priority_after": 0,
+    "new_false_priority": 0,
+    "other_before_correct": 0,
+    "other_after_correct": 0,
+    "per_crop": {
+      "wheat": {
+        "n": 65,
+        "before": 33,
+        "after": 58,
+        "standalone": 62
+      }
+    }
+  },
+  "stress_cluster": {
+    "n": 38,
+    "priority_n": 38,
+    "before_correct": 26,
+    "after_correct": 35,
+    "standalone_correct": 35,
+    "gains": 9,
+    "losses": 0,
+    "false_priority_before": 0,
+    "false_priority_after": 0,
+    "new_false_priority": 0,
+    "other_before_correct": 0,
+    "other_after_correct": 0,
+    "per_crop": {
+      "wheat": {
+        "n": 38,
+        "before": 26,
+        "after": 35,
+        "standalone": 35
+      }
+    }
+  },
+  "all": {
+    "n": 440,
+    "priority_n": 343,
+    "before_correct": 306,
+    "after_correct": 333,
+    "standalone_correct": 318,
+    "gains": 27,
+    "losses": 0,
+    "false_priority_before": 38,
+    "false_priority_after": 38,
+    "new_false_priority": 0,
+    "other_before_correct": 57,
+    "other_after_correct": 57,
+    "per_crop": {
+      "apple": {
+        "n": 7,
+        "before": 7,
+        "after": 7,
+        "standalone": 0
+      },
+      "blueberry": {
+        "n": 7,
+        "before": 7,
+        "after": 7,
+        "standalone": 0
+      },
+      "cherry": {
+        "n": 3,
+        "before": 3,
+        "after": 3,
+        "standalone": 0
+      },
+      "corn": {
+        "n": 110,
+        "before": 110,
+        "after": 110,
+        "standalone": 107
+      },
+      "grape": {
+        "n": 6,
+        "before": 6,
+        "after": 6,
+        "standalone": 0
+      },
+      "peach": {
+        "n": 1,
+        "before": 0,
+        "after": 0,
+        "standalone": 0
+      },
+      "pepper": {
+        "n": 14,
+        "before": 14,
+        "after": 14,
+        "standalone": 9
+      },
+      "raspberry": {
+        "n": 4,
+        "before": 4,
+        "after": 4,
+        "standalone": 0
+      },
+      "rice": {
+        "n": 55,
+        "before": 50,
+        "after": 52,
+        "standalone": 53
+      },
+      "soybean": {
+        "n": 3,
+        "before": 2,
+        "after": 2,
+        "standalone": 0
+      },
+      "squash": {
+        "n": 7,
+        "before": 7,
+        "after": 7,
+        "standalone": 0
+      },
+      "strawberry": {
+        "n": 7,
+        "before": 7,
+        "after": 7,
+        "standalone": 0
+      },
+      "tomato": {
+        "n": 67,
+        "before": 67,
+        "after": 67,
+        "standalone": 50
+      },
+      "unsupported_plant": {
+        "n": 38,
+        "before": 0,
+        "after": 0,
+        "standalone": 25
+      },
+      "wheat": {
+        "n": 111,
+        "before": 79,
+        "after": 104,
+        "standalone": 108
+      }
+    }
+  },
+  "all_cluster": {
+    "n": 367,
+    "priority_n": 284,
+    "before_correct": 267,
+    "after_correct": 278,
+    "standalone_correct": 261,
+    "gains": 11,
+    "losses": 0,
+    "false_priority_before": 28,
+    "false_priority_after": 28,
+    "new_false_priority": 0,
+    "other_before_correct": 53,
+    "other_after_correct": 53,
+    "per_crop": {
+      "apple": {
+        "n": 7,
+        "before": 7,
+        "after": 7,
+        "standalone": 0
+      },
+      "blueberry": {
+        "n": 5,
+        "before": 5,
+        "after": 5,
+        "standalone": 0
+      },
+      "cherry": {
+        "n": 3,
+        "before": 3,
+        "after": 3,
+        "standalone": 0
+      },
+      "corn": {
+        "n": 92,
+        "before": 92,
+        "after": 92,
+        "standalone": 89
+      },
+      "grape": {
+        "n": 5,
+        "before": 5,
+        "after": 5,
+        "standalone": 0
+      },
+      "peach": {
+        "n": 1,
+        "before": 0,
+        "after": 0,
+        "standalone": 0
+      },
+      "pepper": {
+        "n": 14,
+        "before": 14,
+        "after": 14,
+        "standalone": 9
+      },
+      "raspberry": {
+        "n": 3,
+        "before": 3,
+        "after": 3,
+        "standalone": 0
+      },
+      "rice": {
+        "n": 46,
+        "before": 41,
+        "after": 43,
+        "standalone": 45
+      },
+      "soybean": {
+        "n": 3,
+        "before": 2,
+        "after": 2,
+        "standalone": 0
+      },
+      "squash": {
+        "n": 7,
+        "before": 7,
+        "after": 7,
+        "standalone": 0
+      },
+      "strawberry": {
+        "n": 7,
+        "before": 7,
+        "after": 7,
+        "standalone": 0
+      },
+      "tomato": {
+        "n": 62,
+        "before": 62,
+        "after": 62,
+        "standalone": 46
+      },
+      "unsupported_plant": {
+        "n": 28,
+        "before": 0,
+        "after": 0,
+        "standalone": 20
+      },
+      "wheat": {
+        "n": 84,
+        "before": 72,
+        "after": 81,
+        "standalone": 81
+      }
+    }
+  },
+  "per_source": {
+    "broad10": {
+      "n": 45,
+      "priority_n": 0,
+      "before_correct": 0,
+      "after_correct": 0,
+      "standalone_correct": 0,
+      "gains": 0,
+      "losses": 0,
+      "false_priority_before": 0,
+      "false_priority_after": 0,
+      "new_false_priority": 0,
+      "other_before_correct": 43,
+      "other_after_correct": 43,
+      "per_crop": {
+        "apple": {
+          "n": 7,
+          "before": 7,
+          "after": 7,
+          "standalone": 0
+        },
+        "blueberry": {
+          "n": 7,
+          "before": 7,
+          "after": 7,
+          "standalone": 0
+        },
+        "cherry": {
+          "n": 3,
+          "before": 3,
+          "after": 3,
+          "standalone": 0
+        },
+        "grape": {
+          "n": 6,
+          "before": 6,
+          "after": 6,
+          "standalone": 0
+        },
+        "peach": {
+          "n": 1,
+          "before": 0,
+          "after": 0,
+          "standalone": 0
+        },
+        "raspberry": {
+          "n": 4,
+          "before": 4,
+          "after": 4,
+          "standalone": 0
+        },
+        "soybean": {
+          "n": 3,
+          "before": 2,
+          "after": 2,
+          "standalone": 0
+        },
+        "squash": {
+          "n": 7,
+          "before": 7,
+          "after": 7,
+          "standalone": 0
+        },
+        "strawberry": {
+          "n": 7,
+          "before": 7,
+          "after": 7,
+          "standalone": 0
+        }
+      }
+    },
+    "inat_corn10": {
+      "n": 6,
+      "priority_n": 6,
+      "before_correct": 6,
+      "after_correct": 6,
+      "standalone_correct": 5,
+      "gains": 0,
+      "losses": 0,
+      "false_priority_before": 0,
+      "false_priority_after": 0,
+      "new_false_priority": 0,
+      "other_before_correct": 0,
+      "other_after_correct": 0,
+      "per_crop": {
+        "corn": {
+          "n": 6,
+          "before": 6,
+          "after": 6,
+          "standalone": 5
+        }
+      }
+    },
+    "inat_pepper10": {
+      "n": 14,
+      "priority_n": 0,
+      "before_correct": 0,
+      "after_correct": 0,
+      "standalone_correct": 0,
+      "gains": 0,
+      "losses": 0,
+      "false_priority_before": 0,
+      "false_priority_after": 0,
+      "new_false_priority": 0,
+      "other_before_correct": 14,
+      "other_after_correct": 14,
+      "per_crop": {
+        "pepper": {
+          "n": 14,
+          "before": 14,
+          "after": 14,
+          "standalone": 9
+        }
+      }
+    },
+    "inat_tomato10": {
+      "n": 27,
+      "priority_n": 27,
+      "before_correct": 27,
+      "after_correct": 27,
+      "standalone_correct": 24,
+      "gains": 0,
+      "losses": 0,
+      "false_priority_before": 0,
+      "false_priority_after": 0,
+      "new_false_priority": 0,
+      "other_before_correct": 0,
+      "other_after_correct": 0,
+      "per_crop": {
+        "tomato": {
+          "n": 27,
+          "before": 27,
+          "after": 27,
+          "standalone": 24
+        }
+      }
+    },
+    "inat_unsupported_plant10": {
+      "n": 3,
+      "priority_n": 0,
+      "before_correct": 0,
+      "after_correct": 0,
+      "standalone_correct": 0,
+      "gains": 0,
+      "losses": 0,
+      "false_priority_before": 3,
+      "false_priority_after": 3,
+      "new_false_priority": 0,
+      "other_before_correct": 0,
+      "other_after_correct": 0,
+      "per_crop": {
+        "unsupported_plant": {
+          "n": 3,
+          "before": 0,
+          "after": 0,
+          "standalone": 1
+        }
+      }
+    },
+    "inat_wheat10": {
+      "n": 25,
+      "priority_n": 25,
+      "before_correct": 25,
+      "after_correct": 25,
+      "standalone_correct": 22,
+      "gains": 0,
+      "losses": 0,
+      "false_priority_before": 0,
+      "false_priority_after": 0,
+      "new_false_priority": 0,
+      "other_before_correct": 0,
+      "other_after_correct": 0,
+      "per_crop": {
+        "wheat": {
+          "n": 25,
+          "before": 25,
+          "after": 25,
+          "standalone": 22
+        }
+      }
+    },
+    "maize_arusha_safari10": {
+      "n": 40,
+      "priority_n": 40,
+      "before_correct": 40,
+      "after_correct": 40,
+      "standalone_correct": 40,
+      "gains": 0,
+      "losses": 0,
+      "false_priority_before": 0,
+      "false_priority_after": 0,
+      "new_false_priority": 0,
+      "other_before_correct": 0,
+      "other_after_correct": 0,
+      "per_crop": {
+        "corn": {
+          "n": 40,
+          "before": 40,
+          "after": 40,
+          "standalone": 40
+        }
+      }
+    },
+    "maize_detection10": {
+      "n": 64,
+      "priority_n": 64,
+      "before_correct": 64,
+      "after_correct": 64,
+      "standalone_correct": 62,
+      "gains": 0,
+      "losses": 0,
+      "false_priority_before": 0,
+      "false_priority_after": 0,
+      "new_false_priority": 0,
+      "other_before_correct": 0,
+      "other_after_correct": 0,
+      "per_crop": {
+        "corn": {
+          "n": 64,
+          "before": 64,
+          "after": 64,
+          "standalone": 62
+        }
+      }
+    },
+    "rice_india10": {
+      "n": 55,
+      "priority_n": 55,
+      "before_correct": 50,
+      "after_correct": 52,
+      "standalone_correct": 53,
+      "gains": 2,
+      "losses": 0,
+      "false_priority_before": 0,
+      "false_priority_after": 0,
+      "new_false_priority": 0,
+      "other_before_correct": 0,
+      "other_after_correct": 0,
+      "per_crop": {
+        "rice": {
+          "n": 55,
+          "before": 50,
+          "after": 52,
+          "standalone": 53
+        }
+      }
+    },
+    "sorghum_arusha10": {
+      "n": 35,
+      "priority_n": 0,
+      "before_correct": 0,
+      "after_correct": 0,
+      "standalone_correct": 0,
+      "gains": 0,
+      "losses": 0,
+      "false_priority_before": 35,
+      "false_priority_after": 35,
+      "new_false_priority": 0,
+      "other_before_correct": 0,
+      "other_after_correct": 0,
+      "per_crop": {
+        "unsupported_plant": {
+          "n": 35,
+          "before": 0,
+          "after": 0,
+          "standalone": 24
+        }
+      }
+    },
+    "tomato_greenhouse10": {
+      "n": 40,
+      "priority_n": 40,
+      "before_correct": 40,
+      "after_correct": 40,
+      "standalone_correct": 26,
+      "gains": 0,
+      "losses": 0,
+      "false_priority_before": 0,
+      "false_priority_after": 0,
+      "new_false_priority": 0,
+      "other_before_correct": 0,
+      "other_after_correct": 0,
+      "per_crop": {
+        "tomato": {
+          "n": 40,
+          "before": 40,
+          "after": 40,
+          "standalone": 26
+        }
+      }
+    },
+    "wheat_mildew_field10": {
+      "n": 46,
+      "priority_n": 46,
+      "before_correct": 46,
+      "after_correct": 46,
+      "standalone_correct": 46,
+      "gains": 0,
+      "losses": 0,
+      "false_priority_before": 0,
+      "false_priority_after": 0,
+      "new_false_priority": 0,
+      "other_before_correct": 0,
+      "other_after_correct": 0,
+      "per_crop": {
+        "wheat": {
+          "n": 46,
+          "before": 46,
+          "after": 46,
+          "standalone": 46
+        }
+      }
+    },
+    "wheat_yellow_rust10": {
+      "n": 40,
+      "priority_n": 40,
+      "before_correct": 8,
+      "after_correct": 33,
+      "standalone_correct": 40,
+      "gains": 25,
+      "losses": 0,
+      "false_priority_before": 0,
+      "false_priority_after": 0,
+      "new_false_priority": 0,
+      "other_before_correct": 0,
+      "other_after_correct": 0,
+      "per_crop": {
+        "wheat": {
+          "n": 40,
+          "before": 8,
+          "after": 33,
+          "standalone": 40
+        }
+      }
+    }
+  },
+  "pass": false
+}

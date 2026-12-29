@@ -1,7 +1,7 @@
 {
   "functions": {
     "backend/main.py": {
-      "excludeFiles": "{models/crop_bioclip_vision.onnx,ml/**,tests/**,docs/**}",
+      "excludeFiles": "{models/crop_bioclip_vision.onnx,models/crop_v10_lower.onnx,models/crop_v10_upper.onnx,ml/**,tests/**,docs/**}",
       "maxDuration": 60
     }
   }

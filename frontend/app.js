@@ -54,6 +54,12 @@
         $("locate-status").textContent = "Live forecast isn’t set up on this server yet, so set the weather yourself.";
       }
       if (!health.crop_v5_loaded) $("crop-select").options[0].textContent = health.crop_v3_loaded ? "Detect automatically (field model)" : health.crop_model_loaded ? "Detect automatically (previous field model)" : "Detect automatically (original model)";
+      if (health.crop_v7_foreground_loaded) $("crop-select").options[0].textContent = "Detect automatically (16 crops, V7)";
+      if (health.crop_v10_available) {
+        const opt = document.createElement("option"); opt.value = "__v10__";
+        opt.textContent = "Detect automatically (16 crops, V10 experimental)";
+        $("crop-select").insertBefore(opt, $("crop-select").options[1]);
+      }
       const cropLabels = new Map(diseases.map(d => [d.id.split("_")[0], d.crop]));
       for (const crop of health.crops || [...cropLabels.keys()].sort()) {
         const opt = document.createElement("option"); opt.value = crop;
@@ -145,7 +151,7 @@
     if (!file.type.startsWith("image/")) { showFormError("That file isn’t a photo. Choose a JPG or PNG."); return; }
     ++state.fileVersion; ++state.requestVersion;
     resetResult();
-    $("crop-select").value = "";
+    if ($("crop-select").value !== "__v10__") $("crop-select").value = "";
     if ($("vision-consent")) $("vision-consent").checked = false;
     $("submit").disabled = false;
     $("submit").textContent = "Check this leaf";

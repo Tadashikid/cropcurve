@@ -8,6 +8,14 @@ good day to treat it**, with a matched spray recommendation.
 
 ---
 
+## V10 experimental crop identification (opt-in)
+
+The existing crop selector offers **Detect automatically (16 crops, V10 experimental)** alongside the stable default V7. V10 retains all V7 crop coverage and the original disease models; its optional, selectively blended DINOv2 verifier targets wheat, rice, maize and tomato. It does not modify the original weather curve, treatment-plan interface, or manual crop workflow.
+
+On 278 independently evaluated priority field images V7 identified 273 correctly and V10 identified 275. On a separate 65-image wheat stress set, V7 identified 33 correctly and V10 identified 58. Combined: 306/343 (89.2%) to 333/343 (97.1%), 27 corrections and no additional errors on these specific sets. The primary field set alone did not meet the predefined five-correction release gate, so V10 remains opt-in and experimental; these scores are crop identity, not disease accuracy or guarantees on all field photos. See [the evaluation breakdown](docs/CropCurve-V10-Presentation-Results.md).
+
+The extra V10 model sessions load only for an explicit V10 request. Vercel downloads the two excluded ONNX assets from a pinned, checksummed Git revision when needed. The stable V7 default does not download or initialize them. If V10 cannot load, the request reports an error and the user can select V7.
+
 ## V7 background-aware crop verification (test build)
 
 A narrowly scoped automatic second view can separate a leaf from a dominant blue sky and correct an ambiguous cereal crop, without changing the disease models or UI. The general full-image reranker remains disabled. See docs/v7-background-verification.md for results and limitations.

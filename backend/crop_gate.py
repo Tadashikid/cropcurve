@@ -1,6 +1,7 @@
 """Local crop-first hybrid; no network or API key required."""
 from pathlib import Path
 import json,hashlib
+from threading import Lock
 import numpy as np
 from PIL import Image
 from .model_assets import resolve_bioclip
@@ -77,7 +78,34 @@ class CropGate:
     self.v7_foreground=(vh,vm)
     self.image_labels=json.loads((d/'labels.json').read_text())
 
- def evaluate(self,im,x,allow_foreground=True):
+  self.v10=None
+  self.v10_error=None
+  self.v10_available=False
+  self._v10_lock=Lock()
+  self._model_path=m
+  vp=d/'crop_v10_meta.json'
+  if vp.is_file():
+   try:
+    vm=json.loads(vp.read_text())
+    self.v10_available=bool(vm.get('enabled') and vm['base_sha256']==self.meta['base_sha256'])
+   except Exception as exc:
+    self.v10_error=str(exc)
+
+ def ensure_v10(self):
+  # Only load the extra sessions for an explicit V10 request; V7 is unaffected.
+  if not self.v10_available:raise ValueError('V10 not enabled')
+  with self._v10_lock:
+   if self.v10 is None:
+    try:
+     from .crop_v10 import CropV10
+     self.v10=CropV10(self._model_path,self.names)
+     self.v10_error=None
+    except Exception as exc:
+     self.v10_error=str(exc)
+     raise
+  return self.v10
+
+ def evaluate(self,im,x,allow_foreground=True,allow_v10=False):
   raw=self.mobile.run(None,{self.mobile.get_inputs()[0].name:x})
   f=raw[-1][0];disease=raw[0][0]
   e=_norm(self.clip.run(['image_embeds'],{self.clip.get_inputs()[0].name:_clip(im)})[0][0])
@@ -157,7 +185,7 @@ class CropGate:
     if fg is not None:
      from .classifier import preprocess
      labels=self.image_labels
-     vv=self.evaluate(fg,preprocess(fg,labels.get('input_size',224),labels['mean'],labels['std']),allow_foreground=False)
+     vv=self.evaluate(fg,preprocess(fg,labels.get('input_size',224),labels['mean'],labels['std']),allow_foreground=False,allow_v10=False)
      c=vv['top']
      if c in cereals and c!=bc and p[np.where(self.names==c)[0][0]]>rule['min_original_target_score'] and vv['plant_gap']>=self.meta['plant_gap'] and vv['score']>=rule['min_foreground_crop_score'] and vv['margin']>=rule['min_foreground_margin']:
       ff,ee,bb=vv['features']
@@ -166,6 +194,14 @@ class CropGate:
        if q.argmax()==idx and qb.argmax()==idx and qm.argmax()==idx and q[idx]>=rule['min_specialist'] and qb[idx]>=rule['min_bio'] and qm[idx]>=rule['min_mobile_clip']:
         foreground_review=bs<gate_meta['crop_min'] or bm<gate_meta['margin']
         p=vv['probabilities'].copy();method='field_v7_foreground';gate_meta=self.meta;suggestion=None
+  # Only the opt-in model modifies crop scores. Disease inputs remain unchanged.
+  if allow_v10:
+   pp=self.ensure_v10().apply(im,p,plant,self.meta['plant_gap'],method)
+   if pp is not None:
+    if int(pp.argmax())!=int(p.argmax()):
+     rescued=False;foreground_review=False;gate_meta=self.meta;suggestion=None
+     method='field_v10_finetuned_foundation'
+    p=pp
   order=np.argsort(p)[::-1];top=str(self.names[order[0]]);conf=float(p[order[0]]);margin=conf-float(p[order[1]])
   candidates=[{'crop':str(self.names[i]),'score':round(float(p[i]),4)} for i in order if self.names[i]!='unsupported_plant'][:3]
   # Keep the actual scores, not the review-only suggestion or a top-three truncation.

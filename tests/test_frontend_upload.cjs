@@ -7,17 +7,25 @@ function elem(id){
  elements.set(id,obj);return obj;
 }
 let sequence=0;const document={getElementById:elem,querySelectorAll:()=>[],querySelector:s=>s==='.nav-toggle'?null:elem(s),createElement:n=>n==='canvas'?{width:0,height:0,getContext:()=>({fillRect(){},drawImage(){}}),toBlob:cb=>cb({size:850000,type:"image/jpeg"})}:elem('created-'+n+'-'+(++sequence)),addEventListener(){}};
-const pending=[],uploads=[],response=data=>({ok:true,json:async()=>data});
+const pending=[],uploads=[],submitted=[],response=data=>({ok:true,json:async()=>data});
 const context={document,window:{scrollTo(){}},navigator:{},console,URL:{createObjectURL:f=>'blob:'+f.name,revokeObjectURL(){}},Image:class{set src(v){this.naturalWidth=3500;this.naturalHeight=2500;queueMicrotask(()=>this.onload());}},File:class{constructor(parts,name,options){this.size=parts[0].size;this.name=name;this.type=options.type;}},FormData:class{constructor(){this.entries={};}append(k,v){this.entries[k]=v;}},fetch:async (url,opts)=>{
- if(url==='/api/analyze'){uploads.push(opts.body.entries.image);return new Promise(resolve=>pending.push(resolve));}
- if(url==='/api/health')return response({model_loaded:true,crop_v5_loaded:true,crop_v3_loaded:true,weather_key_configured:true,vision_fallback_available:true,crops:['wheat','corn','tomato']});
+ if(url==='/api/analyze'){uploads.push(opts.body.entries.image);submitted.push(opts.body.entries);return new Promise(resolve=>pending.push(resolve));}
+ if(url==='/api/health')return response({model_loaded:true,crop_v5_loaded:true,crop_v3_loaded:true,crop_v7_foreground_loaded:true,crop_v10_available:true,weather_key_configured:true,vision_fallback_available:true,crops:['wheat','corn','tomato']});
  return response([]);
 }};
+elem('crop-select').options=[{textContent:''},{value:'__v2__'},{value:'__legacy__'}];
+elem('crop-select').insertBefore=(option)=>elem('crop-select').options.splice(1,0,option);
 vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../frontend/app.js'),'utf8'),context);
 const choose=(name,size=100000)=>elem('photo').events.change({target:{files:[{name,type:'image/jpeg',size}]}}),submit=()=>elem('check-form').events.submit({preventDefault(){}});
 const positive=crop=>({diagnosis:{rejected:false,guidance_blocked:true,disease_id:crop+'_healthy',top:[{disease_id:crop+'_healthy',confidence:.95}],quality_warnings:[],crop_candidates:[]},disease:{crop,crop_scientific:crop,name:'Healthy',pathogen:'none',is_healthy:true,symptoms:'none',favoured_by:'none'},weather:{source:'manual',days:[]}});
 (async()=>{
- await new Promise(r=>setImmediate(r));choose('wheat.jpg');elem('crop-select').value='wheat';elem('vision-consent').checked=true;
+ await new Promise(r=>setImmediate(r));
+ assert.equal(elem('crop-select').options[0].textContent,'Detect automatically (16 crops, V7)');
+ assert.equal(elem('crop-select').options[1].value,'__v10__');
+ elem('crop-select').value='__v10__';choose('comparison.jpg');
+ assert.equal(elem('crop-select').value,'__v10__');const cmp=submit();
+ assert.equal(submitted.at(-1).crop,'__v10__');pending.shift()(response(positive('wheat')));await cmp;
+ elem('crop-select').value='';choose('wheat.jpg');elem('crop-select').value='wheat';elem('vision-consent').checked=true;
  const old=submit();assert.equal(elem('submit').disabled,true);choose('maize.jpg');assert.equal(elem('submit').disabled,false);assert.equal(elem('crop-select').value,'');assert.equal(elem('vision-consent').checked,false);
  const next=submit();pending.shift()(response(positive('wheat')));await old;assert.equal(elem('results').hidden,true);assert.equal(elem('dx-crop').textContent,'');assert.equal(elem('submit').disabled,true);
  pending.shift()(response(positive('corn')));await next;assert.equal(elem('result-photo').src,'blob:maize.jpg');assert.equal(elem('dx-crop').textContent,'corn');

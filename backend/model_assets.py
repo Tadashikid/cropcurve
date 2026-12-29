@@ -65,3 +65,53 @@ def resolve_bioclip(model_dir: Path) -> Path:
         return target
     finally:
         partial.unlink(missing_ok=True)
+
+# The assets-only parent commit is immutable. No photos or secrets are uploaded.
+V10_REV = "6fc54f4eed37f8808aa5bb48d2743fcd889c55be"
+V10_ASSETS = {
+    "crop_v10_lower.onnx": (21369312, "b6ac492317350471f4010ea2286512b35d51788cd5fcbf059f885f085a454fac"),
+    "crop_v10_upper.onnx": (14429049, "9f3f21c66bec9230f85f4eac059db92b4aa887a83cac9e2bc2e0418a67ea619a"),
+}
+
+
+def resolve_v10(model_dir: Path, filename: str) -> Path:
+    size, sha = V10_ASSETS[filename]
+
+    def valid(path):
+        if not path.is_file() or path.stat().st_size != size:
+            return False
+        with path.open("rb") as stream:
+            return hashlib.file_digest(stream, "sha256").hexdigest() == sha
+
+    local = model_dir / filename
+    if local.is_file():
+        if not valid(local):
+            raise ValueError("Bundled V10 asset checksum mismatch")
+        return local
+    cache = Path(tempfile.gettempdir()) / ("cropcurve-v10-" + sha[:16])
+    cache.mkdir(parents=True, exist_ok=True)
+    target = cache / filename
+    if valid(target):
+        return target
+    fd, path = tempfile.mkstemp(prefix="v10-", suffix=".partial", dir=cache)
+    partial = Path(path)
+    try:
+        count = 0
+        digest = hashlib.sha256()
+        deadline = time.monotonic() + 18
+        with os.fdopen(fd, "wb") as output:
+            url = f"https://raw.githubusercontent.com/Tadashikid/cropcurve/{V10_REV}/models/{filename}"
+            req = urllib.request.Request(url, headers={"User-Agent": "CropCurve-v10"})
+            with urllib.request.urlopen(req, timeout=8) as response:
+                for chunk in iter(lambda: response.read(1024 * 1024), b""):
+                    count += len(chunk)
+                    if count > size or time.monotonic() > deadline:
+                        raise ValueError("V10 asset exceeded the expected size or download time")
+                    digest.update(chunk)
+                    output.write(chunk)
+        if count != size or digest.hexdigest() != sha:
+            raise ValueError("Downloaded V10 asset checksum mismatch")
+        os.replace(partial, target)
+        return target
+    finally:
+        partial.unlink(missing_ok=True)
